@@ -41,6 +41,7 @@ The full plan is in `docs/IMPLEMENTATION_PLAN.md` and the pre-launch gates are i
 - The predictor results currently come from placeholder data (`src/data/mock-cutoffs.json`). The user decided the site should not show a "demo" label, and will connect a real backend with real results.
 - The only place to swap the data is `loadCutoffs()` in `src/components/predictor/data.ts`. Rows must match `CutoffRow` in `types.ts`.
 - Never quote placeholder numbers in any content page, and never claim a data source or year for the predictor results until real data is in.
+- The marks → percentile → rank predictor on `/jee-main-percentile-vs-rank` uses live data from the user's own model API (a Hugging Face Space). The client is `src/components/marks/api.ts`; see section 8a of `docs/DATA_SOURCES.md` for endpoints, cold starts and shift coverage.
 
 ## Design rules (strict)
 

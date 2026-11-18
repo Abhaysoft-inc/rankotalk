@@ -19,7 +19,7 @@ export const GET: APIRoute = async ({ site }) => {
     '',
     '## Tools',
     `- [JEE Main College Predictor](${abs('/jee-main-college-predictor')}): enter rank, category, gender and home state to see Safe, Moderate and Reach options at NITs, IIITs and GFTIs.`,
-    `- [JEE Main Percentile vs Rank Calculator](${abs('/jee-main-percentile-vs-rank')}): convert an NTA percentile to an approximate rank, or a rank to a percentile, with the formula explained and tables based on NTA's 2026 candidate count.`,
+    `- [JEE Main Marks vs Percentile vs Rank Calculator](${abs('/jee-main-percentile-vs-rank')}): estimate the percentile and rank for given marks and exam shift with a shift-wise model of JEE Main 2026 results, or convert an NTA percentile to an approximate rank and back, with the formula and tables based on NTA's 2026 candidate count.`,
     `- [JEE Advanced (IIT) College Predictor](${abs('/jee-advanced-college-predictor')}): enter a JEE Advanced rank, category and gender to see Safe, Moderate and Reach options at the 23 IITs.`,
     `- [College Admissions Calculator](${abs('/college-admissions-calculator')}): for US college applicants. Compares SAT or ACT, GPA and each college's acceptance rate and middle 50% score range to sort colleges into Reach, Target and Likely, with the rules and the official 2018 ACT/SAT concordance table shown on the page.`,
     '',

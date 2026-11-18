@@ -244,15 +244,29 @@ There is **no single official dataset**, and **NMC publishes no approved list**.
 
 ## 8. JEE Main candidates per session (Percentile vs Rank)
 
-**What it powers:** a real "candidates who appeared" number in the percentile calculator, instead of the 12,00,000 example.
+**What it powers:** the "candidates who appeared" number in the percentile calculator, the rank tables on `/jee-main-percentile-vs-rank`, and the rank in the marks predictor.
 
 **Official source:** NTA press notes and result notices on `https://jeemain.nta.nic.in`. Each session's result note states the number of candidates who registered and appeared.
 
-**How:** collect this by hand, once per session (2 numbers a year). Store it in `src/data/jee-main-candidates.json` with the year, session, the number who appeared and the note's URL. Pre-fill the calculator with the latest figure, and say which session it is from.
+**Current figure (in use since 2026-11-18):** 15,38,468 unique candidates appeared for Paper 1 across both 2026 sessions (13,04,653 in Session 1, 10,34,330 in Session 2), from NTA's press release of 20 April 2026 ("Declaration of the Result/NTA Scores for JEE (Main) 2026 Paper 1"). It is set in `CANDIDATES_2026` in `src/pages/jee-main-percentile-vs-rank.astro` and `DEFAULT_CANDIDATES` in `src/components/PercentileCalculator.tsx`. The press release is a scanned PDF, so read the numbers from the page images.
 
 **Do not use** "marks vs percentile" tables from coaching sites. NTA does not publish an official marks-to-percentile table.
 
-**Refresh:** after each JEE Main session result (usually February and April).
+**Refresh:** after each JEE Main session result (usually February and April). Update both constants above and the 2026 references in the page text and FAQ.
+
+### 8a. Marks → percentile → rank model (marks predictor)
+
+**What it powers:** the marks predictor at the top of `/jee-main-percentile-vs-rank` (`src/components/marks/`).
+
+**Source:** the project's own shift-wise model, hosted as a Hugging Face Space: `https://abhaytrains-jee-rank-predictor-blend.hf.space`. `POST /predict {marks, shift?}`, `POST /rank {percentile}`, `GET /shifts`. No auth; CORS is open (it echoes the request origin). The browser calls it directly; there is no server code on the site.
+
+**Behaviour to know:**
+- The Space sleeps when idle. The first call can take about a minute, so the client uses a 120 s timeout and retries once. The island calls `GET /shifts` when it becomes visible, which also wakes the Space.
+- It covers 18 shifts. The 8 April 2026 afternoon shift (Session 2, Day 5) is missing, so the page tells those candidates to leave the shift blank. If the shift is added to the API, it appears in the dropdown automatically, but update the "Coverage" text on the page.
+- It ranks with 15,38,468 candidates, the same NTA figure as above.
+- If the API's request or response shape changes, update `src/components/marks/api.ts` and its tests (`api.test.ts`).
+
+**Refresh:** retrain and update the Space after each JEE Main session, then update the model description and coverage text on the page.
 
 ---
 

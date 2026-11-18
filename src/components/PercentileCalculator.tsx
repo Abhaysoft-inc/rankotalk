@@ -2,7 +2,8 @@ import { useState } from 'preact/hooks';
 import type { FunctionalComponent } from 'preact';
 import { percentileToRank, rankToPercentile } from '../lib/percentile';
 
-const DEFAULT_CANDIDATES = '1200000';
+// Unique candidates who appeared for Paper 1 across both 2026 sessions (NTA press release, 20 April 2026).
+const DEFAULT_CANDIDATES = '1538468';
 
 const PercentileCalculator: FunctionalComponent = () => {
   const [mode, setMode] = useState<'p2r' | 'r2p'>('p2r');
@@ -56,7 +57,7 @@ const PercentileCalculator: FunctionalComponent = () => {
             onInput={(e) => setCandidates((e.target as HTMLInputElement).value)}
             aria-describedby="calc-hint"
           />
-          <p class="hint" id="calc-hint">Replace with the number in the NTA result notice for your year. 12,00,000 is a round example.</p>
+          <p class="hint" id="calc-hint">Pre-filled with the 15,38,468 candidates NTA reported for 2026. Replace it with the number for your year.</p>
         </div>
       </div>
       <div aria-live="polite">

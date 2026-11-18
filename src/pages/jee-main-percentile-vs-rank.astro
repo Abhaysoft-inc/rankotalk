@@ -4,13 +4,14 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import FAQ from '../components/FAQ.astro';
 import AuthorBox from '../components/AuthorBox.astro';
 import PercentileCalculator from '../components/PercentileCalculator.tsx';
+import MarksPredictor from '../components/marks/MarksPredictor.tsx';
 import { SITE, OFFICIAL } from '../config';
 import { faqLd, webAppLd } from '../lib/schema';
 import { percentileToRank, rankToPercentile } from '../lib/percentile';
 
-const title = `JEE Main Percentile vs Rank Calculator | ${SITE.name}`;
+const title = `JEE Main Marks vs Percentile vs Rank Calculator | ${SITE.name}`;
 const description =
-  'Convert your JEE Main percentile to an expected rank, or a rank to a percentile. Includes the formula, worked examples and rank tables based on 2026 NTA data.';
+  'Predict your JEE Main percentile and rank from marks and shift, or convert percentile to rank. With the formula and rank tables based on 2026 NTA data.';
 
 const updated = '2026-11-18';
 // Unique candidates who appeared for Paper 1 (B.E./B.Tech.) across both 2026 sessions, from NTA's press release of 20 April 2026.
@@ -36,6 +37,14 @@ const faqs = [
     a: 'Yes. The JEE Main NTA score is the percentile score NTA calculates within each shift: the percentage of candidates in your shift who scored equal to or less than you. It is not your marks.',
   },
   {
+    q: 'How do I predict my JEE Main percentile from marks?',
+    a: 'Enter your marks out of 300 and your shift in the marks predictor on this page. It estimates your percentile with a statistical model of that shift’s 2026 results and converts it to a rank. If you leave the shift blank, it shows the middle estimate and the range across all the shifts it covers.',
+  },
+  {
+    q: 'How accurate is the marks to percentile predictor?',
+    a: 'It is an estimate, not an official figure. It is closest when you choose your own shift, because the same marks give different percentiles in different shifts. Paper difficulty and the number of candidates change every year, so treat the result as a guide until NTA publishes your score card.',
+  },
+  {
     q: 'How many marks do I need for the 99th percentile in JEE Main?',
     a: 'It depends on your shift. In Session 2 of 2026, NTA said the raw marks needed for the 99th percentile ranged from 165 in the toughest shift to 196 in the easiest, according to the Free Press Journal. NTA does not publish a fixed marks-to-percentile table.',
   },
@@ -59,7 +68,7 @@ const faqs = [
 
 const jsonLd = [
   webAppLd({
-    name: `${SITE.name} JEE Main Percentile vs Rank Calculator`,
+    name: `${SITE.name} JEE Main Marks vs Percentile vs Rank Calculator`,
     url: new URL('/jee-main-percentile-vs-rank', Astro.site).href,
     description,
   }),
@@ -72,12 +81,15 @@ const jsonLd = [
     <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Percentile vs Rank', href: '/jee-main-percentile-vs-rank' }]} />
 
     <div class="page-head">
-      <h1>JEE Main Percentile vs Rank Calculator</h1>
+      <h1>JEE Main Marks vs Percentile vs Rank Calculator</h1>
       <p class="lead">
-        Type your NTA percentile to get an expected rank, or type a rank to see the percentile it matches. Then take the
-        rank to the <a href="/jee-main-college-predictor">JEE Main college predictor</a>.
+        Enter your marks and shift to predict your percentile and rank. Already have your NTA percentile? Convert it to a
+        rank with the second calculator. Then take the rank to the
+        <a href="/jee-main-college-predictor">JEE Main college predictor</a>.
       </p>
     </div>
+
+    <MarksPredictor client:visible />
 
     <PercentileCalculator client:visible />
 
@@ -156,7 +168,7 @@ const jsonLd = [
         ({candidatesLabel} − 30,000) ÷ {candidatesLabel} × 100.
       </p>
 
-      <h2 id="marks-vs-percentile">JEE Main marks vs percentile: why there is no fixed table</h2>
+      <h2 id="marks-vs-percentile">JEE Main marks vs percentile: why your shift matters</h2>
       <p>
         Many websites publish a table that says a certain number of marks equals a certain percentile. We could not find an
         official marks-to-percentile table from NTA, and a single table cannot be right, because percentile is worked out
@@ -170,13 +182,33 @@ const jsonLd = [
       <p>
         So the same marks can be a different percentile depending on your shift. NTA says percentiles are calculated within each
         shift and then merged by normalisation into one merit list, and that the shift you were allotted has no bearing on your
-        rank. Any marks vs percentile table you see, on coaching sites or in search summaries, is an expert estimate for a
-        typical paper. Use it for a rough idea only.
+        rank. Any single marks vs percentile table you see, on coaching sites or in search summaries, ignores this. Use it
+        for a rough idea only.
       </p>
-      <h3>What to do instead</h3>
+
+      <h3 id="how-the-marks-predictor-works">How the marks predictor works</h3>
+      <p>
+        The <a href="#marks-heading">marks predictor</a> at the top of this page models each JEE Main 2026 shift separately,
+        so it can give a different percentile for the same marks in different shifts. It uses a smoothing spline for scores of
+        70 and above and a cubic curve below 70, joined at 70 marks. The percentile is then converted to a rank with the
+        formula below, using the {candidatesLabel} candidates NTA reported for 2026.
+      </p>
+      <ul>
+        <li><strong>With your shift:</strong> you get one percentile and rank for that shift.</li>
+        <li><strong>Without a shift:</strong> you get the middle estimate across all the shifts the model covers, plus the
+          lowest and highest percentile, so you can see how much the shift matters at your score.</li>
+        <li><strong>Coverage:</strong> the model covers 18 shifts: the ten January 2026 shifts and eight of the nine April 2026
+          shifts. The 8 April 2026 afternoon shift is not covered yet; if you took it, leave the shift blank.</li>
+      </ul>
+      <p>
+        Every result is an estimate. Your official percentile is the NTA score on your score card, and NTA publishes the final
+        rank list.
+      </p>
+
+      <h3>The order to use these tools</h3>
       <ol>
-        <li>Wait for your NTA score card. Your percentile is the official number, and your rank follows from it.</li>
-        <li>Convert that percentile to an expected rank with the calculator above.</li>
+        <li>Before results: estimate your percentile and rank from your marks and shift with the marks predictor.</li>
+        <li>After results: convert your official NTA percentile to an expected rank with the percentile calculator.</li>
         <li>Take the rank to the <a href="/jee-main-college-predictor">college predictor</a>.</li>
       </ol>
 
