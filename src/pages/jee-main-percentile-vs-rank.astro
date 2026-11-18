@@ -6,21 +6,34 @@ import AuthorBox from '../components/AuthorBox.astro';
 import PercentileCalculator from '../components/PercentileCalculator.tsx';
 import { SITE, OFFICIAL } from '../config';
 import { faqLd, webAppLd } from '../lib/schema';
-import { percentileToRank } from '../lib/percentile';
+import { percentileToRank, rankToPercentile } from '../lib/percentile';
 
 const title = `JEE Main Percentile vs Rank Calculator | ${SITE.name}`;
 const description =
-  'Convert your JEE Main percentile to an expected rank, or a rank to a percentile. Includes the formula, a worked example and a reference table.';
+  'Convert your JEE Main percentile to an expected rank, or a rank to a percentile. Includes the formula, worked examples and rank tables based on 2026 NTA data.';
 
-const updated = '2026-11-09';
-const EXAMPLE_CANDIDATES = 1_200_000;
+const updated = '2026-11-18';
+// Unique candidates who appeared for Paper 1 (B.E./B.Tech.) across both 2026 sessions, from NTA's press release of 20 April 2026.
+const CANDIDATES_2026 = 1_538_468;
+const candidatesLabel = CANDIDATES_2026.toLocaleString('en-IN');
 const percentiles = [99.9, 99.5, 99, 98, 97, 95, 90, 85, 80, 75, 70];
-const rows = percentiles.map((p) => ({ p, rank: percentileToRank(p, EXAMPLE_CANDIDATES) }));
+const rows = percentiles.map((p) => ({ p, rank: percentileToRank(p, CANDIDATES_2026) }));
+const ranks = [1_000, 5_000, 10_000, 15_000, 20_000, 25_000, 30_000, 40_000, 50_000, 75_000, 1_00_000, 1_50_000, 2_00_000, 2_50_000];
+const rankRows = ranks.map((r) => ({ r, p: rankToPercentile(r, CANDIDATES_2026) }));
+const fmtPct = (p: number) => p.toFixed(2);
 
 const faqs = [
   {
     q: 'How do I convert JEE Main percentile to rank?',
-    a: 'Subtract your percentile from 100, divide by 100, and multiply by the number of candidates who appeared. For example, 97.5 percentile with 12,00,000 candidates gives (100 − 97.5) ÷ 100 × 12,00,000 = 30,000.',
+    a: 'Subtract your percentile from 100, divide by 100, and multiply by the number of candidates who appeared. For example, 97.5 percentile with the 15,38,468 candidates who appeared in 2026 gives (100 − 97.5) ÷ 100 × 15,38,468 ≈ 38,462.',
+  },
+  {
+    q: 'What percentile is a 30,000 rank in JEE Main?',
+    a: 'About 98.05 percentile, using the 15,38,468 unique candidates who appeared in 2026: (15,38,468 − 30,000) ÷ 15,38,468 × 100 ≈ 98.05. The exact figure depends on the number of candidates in your year.',
+  },
+  {
+    q: 'Is the NTA score the same as percentile?',
+    a: 'Yes. The JEE Main NTA score is the percentile score NTA calculates within each shift: the percentage of candidates in your shift who scored equal to or less than you. It is not your marks.',
   },
   {
     q: 'How many marks do I need for the 99th percentile in JEE Main?',
@@ -31,16 +44,12 @@ const faqs = [
     a: 'NTA says it does not. Percentiles are calculated within each shift and then merged by normalisation into one merit list, so a tough shift and an easy shift are compared fairly.',
   },
   {
-    q: 'Is the JEE Main NTA score the same as marks?',
-    a: 'No. The NTA score is a percentile between 0 and 100. It shows the share of candidates in your session who scored equal to or less than you, not the share of marks you got.',
-  },
-  {
     q: 'Why is my actual rank different from the calculator?',
     a: 'NTA calculates percentiles session by session and publishes the final rank list itself. Candidates with equal scores are separated using tie-break rules, and the number of candidates differs every year. The calculator gives a close estimate, not the official rank.',
   },
   {
     q: 'How many candidates should I enter?',
-    a: 'Use the number of unique candidates who appeared for Paper 1 (B.E./B.Tech) as given in NTA’s result press release. In 2026, 13,04,653 candidates appeared for Paper 1 in Session 1, and about 15,38,468 candidates appeared across both sessions combined. If you do not have the final figures yet, 13,00,000 to 15,00,000 gives a close estimate, while 12,00,000 serves as a traditional round baseline.',
+    a: 'Use the number of unique candidates who appeared for Paper 1 (B.E./B.Tech) as given in NTA’s result press release. For 2026, NTA reported 13,04,653 candidates in Session 1, 10,34,330 in Session 2, and 15,38,468 unique candidates across both sessions. For a final rank, use the unique total for both sessions.',
   },
   {
     q: 'Can I use the estimated rank in the college predictor?',
@@ -88,18 +97,24 @@ const jsonLd = [
         <p><strong>Approximate percentile = (N − rank) ÷ N × 100</strong></p>
       </div>
       <p>
-        <strong>Worked example.</strong> You score 97.5 percentile and about 12,00,000 candidates appeared. The share above
-        you is 2.5%, and 2.5% of 12,00,000 is 30,000. So your expected rank is close to 30,000.
+        <strong>Worked example.</strong> You score 97.5 percentile and, as in 2026, 15,38,468 candidates appeared. The share
+        above you is 2.5%, and 2.5% of 15,38,468 is about 38,462. So your expected rank is close to 38,462.
+      </p>
+      <p>
+        The percentile itself is worked out by NTA within your shift, from your raw marks. The
+        <a href="/guides/nta-score-vs-percentile">NTA score vs percentile guide</a> shows NTA's formula and how scores
+        from different shifts and sessions are merged.
       </p>
 
-      <h2 id="table">Percentile to rank reference table</h2>
+      <h2 id="table">Percentile to rank table</h2>
       <p>
-        This table applies the formula for {EXAMPLE_CANDIDATES.toLocaleString('en-IN')} candidates. It is an example to
-        show the scale, not a record of any year. Use the calculator above with the real number for your year.
+        This table applies the formula to the {candidatesLabel} unique candidates who appeared for Paper 1 in 2026, the
+        number given in NTA's result press release of 20 April 2026. The ranks are calculated by the formula, not taken
+        from NTA's rank list, so treat them as estimates. Use the calculator above with the number for your year.
       </p>
       <div class="table-wrap">
         <table>
-          <caption>Expected rank if {EXAMPLE_CANDIDATES.toLocaleString('en-IN')} candidates appear</caption>
+          <caption>Expected rank for {candidatesLabel} candidates (2026)</caption>
           <thead>
             <tr><th scope="col" class="num">Percentile</th><th scope="col" class="num">Expected rank (about)</th></tr>
           </thead>
@@ -114,6 +129,33 @@ const jsonLd = [
         </table>
       </div>
 
+      <h2 id="rank-to-percentile">JEE Main rank to percentile table</h2>
+      <p>
+        Want the percentile behind a rank, for example a 30,000 rank in JEE Main? This table runs the formula the other
+        way for the same {candidatesLabel} candidates: percentile = (candidates − rank) ÷ candidates × 100. These are
+        calculated estimates, not official NTA figures.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <caption>Approximate percentile for each rank, {candidatesLabel} candidates (2026)</caption>
+          <thead>
+            <tr><th scope="col" class="num">CRL rank</th><th scope="col" class="num">Percentile (about)</th></tr>
+          </thead>
+          <tbody>
+            {rankRows.map((r) => (
+              <tr>
+                <td class="num">{r.r.toLocaleString('en-IN')}</td>
+                <td class="num">{fmtPct(r.p)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p>
+        For example, a rank of 30,000 is about {fmtPct(rankToPercentile(30_000, CANDIDATES_2026))} percentile:
+        ({candidatesLabel} − 30,000) ÷ {candidatesLabel} × 100.
+      </p>
+
       <h2 id="marks-vs-percentile">JEE Main marks vs percentile: why there is no fixed table</h2>
       <p>
         Many websites publish a table that says a certain number of marks equals a certain percentile. We could not find an
@@ -121,7 +163,7 @@ const jsonLd = [
         inside each shift, not across the whole exam.
       </p>
       <p>
-        NTA made this point itself in a note on X on 21 April 2026 about the nine shifts of Session 2 (2 to 8 April)., the raw marks needed for the
+        NTA made this point itself in a note on X on 21 April 2026 about the nine shifts of Session 2 (2 to 8 April): the raw marks needed for the
         99th percentile ranged from <strong>165 in the toughest shift to 196 in the easiest</strong>, a gap of 31 marks out of
         300. The gaps for the 98th and 97th percentiles were 27 and 26 marks.
       </p>
@@ -142,7 +184,7 @@ const jsonLd = [
       <ul>
         <li><strong>Tie-breaks.</strong> Many candidates share the same score, and NTA uses its tie-break rules to separate them.</li>
         <li><strong>The number of candidates.</strong> The count changes every year, so the same percentile can map to a different rank.</li>
-        <li><strong>Session and shift effects.</strong> NTA calculates percentiles within each session, and the final rank list combines them.</li>
+        <li><strong>Session and shift effects.</strong> NTA calculates percentiles within each shift, merges all shifts of both sessions, and uses your better score if you sat both sessions. See the <a href="/guides/nta-score-vs-percentile">NTA score guide</a>.</li>
         <li><strong>Category ranks.</strong> Your category rank (EWS, OBC-NCL, SC, ST) is a separate list and is much smaller than your CRL rank. This calculator estimates the CRL rank only.</li>
       </ul>
 
@@ -161,6 +203,10 @@ const jsonLd = [
 
       <AuthorBox
         {updated}
+        sources={[
+          { label: 'NTA JEE Main (result press release, 20 April 2026, and the 2027 information bulletin)', href: OFFICIAL.jeeMain },
+          { label: 'JoSAA', href: OFFICIAL.josaa },
+        ]}
       />
     </div>
   </div>

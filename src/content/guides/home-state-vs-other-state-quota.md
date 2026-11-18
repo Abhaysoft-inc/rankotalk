@@ -2,7 +2,7 @@
 title: "Home State vs Other State Quota in JoSAA Explained"
 description: "What Home State (HS), Other State (OS) and All India (AI) quotas mean in JoSAA, who counts as a home state candidate and how it changes your options."
 published: "2026-10-31"
-updated: "2026-10-31"
+updated: "2026-11-18"
 order: 3
 ---
 
@@ -56,8 +56,16 @@ The [JEE Main college predictor](/jee-main-college-predictor) takes your home st
 
 **Do I lose Other State options if I use my Home State?** No. You can be considered for both groups in the same list, and the system allots the best choice available.
 
-**What if I studied Class 12 in a different state from where I live?** Your state of eligibility is based on the rules in the bulletin. Read the definition for your situation or ask the helpline on the official website.
+**What if I studied Class 12 in a different state from where I live?** Your state of eligibility is the state where you **first appeared** for Class 12, not where you live or your native place. The JoSAA 2026 business rules (Clause 8) give the example of a student who took Class 12 in Delhi and lives in Noida: the state of eligibility is Delhi. If you later took an improvement exam in another state, the first state still counts.
+
+**What if I passed Class 12 outside India?** For Indian nationals who passed Class 12 abroad, the state of eligibility is decided by the permanent address in India given in your passport, and you upload the passport with your Class 12 certificate.
+
+## Related guides
+
+- [JoSAA documents required: counselling and reporting list](/guides/documents-required-for-josaa-reporting)
+- [CSAB special rounds](/guides/csab-special-rounds)
 
 ## Sources
 
 - [JoSAA official website](https://josaa.nic.in)
+- [JoSAA 2026 Business Rules](https://josaa.nic.in/document/business-rule-3/): Clause 8 (state code of eligibility)

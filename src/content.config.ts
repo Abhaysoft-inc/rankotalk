@@ -10,6 +10,8 @@ const guides = defineCollection({
     published: z.string(),
     updated: z.string(),
     order: z.number(),
+    // Plain-text Q&A shown at the end of the guide and emitted as FAQPage schema.
+    faq: z.array(z.object({ q: z.string(), a: z.string() })).optional(),
   }),
 });
 

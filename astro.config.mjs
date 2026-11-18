@@ -9,13 +9,24 @@ const site = process.env.SITE_URL ?? 'https://rankotalk.in';
 const CONTENT_UPDATED = '2026-10-31';
 // Pages edited after CONTENT_UPDATED. Add a page here when its content changes, so lastmod stays accurate.
 const LASTMOD = {
-  '/': '2026-11-09',
-  '/jee-main-percentile-vs-rank': '2026-11-09',
+  '/': '2026-11-18',
+  '/about': '2026-11-18',
+  '/jee-main-percentile-vs-rank': '2026-11-18',
   '/jee-main-college-predictor': '2026-11-09',
-  '/jee-advanced-college-predictor': '2026-11-09',
-  '/guides/documents-required-for-josaa-reporting': '2026-11-09',
-  '/guides/josaa-undertaking-form': '2026-11-09',
-  '/guides': '2026-11-09',
+  '/jee-advanced-college-predictor': '2026-11-18',
+  '/guides': '2026-11-18',
+  '/guides/josaa-counselling-process': '2026-11-18',
+  '/guides/josaa-choice-filling-strategy': '2026-11-18',
+  '/guides/home-state-vs-other-state-quota': '2026-11-18',
+  '/guides/documents-required-for-josaa-reporting': '2026-11-18',
+  '/guides/josaa-undertaking-form': '2026-11-18',
+  '/guides/josaa-freeze-float-slide': '2026-11-18',
+  '/guides/josaa-mock-allotment-and-rounds': '2026-11-18',
+  '/guides/josaa-eligibility-criteria': '2026-11-18',
+  '/guides/josaa-seat-acceptance-fee-and-refund': '2026-11-18',
+  '/guides/csab-special-rounds': '2026-11-18',
+  '/guides/josaa-category-certificate-formats': '2026-11-18',
+  '/guides/nta-score-vs-percentile': '2026-11-18',
 };
 
 export default defineConfig({

@@ -3,8 +3,9 @@ import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import AuthorBox from '../../components/AuthorBox.astro';
+import FAQ from '../../components/FAQ.astro';
 import { SITE } from '../../config';
-import { articleLd } from '../../lib/schema';
+import { articleLd, faqLd } from '../../lib/schema';
 
 export async function getStaticPaths() {
   const guides = await getCollection('guides');
@@ -13,7 +14,7 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content, headings } = await render(entry);
-const { title: heading, description, published, updated } = entry.data;
+const { title: heading, description, published, updated, faq = [] } = entry.data;
 
 const branded = `${heading} | ${SITE.name}`;
 const title = branded.length <= 60 ? branded : heading;
@@ -27,9 +28,13 @@ const jsonLd = [
     modified: updated,
     image: new URL('/og-default.png', Astro.site).href,
   }),
+  ...(faq.length ? [faqLd(faq)] : []),
 ];
 
-const toc = headings.filter((h) => h.depth === 2 && h.slug !== 'sources');
+const toc = [
+  ...headings.filter((h) => h.depth === 2 && h.slug !== 'sources'),
+  ...(faq.length ? [{ depth: 2, slug: 'faq', text: 'Frequently asked questions' }] : []),
+];
 ---
 
 <Base {title} {description} type="article" {jsonLd}>
@@ -55,6 +60,12 @@ const toc = headings.filter((h) => h.depth === 2 && h.slug !== 'sources');
         </nav>
       )}
       <Content />
+      {faq.length > 0 && (
+        <>
+          <h2 id="faq">Frequently asked questions</h2>
+          <FAQ items={faq} />
+        </>
+      )}
       <div class="callout">
         <p>Want to see where your rank could land? Try the <a href="/jee-main-college-predictor">JEE Main college predictor</a>.</p>
       </div>

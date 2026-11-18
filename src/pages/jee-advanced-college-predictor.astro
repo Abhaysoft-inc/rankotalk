@@ -7,16 +7,16 @@ import Predictor from '../components/predictor/Predictor.tsx';
 import { SITE, OFFICIAL } from '../config';
 import { faqLd, webAppLd } from '../lib/schema';
 
-const title = `JEE Advanced College Predictor ${SITE.examYear} by Rank | ${SITE.name}`;
+const title = `JEE Advanced IIT College Predictor ${SITE.examYear} | ${SITE.name}`;
 const description =
-  'Free JEE Advanced college predictor for IITs. Enter your rank and category to find eligible branches across all 23 IITs in JoSAA. No login needed.';
+  'Free JEE Advanced (IIT) college predictor. Enter your JEE Advanced rank, category and gender to see Safe, Moderate and Reach options across the 23 IITs.';
 
-const updated = '2026-11-09';
+const updated = '2026-11-18';
 
 const faqs = [
   {
     q: 'What is the JEE Advanced college predictor?',
-    a: 'The JEE Advanced college predictor is a free tool that compares your JEE Advanced rank against official JoSAA opening and closing ranks from past counselling rounds across all 23 Indian Institutes of Technology (IITs).',
+    a: 'It is a free tool, also called an IIT college predictor, that compares your JEE Advanced rank with past closing ranks of IIT programs and sorts them into Safe, Moderate and Reach. It gives an estimate, not an allotment; JoSAA makes the real allotment.',
   },
   {
     q: 'Is there any Home State quota for IITs?',
@@ -24,11 +24,11 @@ const faqs = [
   },
   {
     q: 'Can I get an IIT with a rank of 10,000 in JEE Advanced?',
-    a: 'Yes. In the General (OPEN) category, an All India Rank of 10,000 comfortably opens up core engineering branches (Civil, Chemical, Metallurgy, Mining, Materials) at newer 2nd-gen and 3rd-gen IITs (such as IIT Patna, IIT Mandi, IIT Bhubaneswar, IIT Jammu, and IIT Dharwad). For reserved categories (OBC-NCL, EWS, SC, ST), a 10,000 CRL rank translates to significantly higher category rank standings, unlocking CSE and Electrical branches.',
+    a: 'It depends on the program, your category and your gender pool. A rank gets you a seat only if it is within that program’s closing rank for your seat type in that year. Enter your rank in the predictor, then check the official JoSAA opening and closing ranks for the programs you shortlist.',
   },
   {
     q: 'What rank is needed for Computer Science (CSE) at top IITs?',
-    a: 'For General (OPEN) candidates, CSE at IIT Bombay typically closes around AIR 65–70, IIT Delhi around AIR 115, IIT Madras around AIR 160, and IIT Kanpur around AIR 240. The top 7 IITs generally close all CSE seats within the top 600 to 1,000 ranks.',
+    a: 'Computer Science is usually among the first programs to fill at every IIT, so its closing ranks are among the lowest. The exact closing rank for each IIT, category and round is published by JoSAA in its opening and closing rank archive on josaa.admissions.nic.in. Use that archive for exact figures.',
   },
   {
     q: 'Which rank should I enter: Common Rank List (CRL) or Category Rank?',
@@ -40,11 +40,11 @@ const faqs = [
   },
   {
     q: 'How does the female-only supernumerary pool work in IITs?',
-    a: 'To maintain at least 20% female enrollment in every program, IITs create supernumerary female-only seats. If you select Female under Gender, the predictor evaluates both gender-neutral seats and the relaxed cutoffs of the female-only pool.',
+    a: 'IITs create supernumerary female-only seats to raise the share of women to at least 20%. Female candidates compete for both gender-neutral and female-only seats. If you select Female under Gender, the predictor considers both pools.',
   },
   {
     q: 'What Class 12 marks are required for IIT admission?',
-    a: 'Under JoSAA Business Rules (Annexure 2a), candidates must either secure at least 75% aggregate marks in Class 12 with Physics, Chemistry, and Mathematics (65% for SC, ST, PwD), or fall within the category-wise top 20 percentile of their respective qualifying board.',
+    a: 'Under the JoSAA business rules (Annexure 2(a)), you need either at least 75% aggregate in five Class 12 subjects with Physics, Chemistry and Mathematics compulsory (65% for SC, ST and PwD), or a place in the category-wise top 20 percentile of your board.',
   },
 ];
 
@@ -61,7 +61,7 @@ const toc = [
   ['how-it-works', 'How the IIT college predictor works'],
   ['all-india-quota', 'Why IITs have no Home State quota'],
   ['iit-generations', 'The three generations of IITs'],
-  ['rank-expectations', 'What kind of branches to expect at your rank'],
+  ['rank-expectations', 'How to read your rank'],
   ['female-pool', 'Female-only supernumerary seats in IITs'],
   ['class-12-eligibility', 'Class 12 performance rules for IITs'],
   ['faq', 'Frequently asked questions'],
@@ -78,7 +78,7 @@ const toc = [
     />
 
     <div class="page-head">
-      <h1>JEE Advanced College Predictor {SITE.examYear}</h1>
+      <h1>JEE Advanced (IIT) College Predictor {SITE.examYear}</h1>
       <p class="lead">
         Find out which of the 23 Indian Institutes of Technology (IITs) and engineering branches you can target with your
         JEE Advanced All India Rank. 100% free, no login or phone number required, and zero spam.
@@ -101,8 +101,8 @@ const toc = [
         is conducted centrally by the Joint Seat Allocation Authority (JoSAA) based strictly on your <strong>JEE Advanced rank</strong>.
       </p>
       <p>
-        This predictor compares your JEE Advanced rank against verified opening and closing ranks from prior JoSAA rounds.
-        It evaluates the programs you qualify for and classifies each choice into:
+        This IIT college predictor compares your JEE Advanced rank with past closing ranks of IIT programs, as explained on
+        the <a href="/methodology">methodology page</a>. It sorts each program into:
       </p>
       <ul>
         <li><span class="tag tag-safe">Safe</span> — Your rank is comfortably better than the past closing rank.</li>
@@ -125,65 +125,56 @@ const toc = [
 
       <h2 id="iit-generations">The three generations of IITs</h2>
       <p>
-        During JoSAA choice filling, candidates generally balance institute reputation against branch preference across the three tiers of IITs:
+        IITs are often grouped by when they were set up. The grouping is informal, but it helps when you compare
+        institutes during choice filling.
       </p>
-      <ol>
-        <li>
-          <strong>1st Generation IITs (The "Old Seven"):</strong> IIT Bombay, IIT Delhi, IIT Madras, IIT Kanpur, IIT Kharagpur,
-          IIT Roorkee, and IIT Guwahati. Renowned for massive alumni networks, cutting-edge research infrastructure, and top-tier global placements.
-        </li>
-        <li>
-          <strong>2nd Generation IITs (Established 2008–2009):</strong> IIT Hyderabad, IIT (BHU) Varanasi, IIT (ISM) Dhanbad,
-          IIT Indore, IIT Gandhinagar, IIT Ropar, IIT Patna, IIT Bhubaneswar, and IIT Mandi. Many of these (especially IIT Hyderabad and IIT BHU) rival older IITs in modern curriculum and high placement figures.
-        </li>
-        <li>
-          <strong>3rd Generation IITs (Established 2015–2016):</strong> IIT Jodhpur, IIT Tirupati, IIT Palakkad, IIT Goa,
-          IIT Dharwad, IIT Bhilai, and IIT Jammu. Newer campuses with rapidly expanding infrastructure, offering accessible entry cutoffs for core branches.
-        </li>
-      </ol>
-
-      <h2 id="rank-expectations">What kind of branches to expect at your rank</h2>
       <div class="table-wrap">
         <table>
           <thead>
-            <tr>
-              <th scope="col">JEE Advanced CRL Rank</th>
-              <th scope="col">Typical Opportunities (General Category)</th>
-            </tr>
+            <tr><th scope="col">Group</th><th scope="col">IITs</th></tr>
           </thead>
           <tbody>
             <tr>
-              <td class="num">Top 1,000</td>
-              <td>Computer Science and Electrical Engineering at the Old 7 IITs (Bombay, Delhi, Madras, Kanpur, Kharagpur).</td>
+              <td>Older IITs</td>
+              <td>Kharagpur, Bombay, Madras, Kanpur, Delhi, Guwahati and Roorkee</td>
             </tr>
             <tr>
-              <td class="num">1,000 – 3,500</td>
-              <td>CSE and AI at top 2nd-gen IITs (Hyderabad, BHU, Indore), or Mechanical and Aerospace at top older IITs.</td>
+              <td>Second generation (2008 to 2012)</td>
+              <td>Bhubaneswar, Gandhinagar, Hyderabad, Jodhpur, Patna, Ropar, Indore, Mandi, and IIT (BHU) Varanasi, which became an IIT in 2012</td>
             </tr>
             <tr>
-              <td class="num">3,500 – 7,500</td>
-              <td>Electrical and Mechanical at 2nd-gen IITs; Civil, Chemical, and Metallurgy at older IITs.</td>
-            </tr>
-            <tr>
-              <td class="num">7,500 – 12,000</td>
-              <td>CSE and Electronics at newer 3rd-gen IITs (Tirupati, Palakkad, Jammu); Core branches at mid-tier IITs.</td>
-            </tr>
-            <tr>
-              <td class="num">12,000 – 17,500</td>
-              <td>Civil, Chemical, Mining, and Materials Engineering at 3rd-gen IITs and 5-year integrated BS/MS programs.</td>
+              <td>Third generation (2015 and 2016)</td>
+              <td>Palakkad, Tirupati, Bhilai, Dharwad, Goa, Jammu, and IIT (ISM) Dhanbad, which became an IIT in 2016</td>
             </tr>
           </tbody>
         </table>
       </div>
 
+      <h2 id="rank-expectations">How to read your rank</h2>
+      <ul>
+        <li><strong>CRL rank</strong> is your rank in the common list. Everyone competes for OPEN seats with it.</li>
+        <li><strong>Category rank</strong> (GEN-EWS, OBC-NCL, SC, ST, PwD) is a separate, smaller number. Reserved-category
+          candidates are considered for OPEN seats with their CRL rank and for their category's seats with the category rank.</li>
+        <li><strong>Closing ranks change</strong> every year and every round, with the number of seats and candidates.
+          Treat a prediction as a range, not a promise.</li>
+        <li><strong>Check the official numbers.</strong> JoSAA publishes the opening and closing rank of every program,
+          category and round in its <a href="https://josaa.admissions.nic.in/applicant/seatmatrix/openingclosingrankarchieve.aspx" rel="noopener" target="_blank">opening and closing rank archive</a>.</li>
+      </ul>
+      <p>
+        Then order your choices by preference, not by how likely they are, using the
+        <a href="/guides/josaa-choice-filling-strategy">choice filling strategy guide</a>, and learn what
+        <a href="/guides/josaa-freeze-float-slide">Freeze, Float and Slide</a> mean before round 1.
+      </p>
+
       <h2 id="female-pool">Female-only supernumerary seats in IITs</h2>
       <p>
-        In accordance with the directive of the Ministry of Education, all IITs offer supernumerary seats for female candidates
-        to ensure women make up at least 20% of undergraduate cohorts.
+        IITs create supernumerary seats for female candidates to raise the share of women in undergraduate programs to at
+        least 20%, as explained in the JoSAA business rules and FAQs.
       </p>
       <p>
-        These are <strong>additive seats</strong> that do not reduce the number of gender-neutral seats. Cutoffs for the female-only
-        pool are often 20% to 40% more relaxed than the corresponding gender-neutral opening and closing ranks.
+        These are <strong>additional seats</strong>: they do not reduce the number of gender-neutral seats, and female
+        candidates are considered for both pools. Closing ranks for female-only seats are published separately in the
+        JoSAA archive.
       </p>
 
       <h2 id="class-12-eligibility">Class 12 performance rules for IITs</h2>
@@ -196,8 +187,10 @@ const toc = [
       </ol>
       <p>
         Make sure you have all required paperwork prepared beforehand by reviewing our
-        <a href="/guides/documents-required-for-josaa-reporting">JoSAA Documents Checklist</a> and
-        <a href="/guides/josaa-undertaking-form">JoSAA Undertaking Form Guide</a>.
+        <a href="/guides/documents-required-for-josaa-reporting">JoSAA documents checklist</a> and
+        <a href="/guides/josaa-undertaking-form">JoSAA undertaking form guide</a>. The
+        <a href="/guides/josaa-eligibility-criteria">JoSAA eligibility guide</a> lists the 2026 top 20 percentile
+        cut-offs for major boards.
       </p>
 
       <h2 id="faq">Frequently asked questions</h2>

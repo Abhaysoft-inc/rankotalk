@@ -14,6 +14,16 @@ Nothing should go live until every item in **Gate** is done.
 
 ## Domain move: rankotalk.vercel.app to rankotalk.in
 
+> **Open issue found on 2026-11-18.** The live site has the redirect the wrong way round:
+> `https://rankotalk.in/` returns a 308 to `https://www.rankotalk.in/`, and `rankotalk.vercel.app` also redirects to `www`.
+> But every canonical tag, the sitemap and llms.txt use `https://rankotalk.in` (from `SITE_URL`). So Google is told that the canonical
+> URL is one that redirects away, which sends mixed signals and slows indexing.
+>
+> **Fix (Vercel dashboard, about 2 minutes):** Project → Settings → Domains. Set `rankotalk.in` as the primary domain, and edit
+> `www.rankotalk.in` to "Redirect to Another Domain" → `rankotalk.in` (308). Edit `rankotalk.vercel.app` to redirect to `rankotalk.in`,
+> not `www`. Then check: `curl -I https://www.rankotalk.in/guides` should show a redirect to `https://rankotalk.in/guides`, and
+> `curl -I https://rankotalk.in/guides` should return 200. Keep `SITE_URL=https://rankotalk.in`.
+
 Do these in order. All of them are free.
 
 1. **Vercel → Project → Settings → Domains → Add `rankotalk.in`.** Also add `www.rankotalk.in` and set it to redirect to the bare domain.
@@ -21,7 +31,8 @@ Do these in order. All of them are free.
 3. **Vercel → Settings → Environment Variables:** set `SITE_URL=https://rankotalk.in`. Also update `PUBLIC_GOOGLE_SITE_VERIFICATION` if you verify the new property with a meta tag (see step 6). Redeploy.
 4. **Redirect the old address.** In Domains, edit `rankotalk.vercel.app` and choose "Redirect to Another Domain" → `rankotalk.in`, permanent. Keep it on for as long as you can; Google suggests at least 180 days.
 5. **Check the live site:** every old URL should land on the same path at `rankotalk.in`; "view source" on 3 pages should show `<link rel="canonical">` with `rankotalk.in`; open `/sitemap-index.xml`, `/robots.txt` and `/llms.txt` on the new domain.
-6. **Google Search Console:** add a new property for `rankotalk.in`. A Domain property verified with a DNS TXT record needs no code change. Submit `https://rankotalk.in/sitemap-index.xml`, then use URL Inspection → Request indexing on the home page and the main tool pages. Keep the old property to watch the redirects. The Change of Address tool is meant for moves between domains you own, so it is not needed here; the redirects do the job.
+6. **Google Search Console:** add a new property for `rankotalk.in`. A Domain property verified with a DNS TXT record needs no code change. Submit `https://rankotalk.in/sitemap-index.xml`, then use URL Inspection → Request indexing on the home page and the main tool pages. Keep the old property to watch the redirects.
+   **Change of Address:** Google's site-move guide says to submit a Change of Address when moving from one domain or subdomain to another, which includes `rankotalk.vercel.app` → `rankotalk.in`. In the old `https://rankotalk.vercel.app/` URL-prefix property: Settings → Change of address → pick the `rankotalk.in` property. It only works once the old URLs return a single 301/308 to the same path on `rankotalk.in` (fix the www issue above first).
 7. **Bing Webmaster Tools:** add `rankotalk.in` (import from Search Console) and submit the sitemap.
 8. **IndexNow:** after the deploy, run `SITE_URL=https://rankotalk.in npm run indexnow`.
 9. **Update every link you control:** social profiles, Quora and Reddit answers, and anything you have shared.
@@ -44,6 +55,19 @@ Do these in order. All of them are free.
 - [ ] View source on 3 live pages and confirm `<link rel="canonical">` is the clean URL (no `.html`, same domain you are indexing).
 - [ ] Open `/robots.txt`, `/sitemap-index.xml`, `/llms.txt` and `/.well-known/security.txt` on the live domain.
 - [ ] Check the social preview of the hub page (paste the link into WhatsApp or a Facebook/LinkedIn debugger).
+
+## SEO growth tasks (from the GSC review on 2026-11-18)
+
+Content work done on 2026-11-18: the documents, undertaking and process guides were rewritten against the JoSAA 2026 business rules; seven new guides were added (Freeze/Float/Slide, mock allotment and rounds, eligibility, fees and refunds, CSAB special rounds, category certificate formats, NTA score vs percentile); the percentile page gained rank-to-percentile tables using NTA's 2026 candidate count; the JEE Advanced page title now says "IIT".
+
+- [ ] Fix the www/apex redirect (top of this file), then request indexing in Google Search Console and Bing for:
+  `/guides/josaa-freeze-float-slide`, `/guides/josaa-mock-allotment-and-rounds`, `/guides/josaa-eligibility-criteria`,
+  `/guides/josaa-seat-acceptance-fee-and-refund`, `/guides/csab-special-rounds`, `/guides/josaa-category-certificate-formats`,
+  `/guides/nta-score-vs-percentile`, plus the updated `/guides/documents-required-for-josaa-reporting`, `/guides/josaa-undertaking-form`,
+  `/guides/josaa-counselling-process`, `/jee-main-percentile-vs-rank` and `/jee-advanced-college-predictor`. Run `npm run indexnow` after the deploy.
+- [ ] Backlinks (the site has almost none). Answer real questions on Quora and r/JEENEETards and link a guide only where it answers the question; reach out to school, coaching and education blogs that list counselling resources. Aim for 5 to 10 genuine links in the next month.
+- [ ] Connect real JoSAA closing-rank data to the predictor (`loadCutoffs()` in `src/components/predictor/data.ts`). The main keyword will not move without it.
+- [ ] Before JoSAA 2027 (June): replace the 2026 dates, fees and cut-offs in the guides with the 2027 business rules, and update the percentile page's candidate count once NTA publishes the 2027 result.
 
 ## Keep up to date
 

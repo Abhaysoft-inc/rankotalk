@@ -5,7 +5,7 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { SITE } from '../../config';
 
 const title = `JoSAA Counselling Guides | ${SITE.name}`;
-const description = 'Plain-language guides to JoSAA counselling: the process, choice filling, Home State quota and the documents you need.';
+const description = 'Plain-language JoSAA and JEE Main guides: the process, choice filling, Freeze, Float and Slide, documents, fees, eligibility, CSAB and NTA scores.';
 
 const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.data.order);
 ---

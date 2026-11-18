@@ -1,93 +1,124 @@
 ---
 title: "JoSAA Undertaking Form: Formats, Rules & How to Fill"
-description: "Guide to JoSAA undertaking forms: OBC declaration, category change, seat withdrawal, who needs one, when they are rejected, and how to upload during reporting."
+description: "Every JoSAA undertaking form explained: OBC undertaking, category change, seat withdrawal and Maharashtra caste validity. Who needs each one and how to fill it."
 published: "2026-11-09"
-updated: "2026-11-09"
+updated: "2026-11-18"
 order: 5
+faq:
+  - q: "What is the JoSAA undertaking form?"
+    a: "It is a signed declaration in a format published by JoSAA. The most common one is the undertaking for OBC candidates, which declares that you belong to a central-list OBC community and are not in the creamy layer. JoSAA also publishes declarations for category change, seat withdrawal and the Maharashtra caste validity certificate."
+  - q: "Where can I download the JoSAA undertaking form?"
+    a: "From the certificate formats page of the official JoSAA website, josaa.nic.in/certificate-format. Formats are published again for each year, so use the one for the current year."
+  - q: "Does the OBC undertaking need a parent's signature?"
+    a: "The 2026 OBC undertaking has a signature line for the candidate only, and says an undertaking not signed by the candidate will be rejected. The category change and withdrawal forms need both the candidate's and a parent's or guardian's signature."
+  - q: "Do I need stamp paper or notarisation for a JoSAA undertaking?"
+    a: "The JoSAA formats are plain forms that you print, sign, scan and upload. They do not ask for stamp paper or notarisation."
+  - q: "Can an undertaking replace a missing category certificate?"
+    a: "No. The OBC undertaking is a declaration in addition to the OBC-NCL certificate, not a replacement. If you cannot produce a valid category certificate, the category change form moves you to the GEN category: your reserved-category seat is cancelled and you are considered as GEN in the next round."
+  - q: "What happens after I submit the withdrawal form?"
+    a: "You confirm the request with an OTP, and the reporting officer accepts it, rejects it or raises a query. If it is accepted, your seat is cancelled, you leave JoSAA for that year, and the seat acceptance fee is refunded minus ₹7,000."
 ---
 
-During JoSAA counselling and online reporting, candidates frequently run into document discrepancies or missing certificates. When this happens, students search urgently for the **JoSAA undertaking form** to prevent their seat from being cancelled.
+A JoSAA undertaking is a signed declaration in a format published by JoSAA. You upload it on the JoSAA portal during online reporting, or in reply to a query from the verifying officer. Each form is for one specific situation, and none of them replaces a required certificate.
 
-An undertaking in JoSAA is an official self-declaration submitted on a prescribed format. Here is a factual guide to what undertakings exist, who needs them, when JoSAA rejects them, and how to fill and upload them correctly.
+JoSAA published five such declarations for 2026 on its [certificate formats page](https://josaa.nic.in/certificate-format/). This guide covers what each one says, who needs it, and how to fill and upload it.
 
-## What is a JoSAA undertaking?
+## The JoSAA undertaking forms at a glance
 
-A JoSAA undertaking is a formal written declaration signed by the candidate and their parent or legal guardian. It is submitted through the JoSAA candidate portal during online reporting or in response to a query raised by verifying officers.
+| Form | Who needs it | Who signs | What it does |
+| --- | --- | --- | --- |
+| Undertaking for OBC | Candidates with an OBC-NCL seat | Candidate | Declares central-list OBC status and non-creamy layer |
+| Category change: OBC-NCL / GEN-EWS to GEN | Candidates who cannot get a valid OBC-NCL or EWS certificate | Candidate and parent | Gives up the category and asks to be considered as GEN |
+| Category change: SC / ST to GEN | Candidates who cannot get a valid SC or ST certificate | Candidate and parent | Gives up the category and asks to be considered as GEN |
+| Withdrawal of allotted seat (Annexure 8) | Candidates leaving JoSAA after accepting a seat | Candidate and parent or guardian | Cancels the seat and ends participation in JoSAA |
+| Caste validity undertaking (Maharashtra, NIT+ system) | Maharashtra SC, ST and OBC-NCL candidates without a caste validity certificate | Candidate and parent or guardian | Promises the caste validity certificate at physical reporting |
 
-Under ordinary circumstances, you must upload original, valid documents. An undertaking is used only for specific situations sanctioned under JoSAA Business Rules—such as declaring Non-Creamy Layer status, declaring withdrawal from seat allocation, or undertaking category conversion.
+## Undertaking for OBC candidates
 
-> [!NOTE]
-> JoSAA undertakings are standard PDF forms published directly on the official portal ([josaa.nic.in](https://josaa.nic.in)). Unless you have an official name mismatch requiring a legal affidavit, you do **not** need stamp papers or court notarisation for standard JoSAA undertaking forms.
+**Who needs it:** candidates who are allotted a seat in the OBC-NCL category.
 
-## When is an undertaking needed in JoSAA?
+**What it declares:**
 
-During online reporting, the verifying officer checks every scanned document. If an uploaded document is questionable, a **portal query** is raised. This is where an undertaking is commonly required:
+- you belong to a community recognised as a backward class by the Government of India, under the DoPT office memorandum of 8 September 1993,
+- you are not in the creamy layer as defined in that memorandum, as modified on 13 September 2017,
+- your parents' status and income are within the creamy layer limits for the financial year ending on 31 March of the exam year.
 
-![JoSAA Online Reporting and Verification Query Flowchart](/diagrams/josaa-reporting-flowchart.svg)
+**Signature:** the candidate signs and dates it. The form itself says that an undertaking not signed by the candidate will be rejected.
 
-Under the official JoSAA certificate formats and Business Rules, there are four primary types of undertakings and declarations:
+This undertaking goes **with** your OBC-NCL certificate, not instead of it. The certificate still has to meet the date rule explained in the [documents guide](/guides/documents-required-for-josaa-reporting).
 
-### 1. Form – Undertaking for OBC Candidates
-- **Who needs it:** Candidates allotted a seat under the OBC-NCL category.
-- **What it declares:** The candidate declares that they belong to a community recognized as backward by the Government of India (Central List, available on [ncbc.nic.in](https://www.ncbc.nic.in)), that they do not belong to the Creamy Layer, and that parental income is within the prescribed limits for the financial year ending on March 31 of the examination year.
-- **Key requirement:** It must be signed and dated by the candidate. Any undertaking submitted without the candidate's signature is rejected automatically.
+## Category change forms (to GEN)
 
-### 2. Annexure 8: Seat Withdrawal Form (Withdrawal Undertaking)
-- **Who needs it:** Any candidate who was allotted and accepted a seat in Rounds 1 to 5 but wishes to exit counselling and claim a partial refund of their Seat Acceptance Fee.
-- **What it declares:** You state your allotted institute and branch, mother's name, reason for withdrawal, and confirm you understand that your seat will be cancelled and that you are forfeiting eligibility for any further JoSAA rounds.
-- **Signatures required:** **Both** candidate and parent/guardian signatures are strictly mandatory. JoSAA explicitly states that a withdrawal request without the parent's signature will be rejected.
+There are two versions: one for OBC-NCL and GEN-EWS, and one for SC and ST.
 
-### 3. Maharashtra Caste Validity Certificate Undertaking (NIT+ System)
-- **Who needs it:** SC, ST, and OBC-NCL candidates from Maharashtra State taking admission in the NIT+ system (NITs, IIEST, IIITs, GFTIs).
-- **Why it is needed:** Maharashtra requires caste certificates to be validated by the Social Welfare Department (for SC and OBC) or Tribal Welfare Department (for ST). If the validation process is pending, candidates must upload this specific undertaking format from the JoSAA portal promising submission before physical reporting.
+**Who needs them:** candidates who registered in a reserved category but cannot produce a valid certificate. For example, an OBC-NCL certificate issued before 1 April of the exam year that cannot be verified online.
 
-### 4. Category Change Undertaking / Query Response Declaration
-- **Who needs it:** Candidates who claimed GEN-EWS, OBC-NCL, SC, or ST during registration but whose certificate is rejected during online verification (e.g., certificate issued before April 1, 2026, or issued in a state format not on the central list).
-- **What it declares:** The candidate accepts conversion to the OPEN / General category under Clause 74 of the JoSAA Business Rules, provided their All India Rank (CRL) meets the General cutoff.
+**What you declare:**
 
-## When an undertaking is NOT accepted
+- you could not get the required certificate, so you want your category changed to GEN,
+- you will not get the benefits of that category, and the change is final for the rest of JoSAA and CSAB that year,
+- the seat allotted to you in the reserved category will be cancelled, and you will be considered for a fresh seat as GEN in the next round, if there is one.
 
-Many students assume an undertaking can buy time for any missing paper. That is false. Under JoSAA Business Rules, the verifying officers will **reject** your documents and cancel your seat if you submit an undertaking for the following:
+**Signatures:** the candidate and the father or mother.
 
-- **Class 10 certificate / Birth Certificate:** Required as mandatory proof of Date of Birth.
-- **Class 12 marksheet:** You must meet the 75% aggregate criteria (65% for SC/ST/PwD) or be in the top 20 percentile of your board. An undertaking cannot substitute for failing or missing marks.
-- **PwD Certificate / UDID Card:** Candidates claiming PwD reservation cannot defer their disability proof. For IITs, candidates must also appear for scheduled physical verification at an IIT/IISc reporting centre.
-- **Seat Acceptance Fee (SAF):** ₹30,000 (GEN/OBC/EWS) or ₹15,000 (SC/ST/PwD). JoSAA does not permit fee payment deferrals. Document verification begins only after the fee is paid online.
+Think before you sign. If your rank is too low for a GEN seat in your choices, you may get no seat at all in the next round. If your certificate only has a fixable problem, such as a wrong issue date, getting a fresh certificate may be the better route while the round is still open.
 
-## What happens if your category certificate is invalid?
+## Seat withdrawal form (Annexure 8)
 
-If you cannot produce a valid central category certificate or an accepted undertaking during the online verification window, JoSAA does not immediately disqualify you from the exam—instead, your category tag is modified according to **Clause 74**:
+**Who needs it:** candidates who have accepted a seat and want to leave JoSAA completely.
 
-| Original Tag | Changed Tag | Condition |
-| :--- | :--- | :--- |
-| **GEN-EWS** | **GEN** | Invalid EWS certificate or wrong financial year |
-| **OBC-NCL** | **GEN** | Certificate issued before April 1, 2026, or non-central format |
-| **SC / ST** | **GEN** | Invalid caste certificate or unapproved issuing authority |
-| **GEN-PwD** | **GEN** | Failed PwD verification / missing UDID or medical board review |
+**What you write:** your name, JEE Main application number, the branch and institute allotted, your mother's name, and the reason for withdrawing. You confirm that the seat will be cancelled and that you will not be considered in any later JoSAA round.
 
-If your category changes to GEN:
-1. If your General CRL was sufficient to obtain the seat in that round, your seat will be re-allocated under OPEN in the next round.
-2. If your General CRL is not high enough for that particular seat, the seat is cancelled, but you remain eligible for subsequent rounds under the OPEN category.
+**Signatures:** the candidate and a parent or guardian. JoSAA states that the form will not be accepted without the parent's or guardian's signature.
 
-## How to download, fill, and upload the undertaking
+**When:** in 2026 withdrawal was open from round 2 up to the end of round 4 for IIT and IISc seats, and up to the final round for NIT+ seats. The refund is the seat acceptance fee minus ₹7,000. Details are in the [fee and refund guide](/guides/josaa-seat-acceptance-fee-and-refund).
 
-Follow these steps when prompted to submit an undertaking:
+**What happens next:** you submit the request, confirm it with an OTP sent to your mobile and email, and the reporting officer accepts it, rejects it or raises a query. You can cancel the request only before the officer accepts it.
 
-1. **Download the exact official form:** Go to [josaa.nic.in](https://josaa.nic.in) and click on **Certificate Formats**. Never download blank formats from untrusted coaching blogs.
-2. **Fill in all details accurately:** Write your full name and Roll Number / Application Number exactly as shown on your JEE Main and JEE Advanced admit cards.
-3. **Double-check signatures:** Ensure you sign and your parent/guardian signs where indicated. An unsigned form will trigger an immediate discrepancy query.
-4. **Scan clearly to PDF:** Scan the entire page in high resolution (avoid shadows, cropped edges, or blurred text). Keep the file size within the JoSAA upload limit (typically 100 KB to 500 KB).
-5. **Upload under Query Response:** Log into the JoSAA reporting portal. Navigate to the **Seat Acceptance / Query Response** tab, upload the PDF, and click submit. Monitor your portal dashboard until the verifying officer approves the upload and changes your status to "Seat Confirmed".
+## Caste validity undertaking (Maharashtra, NIT+ system)
+
+**Who needs it:** SC, ST and OBC-NCL candidates from Maharashtra who are allotted a seat in the NIT+ system (NITs, IIEST, IIITs and other GFTIs) and do not yet have a caste validity certificate.
+
+**What you promise:** to submit the caste validity certificate, issued by the competent authority, at the time of physical reporting at the admitting institute. If you don't, or if any information is found to be wrong, the institute can cancel your admission, and the institute's own refund rules apply.
+
+**Signatures:** the candidate and a guardian or parent.
+
+## What an undertaking cannot do
+
+An undertaking is not a way to buy time for any missing document. These cannot be replaced by a declaration:
+
+- **Proof of date of birth** (Class 10 certificate, Aadhaar or birth certificate).
+- **The Class 12 marksheet.** You must meet the 75% (65% for SC, ST and PwD) or top 20 percentile rule. See the [eligibility guide](/guides/josaa-eligibility-criteria).
+- **The seat acceptance fee.** Documents are not verified until the fee is paid, and not paying it is treated as rejecting the seat.
+- **The PwD certificate or UDID card**, if you claim a PwD seat.
+
+## What happens if a category certificate is invalid
+
+If a category document is found invalid or missing, JoSAA changes your category tag for seat allocation (Clause 74). Clause 75 then decides what happens to your seat:
+
+| Your seat was in | What happens |
+| --- | --- |
+| The OPEN category | The seat is provisionally confirmed, if you meet every other requirement |
+| A reserved category (OBC-NCL, GEN-EWS, SC, ST) | The seat is cancelled, and you are considered with the changed category in later rounds |
+| A PwD category (invalid PwD certificate) | The seat is cancelled, and you are considered in your birth category in later rounds, unless you used a scribe or compensatory time in the exam |
+
+## How to fill and upload an undertaking
+
+1. **Download the current year's format** from the [JoSAA certificate formats page](https://josaa.nic.in/certificate-format/). Don't use a copy from another website.
+2. **Fill in every field.** Write your name and JEE Main application number exactly as they appear on your admit card.
+3. **Sign where the form asks.** Check whether a parent or guardian must also sign; the table above lists who signs each form.
+4. **Scan the whole page clearly** as a PDF, with no cropped edges or shadows. The portal shows the size limit.
+5. **Upload it during online reporting**, or in reply to the query that asked for it, before the round's deadline. Then keep checking the portal until the status changes.
 
 ## Related guides
 
-- [Documents Required for JoSAA Reporting: Complete Checklist](/guides/documents-required-for-josaa-reporting)
-- [JoSAA Counselling Process: Step-by-Step](/guides/josaa-counselling-process)
-- [Home State vs Other State Quota in NITs](/guides/home-state-vs-other-state-quota)
-- [JEE Main College Predictor](/jee-main-college-predictor)
+- [JoSAA documents required: counselling and reporting list](/guides/documents-required-for-josaa-reporting)
+- [JoSAA category certificate formats](/guides/josaa-category-certificate-formats)
+- [JoSAA seat acceptance fee and refund](/guides/josaa-seat-acceptance-fee-and-refund)
+- [JoSAA counselling process](/guides/josaa-counselling-process)
 
 ## Sources
 
-- [JoSAA Official Website (josaa.nic.in)](https://josaa.nic.in)
-- JoSAA 2026 Business Rules for Joint Seat Allocation (Clauses 42, 47, 73, 74 and Annexures 3 & 8)
-- [National Commission for Backward Classes (Central List)](https://ncbc.nic.in)
+- [JoSAA certificate formats (2026)](https://josaa.nic.in/certificate-format/): undertaking for OBC, both category change forms, withdrawal form (Annexure 8), caste validity undertaking
+- [JoSAA 2026 Business Rules](https://josaa.nic.in/document/business-rule-3/): Clauses 42, 58, 63 to 66, 74 and 75
+- [National Commission for Backward Classes (central list)](https://www.ncbc.nic.in)
