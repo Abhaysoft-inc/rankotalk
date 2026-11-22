@@ -8,6 +8,7 @@ import MarksPredictor from '../components/marks/MarksPredictor.tsx';
 import { SITE, OFFICIAL } from '../config';
 import { faqLd, webAppLd } from '../lib/schema';
 import { percentileToRank, rankToPercentile } from '../lib/percentile';
+import marksTable from '../data/marks-percentile-2026.json';
 
 const title = `JEE Main Marks vs Percentile vs Rank Calculator | ${SITE.name}`;
 const description =
@@ -22,6 +23,18 @@ const rows = percentiles.map((p) => ({ p, rank: percentileToRank(p, CANDIDATES_2
 const ranks = [1_000, 5_000, 10_000, 15_000, 20_000, 25_000, 30_000, 40_000, 50_000, 75_000, 1_00_000, 1_50_000, 2_00_000, 2_50_000];
 const rankRows = ranks.map((r) => ({ r, p: rankToPercentile(r, CANDIDATES_2026) }));
 const fmtPct = (p: number) => p.toFixed(2);
+
+// Model estimates saved by scripts/fetch-marks-table.mjs (median and range across shifts). Not official NTA figures.
+const marksRows = marksTable.rows.filter((r) => r.marks >= 10);
+const at = (m: number) => {
+  const r = marksTable.rows.find((x) => x.marks === m);
+  if (!r) throw new Error(`No model row for ${m} marks`);
+  return r;
+};
+const m40 = at(40);
+const m10 = at(10);
+const m20 = at(20);
+const fmt3 = (p: number) => p.toFixed(2);
 
 const faqs = [
   {
@@ -39,6 +52,14 @@ const faqs = [
   {
     q: 'How do I predict my JEE Main percentile from marks?',
     a: 'Enter your marks out of 300 and your shift in the marks predictor on this page. It estimates your percentile with a statistical model of that shift’s 2026 results and converts it to a rank. If you leave the shift blank, it shows the middle estimate and the range across all the shifts it covers.',
+  },
+  {
+    q: 'What percentile is 40 marks in JEE Main?',
+    a: `About ${fmt3(m40.percentile)} percentile, according to the model's middle estimate for 2026, with a range of ${fmt3(m40.low)} to ${fmt3(m40.high)} depending on the shift. That is a rank of about ${m40.rank.toLocaleString('en-IN')}. It is an estimate, not an NTA figure.`,
+  },
+  {
+    q: 'How many marks do I need for 15 percentile in JEE Main?',
+    a: `Between 10 and 20 marks, according to the model's 2026 estimates: 10 marks is about ${fmt3(m10.percentile)} percentile and 20 marks is about ${fmt3(m20.percentile)} percentile in the middle shift. Use the marks vs percentile table on this page, read from the percentile column back to marks.`,
   },
   {
     q: 'How accurate is the marks to percentile predictor?',
@@ -205,11 +226,52 @@ const jsonLd = [
         rank list.
       </p>
 
+      <h2 id="marks-percentile-table">JEE Main marks vs percentile table (model estimate)</h2>
+      <p>
+        This table shows what the marks predictor gives for round scores when no shift is chosen: the middle estimate across
+        the {marksTable.shifts} shifts it covers, and the lowest and highest percentile among those shifts. Ranks use the
+        {candidatesLabel} candidates NTA reported for 2026. These are <strong>estimates from a statistical model</strong>,
+        not official NTA figures. NTA does not publish a marks to percentile table.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <caption>JEE Main 2026 marks vs percentile and rank, model estimates (median across shifts)</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="num">Marks (out of 300)</th>
+              <th scope="col" class="num">Percentile (middle)</th>
+              <th scope="col" class="num">Percentile range by shift</th>
+              <th scope="col" class="num">Rank (about)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {marksRows.map((r) => (
+              <tr>
+                <td class="num">{r.marks}</td>
+                <td class="num">{fmt3(r.percentile)}</td>
+                <td class="num">{fmt3(r.low)} to {fmt3(r.high)}</td>
+                <td class="num">{r.rank.toLocaleString('en-IN')}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p>
+        <strong>Example:</strong> with 40 marks, the middle estimate is {fmt3(m40.percentile)} percentile, but depending on
+        the shift it ranges from {fmt3(m40.low)} to {fmt3(m40.high)}. For your own shift, use the
+        <a href="#marks-heading">marks predictor</a>.
+      </p>
+      <p>
+        <strong>Percentile to marks:</strong> read the table the other way. Find the percentile you want in the middle
+        column and look left for the marks. For example, 15 percentile falls between 10 marks (about {fmt3(m10.percentile)})
+        and 20 marks (about {fmt3(m20.percentile)}).
+      </p>
+
       <h3>The order to use these tools</h3>
       <ol>
-        <li>Before results: estimate your percentile and rank from your marks and shift with the marks predictor.</li>
+        <li>Before results: work out your marks from the answer key (see the <a href="/guides/jee-main-answer-key-challenge">answer key and score calculation guide</a>), then estimate your percentile and rank with the marks predictor.</li>
         <li>After results: convert your official NTA percentile to an expected rank with the percentile calculator.</li>
-        <li>Take the rank to the <a href="/jee-main-college-predictor">college predictor</a>.</li>
+        <li>Take the rank to the <a href="/jee-main-college-predictor">college predictor</a>, and check whether your percentile clears the <a href="/guides/jee-main-cutoff-for-jee-advanced">JEE Main cutoff for JEE Advanced</a>.</li>
       </ol>
 
       <h2 id="differences">Why your official rank can be different</h2>

@@ -1,8 +1,8 @@
 ---
-title: "JoSAA Documents Required: Counselling & Reporting List"
-description: "JoSAA documents required for counselling and online reporting: the official list for IITs and NITs, certificate date rules, formats and how to upload them."
+title: "JoSAA Documents Required 2026: Counselling & Reporting"
+description: "Documents required for JoSAA counselling 2026: the official list for IITs and NITs, certificate date rules, formats, and how to upload them at reporting."
 published: "2026-10-31"
-updated: "2026-11-18"
+updated: "2026-11-22"
 order: 4
 faq:
   - q: "What documents are required for JoSAA counselling?"
@@ -21,7 +21,7 @@ faq:
 
 JoSAA asks for documents only after a seat is allotted to you, during **online reporting** for that round. You upload scanned copies on the JoSAA portal, pay the seat acceptance fee, and answer any query from the verifying officer. Your seat is cancelled if any step is not finished before the round deadline.
 
-This page lists the documents named in the official JoSAA 2026 business rules (Annexure 3), separately for IITs and for the NIT+ system (NITs, IIEST, IIITs and other GFTIs).
+This page lists the documents required for JoSAA counselling 2026, as named in the official business rules (Annexure 3), separately for IITs and for the NIT+ system (NITs, IIEST, IIITs and other GFTIs).
 
 ## Documents required for JoSAA counselling
 

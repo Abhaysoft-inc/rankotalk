@@ -1,0 +1,98 @@
+---
+title: "JEE Main Cutoff for JEE Advanced: 2026 and 2025"
+description: "Official category-wise JEE Main cutoff percentiles to qualify for JEE Advanced in 2026 and 2025, how many qualified, and how the top 2,50,000 rule works."
+published: "2026-11-22"
+updated: "2026-11-22"
+order: 13
+faq:
+  - q: "What is the JEE Main cutoff for JEE Advanced 2026?"
+    a: "According to NTA's press release of 20 April 2026, the lowest qualifying NTA scores were 93.4123549 for UR (General), 82.4164528 for EWS, 80.9232583 for OBC-NCL, 63.9172792 for SC, 52.0174712 for ST and 0.0023186 for UR-PwBD."
+  - q: "How many candidates qualify for JEE Advanced from JEE Main?"
+    a: "The top 2,50,000 successful candidates in JEE Main Paper 1 across all categories, as stated in the JEE Main information bulletin. NTA's category-wise tables added up to 2,50,182 candidates in 2026 and 2,50,236 in 2025, because candidates tied at the cutoff are all included."
+  - q: "Is the JEE Main cutoff in marks or percentile?"
+    a: "NTA publishes it as a percentile, the NTA score. Marks are converted to a percentile inside each shift, so the same percentile can correspond to different marks in different shifts."
+  - q: "Why is the EWS, OBC, SC and ST range starting at 93.09 or 93.41?"
+    a: "Each reserved-category range starts just below the UR cutoff, because reserved-category candidates above the UR cutoff are already counted in the UR-ALL list. The category list then continues down to the category's own cutoff."
+  - q: "Will the JEE Main 2027 cutoff for JEE Advanced be the same?"
+    a: "No one can know before the result. The cutoff is set each year by taking the top 2,50,000 candidates with category-wise quotas, so it depends on how that year's candidates perform. NTA publishes it with the Session 2 result."
+---
+
+**The JEE Main cutoff for JEE Advanced is the lowest NTA score (percentile) that puts you among the top 2,50,000 candidates, counted category-wise.** For 2026, NTA set it at **93.4123549 percentile for General (UR)**, 82.4164528 for EWS, 80.9232583 for OBC-NCL, 63.9172792 for SC and 52.0174712 for ST. These figures are from NTA's official result press release, not estimates.
+
+## JEE Main 2026 cutoff for JEE Advanced (official)
+
+From NTA's press release of 20 April 2026 (declaration of JEE Main 2026 Paper 1 results):
+
+| Category | NTA score from | NTA score to (cutoff) | Candidates |
+| --- | --- | --- | --- |
+| UR (General) | 100.0000000 | 93.4123549 | 96,873 |
+| UR-PwBD | 93.3244144 | 0.0023186 | 4,391 |
+| GEN-EWS | 93.4105172 | 82.4164528 | 25,009 |
+| OBC-NCL | 93.4105172 | 80.9232583 | 67,597 |
+| SC | 93.4105172 | 63.9172792 | 37,522 |
+| ST | 93.4041748 | 52.0174712 | 18,790 |
+| **Total** | | | **2,50,182** |
+
+The "NTA score to" column is the cutoff: the lowest score in each category that qualified. The total is the sum of the six rows.
+
+## JEE Main 2025 cutoff for JEE Advanced (official)
+
+From NTA's press release declaring the JEE Main 2025 Paper 1 results (April 2025):
+
+| Category | NTA score from | NTA score to (cutoff) | Candidates |
+| --- | --- | --- | --- |
+| UR (General) | 100 | 93.1023262 | 97,321 |
+| UR-PwBD | 93.0950208 | 0.0079349 | 3,950 |
+| GEN-EWS | 93.0950208 | 80.3830119 | 25,009 |
+| OBC-NCL | 93.0950208 | 79.4313582 | 67,614 |
+| SC | 93.0950208 | 61.1526933 | 37,519 |
+| ST | 93.0950208 | 47.9026465 | 18,823 |
+| **Total** | | | **2,50,236** |
+
+## 2026 vs 2025 at a glance
+
+| Category | 2025 cutoff | 2026 cutoff | Change (2026 − 2025) |
+| --- | --- | --- | --- |
+| UR (General) | 93.1023262 | 93.4123549 | +0.3100287 |
+| GEN-EWS | 80.3830119 | 82.4164528 | +2.0334409 |
+| OBC-NCL | 79.4313582 | 80.9232583 | +1.4919001 |
+| SC | 61.1526933 | 63.9172792 | +2.7645859 |
+| ST | 47.9026465 | 52.0174712 | +4.1148247 |
+| UR-PwBD | 0.0079349 | 0.0023186 | −0.0056163 |
+
+Every category except UR-PwBD needed a higher percentile in 2026 than in 2025. The change column is simple subtraction of NTA's two figures.
+
+## How the cutoff is decided
+
+1. **The top 2,50,000 rule.** The JEE Main 2027 information bulletin says candidates must be among the **top 2,50,000 successful candidates (all categories)** in Paper 1 (B.E./B.Tech.) to be eligible for JEE Advanced. The JEE Advanced brochure sets the final rules.
+2. **Category-wise shares.** The 2,50,000 places follow the reservation shares in the bulletin: 10% GEN-EWS, 27% OBC-NCL, 15% SC and 7.5% ST, with the rest open (UR and UR-PwBD). For example, 27% of 2,50,000 is 67,500, and NTA counted 67,597 OBC-NCL candidates in 2026.
+3. **Ties are kept together.** Everyone with the cutoff score qualifies, which is why the totals are slightly above 2,50,000.
+4. **It is a percentile.** The cutoff is an NTA score, not marks. If the qualifying point falls at different percentiles in different shifts, the bulletin says the lowest of them becomes the cutoff for all shifts.
+
+**Why do the reserved-category ranges start near 93?** Reserved-category candidates who score above the UR cutoff are counted in the UR list. So each category list starts just below the UR cutoff and runs down to its own cutoff.
+
+## What the cutoff means for you
+
+- **Above the cutoff:** you can register for JEE Advanced, subject to its other rules (number of attempts, year of Class 12, and so on). Check them on [jeeadv.ac.in](https://jeeadv.ac.in).
+- **Below the cutoff:** you can't sit JEE Advanced that year, but your JEE Main rank still counts for NITs, IIITs and GFTIs through [JoSAA counselling](/guides/josaa-counselling-process).
+- **The cutoff is not an admission cutoff.** Qualifying for JEE Advanced does not mean an IIT seat. IIT seats go by JEE Advanced rank.
+
+Want to know what percentile your marks may give? Use the [marks to percentile and rank predictor](/jee-main-percentile-vs-rank). For how NTA turns marks into a percentile, read [NTA score vs percentile](/guides/nta-score-vs-percentile).
+
+## Where the 2024 and earlier figures are
+
+NTA publishes these tables in the result press release each year. Its current website, [jeemain.nta.nic.in](https://jeemain.nta.nic.in), lists the 2025 and 2026 releases. We have not added older years, because we could not find them on an NTA website to check against.
+
+## Related pages
+
+- [JEE Main marks vs percentile vs rank calculator](/jee-main-percentile-vs-rank)
+- [NTA score vs percentile](/guides/nta-score-vs-percentile)
+- [JEE Main 2027 exam pattern, marking scheme and dates](/guides/jee-main-exam-pattern)
+- [JEE Advanced (IIT) college predictor](/jee-advanced-college-predictor)
+
+## Sources
+
+- [NTA press release, 20 April 2026: declaration of the result/NTA scores for JEE (Main) 2026 Paper 1](https://jeemain.nta.nic.in/document-category/2026-public-notices/)
+- [NTA press release, April 2025: declaration of the result/NTA scores for JEE (Main) 2025 Paper 1](https://jeemain.nta.nic.in/document-category/2025-public-notices/)
+- [JEE (Main) 2027 Information Bulletin](https://jeemain.nta.nic.in): Chapter 4 (reservations), Clause 11.6.2 and Appendix IV (cutoff rule)
+- [JEE (Advanced) official website](https://jeeadv.ac.in)

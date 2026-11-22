@@ -4,14 +4,15 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import FAQ from '../components/FAQ.astro';
 import AuthorBox from '../components/AuthorBox.astro';
 import AdmissionsCalculator from '../components/admissions/AdmissionsCalculator.tsx';
+import AcceptanceRateCalculator from '../components/admissions/AcceptanceRateCalculator.tsx';
 import { CONCORDANCE } from '../components/admissions/calc';
 import { SITE } from '../config';
 import { faqLd, webAppLd } from '../lib/schema';
 
 const title = `College Admissions Calculator: Your Chances | ${SITE.name}`;
 const description =
-  'Free college admissions calculator. Enter your SAT or ACT, GPA and each college’s acceptance rate and score range to see your Reach, Target and Likely schools.';
-const updated = '2026-10-31';
+  'Free college admissions and chances calculator. Enter your SAT or ACT, GPA and each college’s acceptance rate to see Reach, Target and Likely schools.';
+const updated = '2026-11-22';
 
 const SOURCES = {
   scorecard: 'https://collegescorecard.ed.gov',
@@ -23,6 +24,22 @@ const faqs = [
   {
     q: 'What is a college admissions calculator?',
     a: 'A college admissions calculator compares your test score and GPA with a college’s acceptance rate and the scores of its admitted students, and estimates whether that college is a Reach, Target or Likely school for you.',
+  },
+  {
+    q: 'How do I calculate a college’s acceptance rate?',
+    a: 'Divide the number of first-year applicants the college admitted by the number who applied, and multiply by 100. Take both numbers from section C1 of the college’s Common Data Set for the same year. For example, 6,000 admitted out of 40,000 applicants is 6,000 ÷ 40,000 × 100 = 15%.',
+  },
+  {
+    q: 'What is yield in college admissions?',
+    a: 'Yield is the share of admitted students who enroll: enrolled ÷ admitted × 100. It is also in section C1 of the Common Data Set. A high yield means many admitted students choose that college.',
+  },
+  {
+    q: 'How do I calculate my chances of getting into a college?',
+    a: 'No formula can give an exact chance, because colleges also read essays, recommendations and activities. A practical estimate compares three things: the college’s acceptance rate, where your SAT or ACT falls in its middle 50% range, and your GPA. This college chances calculator does that and sorts each college into Reach, Target or Likely.',
+  },
+  {
+    q: 'Is the acceptance rate my chance of getting in?',
+    a: 'No. It is the share of all applicants who were admitted. Your own chance can be higher or lower depending on your scores, grades and the rest of your application, and on whether you apply early, as an international student or to a specific major.',
   },
   {
     q: 'How accurate are college admissions calculators?',
@@ -70,6 +87,8 @@ const jsonLd = [
 const toc = [
   ['how-it-works', 'How this college admissions calculator works'],
   ['find-numbers', 'Where to find a college’s acceptance rate and score range'],
+  ['acceptance-rate', 'How to calculate a college’s acceptance rate'],
+  ['your-chances', 'How to calculate your chances of getting in'],
   ['reach-target-likely', 'Reach, Target and Likely colleges'],
   ['rules', 'How the result is worked out'],
   ['act-to-sat', 'ACT to SAT conversion table'],
@@ -87,8 +106,10 @@ const toc = [
     <div class="page-head">
       <h1>College Admissions Calculator</h1>
       <p class="lead">
-        Estimate your chances at US colleges. Enter your SAT or ACT score and GPA, add each college with its acceptance
-        rate and middle 50% score range, and see which are Reach, Target or Likely for you. It is free, with no sign-up.
+        Estimate your chances at US colleges with this college chances calculator. Enter your SAT or ACT score and GPA,
+        add each college with its acceptance rate and middle 50% score range, and see which are Reach, Target or Likely for
+        you. Need a college’s acceptance rate first? <a href="#acceptance-rate">Calculate it here</a>. It is free, with no
+        sign-up.
       </p>
     </div>
 
@@ -140,6 +161,54 @@ const toc = [
         Use the most recent year you can find, and the same year for both numbers. If a college is test-optional, remember
         that its published range only includes students who chose to submit scores, so it tends to be higher than the range
         of all admitted students.
+      </p>
+
+      <h2 id="acceptance-rate">How to calculate a college’s acceptance rate</h2>
+      <p>
+        <strong>Acceptance rate = admitted ÷ applied × 100.</strong> Use the number of first-year applicants and the number
+        admitted, both from the same year. The most reliable place to find them is section C1 of the college’s
+        <a href={SOURCES.cds} rel="noopener" target="_blank">Common Data Set</a>, which reports the degree-seeking,
+        first-time, first-year students who applied, were admitted and enrolled.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <caption>Example (invented numbers, for illustration only)</caption>
+          <thead>
+            <tr><th scope="col">Common Data Set C1 line</th><th scope="col" class="num">Number</th><th scope="col">Formula</th><th scope="col" class="num">Result</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Applied</td><td class="num">40,000</td><td></td><td></td></tr>
+            <tr><td>Admitted</td><td class="num">6,000</td><td>6,000 ÷ 40,000 × 100</td><td class="num">15% acceptance rate</td></tr>
+            <tr><td>Enrolled</td><td class="num">2,100</td><td>2,100 ÷ 6,000 × 100</td><td class="num">35% yield</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        In this example, about 1 in 6.7 applicants was admitted, and 35% of admitted students chose to enroll. Enter a real
+        college’s C1 numbers below.
+      </p>
+      <AcceptanceRateCalculator client:visible />
+      <ul>
+        <li><strong>Use first-year numbers only.</strong> Transfer applicants are reported separately and have different rates.</li>
+        <li><strong>Use the same year for both numbers.</strong> Mixing years gives a wrong rate.</li>
+        <li><strong>Overall vs early and international rates.</strong> The C1 rate covers all first-year applicants. Early decision, international or program-level rates can be quite different.</li>
+      </ul>
+
+      <h2 id="your-chances">How to calculate your chances of getting in</h2>
+      <p>
+        No calculator can give your exact chance of admission, because selective colleges read the whole application. What
+        you can estimate well is where you stand against the students a college admits. A practical method:
+      </p>
+      <ol>
+        <li><strong>Start with the acceptance rate.</strong> It sets the ceiling. Below about 15%, a college is a reach for everyone.</li>
+        <li><strong>Place your test score in the middle 50% range.</strong> At or above the 75th percentile is strong; below the 25th percentile is weak for that college.</li>
+        <li><strong>Check your GPA and course rigor.</strong> Strong grades in hard courses support the result; weak ones lower it.</li>
+        <li><strong>Be honest about the rest.</strong> Essays, recommendations and activities move the result up or down.</li>
+      </ol>
+      <p>
+        The <a href="#how-it-works">college admissions calculator</a> at the top of this page does these steps for you, and
+        the <a href="#rules">rules table</a> shows exactly how. The result is a Reach, Target or Likely label rather than a
+        percentage, because a precise-looking percentage would suggest more accuracy than the data allows.
       </p>
 
       <h2 id="reach-target-likely">Reach, Target and Likely colleges</h2>

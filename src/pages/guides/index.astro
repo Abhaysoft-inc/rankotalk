@@ -4,8 +4,8 @@ import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { SITE } from '../../config';
 
-const title = `JoSAA Counselling Guides | ${SITE.name}`;
-const description = 'Plain-language JoSAA and JEE Main guides: the process, choice filling, Freeze, Float and Slide, documents, fees, eligibility, CSAB and NTA scores.';
+const title = `JEE Main and JoSAA Counselling Guides | ${SITE.name}`;
+const description = 'Plain-language JEE Main and JoSAA guides: exam pattern, cutoffs, answer keys, NTA scores, counselling steps, documents, fees, eligibility and CSAB.';
 
 const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.data.order);
 ---
@@ -14,8 +14,8 @@ const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.d
   <div class="container">
     <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Guides', href: '/guides' }]} />
     <div class="page-head">
-      <h1>JoSAA counselling guides</h1>
-      <p class="lead">Short, clear explanations of how counselling works and how to make good choices.</p>
+      <h1>JEE Main and JoSAA counselling guides</h1>
+      <p class="lead">Short, clear explanations of the JEE Main exam, your score and rank, and how JoSAA counselling works, checked against NTA, JoSAA and CSAB documents.</p>
     </div>
     <div class="card-list">
       {guides.map((g) => (

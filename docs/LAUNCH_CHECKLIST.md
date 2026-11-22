@@ -14,19 +14,16 @@ Nothing should go live until every item in **Gate** is done.
 
 ## Domain move: rankotalk.vercel.app to rankotalk.in
 
-> **Open issue found on 2026-11-18.** The live site has the redirect the wrong way round:
-> `https://rankotalk.in/` returns a 308 to `https://www.rankotalk.in/`, and `rankotalk.vercel.app` also redirects to `www`.
-> But every canonical tag, the sitemap and llms.txt use `https://rankotalk.in` (from `SITE_URL`). So Google is told that the canonical
-> URL is one that redirects away, which sends mixed signals and slows indexing.
->
-> **Fix (Vercel dashboard, about 2 minutes):** Project → Settings → Domains. Set `rankotalk.in` as the primary domain, and edit
-> `www.rankotalk.in` to "Redirect to Another Domain" → `rankotalk.in` (308). Edit `rankotalk.vercel.app` to redirect to `rankotalk.in`,
-> not `www`. Then check: `curl -I https://www.rankotalk.in/guides` should show a redirect to `https://rankotalk.in/guides`, and
-> `curl -I https://rankotalk.in/guides` should return 200. Keep `SITE_URL=https://rankotalk.in`.
+> **Decision on 2026-11-22: `www.rankotalk.in` is the canonical domain**, because Google had already indexed the `www` URLs.
+> `rankotalk.in` and `rankotalk.vercel.app` already redirect to `www`, so the Domains settings in Vercel stay as they are.
+> **To do in Vercel:** Project → Settings → Environment Variables → set `SITE_URL=https://www.rankotalk.in` (Production), then redeploy.
+> The code fallback in `astro.config.mjs` and `.env.example` already say `https://www.rankotalk.in`. After the deploy, view source on
+> any page: `<link rel="canonical">` must start with `https://www.rankotalk.in/`, and `/sitemap-index.xml` must list `www` URLs.
+> Wherever the steps below say `rankotalk.in`, use `www.rankotalk.in` (Search Console property, sitemap URL, IndexNow).
 
 Do these in order. All of them are free.
 
-1. **Vercel → Project → Settings → Domains → Add `rankotalk.in`.** Also add `www.rankotalk.in` and set it to redirect to the bare domain.
+1. **Vercel → Project → Settings → Domains → Add `rankotalk.in`.** Also add `www.rankotalk.in` and make it the primary domain; the bare domain redirects to it (done).
 2. **DNS at your registrar:** add exactly the records Vercel shows for the domain. Wait until Vercel shows "Valid Configuration" (minutes to hours).
 3. **Vercel → Settings → Environment Variables:** set `SITE_URL=https://rankotalk.in`. Also update `PUBLIC_GOOGLE_SITE_VERIFICATION` if you verify the new property with a meta tag (see step 6). Redeploy.
 4. **Redirect the old address.** In Domains, edit `rankotalk.vercel.app` and choose "Redirect to Another Domain" → `rankotalk.in`, permanent. Keep it on for as long as you can; Google suggests at least 180 days.
@@ -67,6 +64,7 @@ Content work done on 2026-11-18: the documents, undertaking and process guides w
   `/guides/josaa-counselling-process`, `/jee-main-percentile-vs-rank` and `/jee-advanced-college-predictor`. Run `npm run indexnow` after the deploy.
 - [ ] Backlinks (the site has almost none). Answer real questions on Quora and r/JEENEETards and link a guide only where it answers the question; reach out to school, coaching and education blogs that list counselling resources. Aim for 5 to 10 genuine links in the next month.
 - [ ] Connect real JoSAA closing-rank data to the predictor (`loadCutoffs()` in `src/components/predictor/data.ts`). The main keyword will not move without it.
+- [ ] JEE Main guides added on 2026-11-22 (cutoff, exam pattern, application form, answer key) use the 2027 bulletin and NTA's 2025 and 2026 result releases. After the JEE Main 2027 Session 2 result (April 2027), add the 2027 cutoff table to `/guides/jee-main-cutoff-for-jee-advanced`, add the 2027 Session 1 and 2 answer key windows to `/guides/jee-main-answer-key-challenge`, and refresh `src/data/marks-percentile-2026.json` (`node scripts/fetch-marks-table.mjs`) once the model is retrained.
 - [ ] Before JoSAA 2027 (June): replace the 2026 dates, fees and cut-offs in the guides with the 2027 business rules, and update the percentile page's candidate count once NTA publishes the 2027 result.
 
 ## Keep up to date

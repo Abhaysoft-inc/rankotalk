@@ -2,7 +2,7 @@
 title: "NTA Score vs Percentile: How JEE Main Scores Are Calculated"
 description: "Is the NTA score the same as percentile? How NTA works out the JEE Main percentile from raw marks, normalisation across shifts, tie-breaks and 2026 cut-offs."
 published: "2026-11-18"
-updated: "2026-11-18"
+updated: "2026-11-22"
 order: 12
 faq:
   - q: "Is NTA score and percentile the same?"
@@ -90,6 +90,8 @@ Use the [JEE Main percentile vs rank calculator](/jee-main-percentile-vs-rank) f
 
 ## Cut-offs are percentiles too
 
+The [JEE Main cutoff guide](/guides/jee-main-cutoff-for-jee-advanced) compares the 2026 and 2025 figures in full.
+
 The qualifying cut-off for JEE Advanced is also set as an NTA score. If the qualifying marks fall at a different percentile in different shifts, the **lowest** of those percentiles becomes the cut-off for that category in every shift.
 
 **JEE Main 2026 cut-off for JEE Advanced 2026** (from NTA's press release of 20 April 2026):
@@ -121,7 +123,11 @@ Session 2 is in April 2027, with a separate application window. Check [jeemain.n
 
 - [JEE Main percentile vs rank calculator](/jee-main-percentile-vs-rank)
 - [JEE Main college predictor](/jee-main-college-predictor)
+- [JEE Main cutoff for JEE Advanced: 2026 and 2025](/guides/jee-main-cutoff-for-jee-advanced)
+- [JEE Main 2027 exam pattern, marking scheme and dates](/guides/jee-main-exam-pattern)
+- [JEE Main answer key challenge and score calculation](/guides/jee-main-answer-key-challenge)
 - [JoSAA counselling process](/guides/josaa-counselling-process)
+- [JoSAA documents required for counselling](/guides/documents-required-for-josaa-reporting)
 
 ## Sources
 

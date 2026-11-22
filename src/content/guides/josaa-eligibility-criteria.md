@@ -2,9 +2,11 @@
 title: "JoSAA Eligibility Criteria: 75% Rule and Top 20 Percentile"
 description: "Who can take part in JoSAA, the Class 12 rule (75% or top 20 percentile), which five subjects count, and the 2026 top 20 percentile cut-offs for major boards."
 published: "2026-11-18"
-updated: "2026-11-18"
+updated: "2026-11-22"
 order: 8
 faq:
+  - q: "What does 75% aggregate mean for JoSAA?"
+    a: "It means the total of your five counted Class 12 subjects, each scaled to 100 marks, must be at least 75% of 500, which is 375 marks. For SC, ST and PwD candidates the requirement is 65%, which is 325 out of 500. It is not the percentage printed for all your subjects, and not the marks in PCM alone."
   - q: "Is 75% in Class 12 compulsory for JoSAA?"
     a: "No, not on its own. You need either at least 75% aggregate in five subjects (65% for SC, ST and PwD) or a place in the category-wise top 20 percentile of your board. Meeting either one is enough."
   - q: "Which subjects are counted for the 75% criterion in JoSAA?"
@@ -53,7 +55,7 @@ For IITs, Physics, Chemistry and Mathematics must be compulsory subjects in your
 | NIT+ system: B.Arch | Physics, Chemistry, Mathematics, and the two other subjects with the highest marks |
 | NIT+ system: B.Plan | Mathematics, and the four other subjects with the highest marks |
 
-**How the aggregate is calculated:** if a subject is not marked out of 100, its marks are scaled to 100, so the total is out of 500.
+**What "75% aggregate" means:** add the marks of the five counted subjects, each scaled to 100 if the board marks it out of something else. The total is out of 500, and 75% of 500 is **375 marks** (65% is **325 marks** for SC, ST and PwD). Percentage = total ÷ 500 × 100.
 
 **Example (not real marks):** Physics 78, Chemistry 70, Mathematics 85, English 80 and Computer Science 90 add up to 403 out of 500, which is 80.6%. That clears the 75% rule.
 
@@ -111,7 +113,7 @@ On the same list, several boards, including the Tamil Nadu and West Bengal highe
 
 ## Related guides
 
-- [JoSAA documents required: counselling and reporting list](/guides/documents-required-for-josaa-reporting)
+- [JoSAA documents required 2026: counselling and reporting](/guides/documents-required-for-josaa-reporting)
 - [JoSAA counselling process](/guides/josaa-counselling-process)
 - [Home State vs Other State quota](/guides/home-state-vs-other-state-quota)
 

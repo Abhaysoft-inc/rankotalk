@@ -1,15 +1,15 @@
 ---
-title: "CSAB Special Rounds: Eligibility, Fees and Process"
-description: "How CSAB special rounds work after JoSAA: who can apply, the enrolment fee, fresh choice filling, Freeze, Float, Slide and Surrender, withdrawal and refunds."
+title: "CSAB Special Rounds: Counselling Fees, Eligibility, Process"
+description: "CSAB special rounds after JoSAA: counselling fees for 2026, who can apply, fresh choice filling, Freeze, Float, Slide and Surrender, withdrawal and refunds."
 published: "2026-11-18"
-updated: "2026-11-18"
+updated: "2026-11-22"
 order: 10
 faq:
   - q: "What is CSAB counselling?"
     a: "CSAB (Central Seat Allocation Board) runs special rounds after JoSAA to fill seats still vacant in NITs, IIEST, IIITs, SPAs and other GFTIs. Seats are allotted by JEE Main rank. IIT seats are not part of CSAB."
   - q: "Do I need to register again for CSAB if I registered for JoSAA?"
     a: "Yes. A fresh registration on csab.nic.in is mandatory. Your JoSAA registration and JoSAA choices are not used."
-  - q: "What is the CSAB special round fee?"
+  - q: "What are the CSAB counselling fees?"
     a: "In 2026 the special round enrolment fee was ₹40,000 for GEN, GEN-EWS and OBC-NCL candidates and ₹19,000 for SC, ST and PwD candidates. It includes a non-refundable ₹5,000 processing fee. Candidates who already paid the JoSAA seat acceptance fee pay only the difference."
   - q: "Can I take part in CSAB without losing my JoSAA seat?"
     a: "Yes, if you hold an NIT+ seat and paid the partial admission fee. Your JoSAA seat is kept as your last choice. If CSAB allots you a new seat, the old one is cancelled automatically."
@@ -48,13 +48,13 @@ Foreign nationals who are not OCI or PIO card holders cannot take part. The [JoS
 1. **Register again** on the CSAB portal. Your JoSAA registration does not count.
 2. **Pay the special round enrolment fee** and give your bank details for refunds.
 3. **Fill and lock new choices.** Choices from JoSAA are void. Every NIT+ program you are eligible for is shown, whether or not it has a vacancy, and more seats can open later. Fill at least one choice, and save often.
-4. **Special round 1:** seat allotment, then online reporting: choose your willingness option, upload documents, pay IAF-II, and answer queries.
+4. **Special round 1:** seat allotment, then online reporting: choose your willingness option, upload documents (the list is in the [JoSAA documents guide](/guides/documents-required-for-josaa-reporting)), pay IAF-II, and answer queries.
 5. **Special round 2:** seat allotment and online reporting for new allottees.
 6. **Physical reporting** at the allotted institute.
 
 In 2026, CSAB displayed the vacant seats on 28 July. The full timeline is in the brochure's schedule on [csab.nic.in](https://csab.nic.in).
 
-## CSAB fees (2026)
+## CSAB counselling fees (2026)
 
 | Fee | GEN, GEN-EWS, OBC-NCL | SC, ST, PwD | Notes |
 | --- | --- | --- | --- |

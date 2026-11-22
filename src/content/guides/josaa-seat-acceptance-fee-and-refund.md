@@ -1,10 +1,14 @@
 ---
-title: "JoSAA Seat Acceptance Fee, Refund and Withdrawal Rules"
-description: "JoSAA seat acceptance fee and partial admission fee amounts, how to pay, and what is refunded if you withdraw, exit or your seat is cancelled."
+title: "JoSAA Counselling Fee: Seat Acceptance Fee and Refunds"
+description: "JoSAA counselling fees for 2026: registration, seat acceptance fee and partial admission fee by category, how to pay, and refunds if you withdraw."
 published: "2026-11-18"
-updated: "2026-11-18"
+updated: "2026-11-22"
 order: 9
 faq:
+  - q: "What is the JoSAA counselling fee?"
+    a: "Registration and choice filling are free. If you accept an allotted seat, you pay the seat acceptance fee: ₹30,000 for GEN, GEN-EWS and OBC-NCL candidates and ₹15,000 for SC, ST and PwD candidates in 2026. Candidates who keep a seat in an NIT, IIIT or GFTI also pay a partial admission fee of ₹45,000 or ₹20,000 after the last round. The institute's own admission fee is separate."
+  - q: "Is there a JoSAA registration fee?"
+    a: "No. JoSAA does not charge any fee for registration or choice filling."
   - q: "What is the JoSAA seat acceptance fee for 2026?"
     a: "₹30,000 for GEN, GEN-EWS and OBC-NCL candidates, and ₹15,000 for SC, ST and all PwD candidates. Both amounts include ₹5,000 of JoSAA processing charges. The rest is adjusted against the institute's admission fee."
   - q: "Is the JoSAA seat acceptance fee refundable?"
@@ -19,11 +23,11 @@ faq:
     a: "No. For IITs and IISc, withdrawal in 2026 closed at the end of round 4 (14 July 2026, 17:00 IST). NIT+ seats could be withdrawn until 20 July 2026 in the final round."
 ---
 
-**The JoSAA seat acceptance fee for 2026 was ₹30,000, or ₹15,000 for SC, ST and PwD candidates.** You pay it once, in the round where you first get a seat. Your documents are not checked until it is paid. If you later withdraw, JoSAA refunds it minus ₹7,000. Candidates who keep a seat in an NIT, IIIT or GFTI also pay a **partial admission fee** after the last round.
+**JoSAA counselling has no registration fee. The main fee is the seat acceptance fee: ₹30,000 in 2026, or ₹15,000 for SC, ST and PwD candidates.** You pay it once, in the round where you first get a seat. Your documents are not checked until it is paid. If you later withdraw, JoSAA refunds it minus ₹7,000. Candidates who keep a seat in an NIT, IIIT or GFTI also pay a **partial admission fee** after the last round.
 
 All amounts and dates on this page are from the JoSAA 2026 business rules. They are revised each year, so confirm them on the [JoSAA website](https://josaa.nic.in) for your year.
 
-## JoSAA fees at a glance (2026)
+## JoSAA counselling fees at a glance (2026)
 
 | Fee | GEN, GEN-EWS, OBC-NCL | SC, ST, PwD | When | Refundable? |
 | --- | --- | --- | --- | --- |

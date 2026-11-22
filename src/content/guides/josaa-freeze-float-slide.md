@@ -2,7 +2,7 @@
 title: "Freeze, Float and Slide in JoSAA: Meaning and Rules"
 description: "What Freeze, Float and Slide mean in JoSAA, when each is available, how to change between them, and how to pick the right one for your seat."
 published: "2026-11-18"
-updated: "2026-11-18"
+updated: "2026-11-22"
 order: 6
 faq:
   - q: "What is the difference between Float and Slide in JoSAA?"
@@ -21,7 +21,7 @@ faq:
 
 **Freeze, Float and Slide are the three ways to accept a seat in JoSAA.** All three accept the seat you have been allotted. They differ only in what happens in the later rounds: Freeze stops there, Float lets you move up to a higher choice anywhere, and Slide lets you move up only within the same institute.
 
-You must pick one of them during online reporting in the round where you get a seat. Not picking one counts as rejecting the seat.
+You must pick one of them during online reporting in the round where you get a seat, along with uploading your documents (see the [JoSAA documents required list](/guides/documents-required-for-josaa-reporting)) and paying the seat acceptance fee. Not picking one counts as rejecting the seat.
 
 ## Freeze, Float and Slide compared
 

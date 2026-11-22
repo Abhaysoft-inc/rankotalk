@@ -2,7 +2,7 @@
 title: "JoSAA Mock Allotment and Rounds Explained"
 description: "What JoSAA mock seat allocation shows, how to use it to fix your choice list, and what happens in each round of JoSAA seat allotment, round 1 to round 5."
 published: "2026-11-18"
-updated: "2026-11-18"
+updated: "2026-11-22"
 order: 7
 faq:
   - q: "What is mock allotment in JoSAA?"
@@ -75,7 +75,7 @@ After round 5, candidates with an NIT+ seat paid the partial admission fee betwe
 
 ## What happens to you in each round
 
-- **First seat:** finish online reporting in that round. Accept the seat with Freeze, Float or Slide, upload documents and pay the seat acceptance fee. Missing any step cancels the seat and ends your JoSAA process.
+- **First seat:** finish online reporting in that round. Accept the seat with Freeze, Float or Slide, upload the [documents required for JoSAA counselling](/guides/documents-required-for-josaa-reporting) and pay the seat acceptance fee. Missing any step cancels the seat and ends your JoSAA process.
 - **On Float or Slide:** you may be moved to a higher choice. The upgrade replaces your old seat automatically, and you don't pay the fee again.
 - **No seat yet:** you stay in the process and may get a seat in a later round as seats free up.
 - **Want to leave:** use Withdraw (if you have a seat) or Exit (if you don't), within the dates allowed.

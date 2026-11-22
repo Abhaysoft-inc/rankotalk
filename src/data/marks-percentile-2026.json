@@ -1,0 +1,287 @@
+{
+  "fetched": "2026-11-22",
+  "source": "https://abhaytrains-jee-rank-predictor-blend.hf.space/predict (no shift: median and range across shifts)",
+  "shifts": 18,
+  "candidates": 1538468,
+  "rows": [
+    {
+      "marks": 0,
+      "percentile": 0,
+      "low": 0,
+      "high": 0,
+      "rank": 1538468,
+      "rankBest": 1538468,
+      "rankWorst": 1538468
+    },
+    {
+      "marks": 10,
+      "percentile": 12.534,
+      "low": 6.399,
+      "high": 18.873,
+      "rank": 1345638,
+      "rankBest": 1248117,
+      "rankWorst": 1440020
+    },
+    {
+      "marks": 20,
+      "percentile": 37.91,
+      "low": 28.896,
+      "high": 46.584,
+      "rank": 955237,
+      "rankBest": 821788,
+      "rankWorst": 1093920
+    },
+    {
+      "marks": 30,
+      "percentile": 54.657,
+      "low": 44.433,
+      "high": 63.819,
+      "rank": 697592,
+      "rankBest": 556630,
+      "rankWorst": 854880
+    },
+    {
+      "marks": 40,
+      "percentile": 66.052,
+      "low": 55.481,
+      "high": 74.876,
+      "rank": 522285,
+      "rankBest": 386530,
+      "rankWorst": 684912
+    },
+    {
+      "marks": 50,
+      "percentile": 74.031,
+      "low": 63.559,
+      "high": 82.175,
+      "rank": 399519,
+      "rankBest": 274232,
+      "rankWorst": 560638
+    },
+    {
+      "marks": 60,
+      "percentile": 79.774,
+      "low": 69.628,
+      "high": 87.124,
+      "rank": 311171,
+      "rankBest": 198097,
+      "rankWorst": 467257
+    },
+    {
+      "marks": 70,
+      "percentile": 84.015,
+      "low": 74.315,
+      "high": 90.562,
+      "rank": 245923,
+      "rankBest": 145202,
+      "rankWorst": 395152
+    },
+    {
+      "marks": 80,
+      "percentile": 86.98,
+      "low": 79.08,
+      "high": 92.313,
+      "rank": 200303,
+      "rankBest": 118266,
+      "rankWorst": 321848
+    },
+    {
+      "marks": 90,
+      "percentile": 89.821,
+      "low": 83.645,
+      "high": 93.99,
+      "rank": 156595,
+      "rankBest": 92460,
+      "rankWorst": 251618
+    },
+    {
+      "marks": 100,
+      "percentile": 92.184,
+      "low": 87.44,
+      "high": 95.385,
+      "rank": 120254,
+      "rankBest": 71003,
+      "rankWorst": 193225
+    },
+    {
+      "marks": 110,
+      "percentile": 93.979,
+      "low": 90.325,
+      "high": 96.445,
+      "rank": 92637,
+      "rankBest": 54697,
+      "rankWorst": 148850
+    },
+    {
+      "marks": 120,
+      "percentile": 95.344,
+      "low": 92.518,
+      "high": 97.251,
+      "rank": 71634,
+      "rankBest": 42296,
+      "rankWorst": 115102
+    },
+    {
+      "marks": 130,
+      "percentile": 96.425,
+      "low": 94.256,
+      "high": 97.889,
+      "rank": 55001,
+      "rankBest": 32475,
+      "rankWorst": 88375
+    },
+    {
+      "marks": 140,
+      "percentile": 97.304,
+      "low": 95.668,
+      "high": 98.408,
+      "rank": 41480,
+      "rankBest": 24492,
+      "rankWorst": 66651
+    },
+    {
+      "marks": 150,
+      "percentile": 98.008,
+      "low": 96.799,
+      "high": 98.824,
+      "rank": 30648,
+      "rankBest": 18096,
+      "rankWorst": 49245
+    },
+    {
+      "marks": 160,
+      "percentile": 98.548,
+      "low": 97.666,
+      "high": 99.143,
+      "rank": 22343,
+      "rankBest": 13192,
+      "rankWorst": 35901
+    },
+    {
+      "marks": 170,
+      "percentile": 98.947,
+      "low": 98.308,
+      "high": 99.378,
+      "rank": 16197,
+      "rankBest": 9564,
+      "rankWorst": 26026
+    },
+    {
+      "marks": 180,
+      "percentile": 99.238,
+      "low": 98.776,
+      "high": 99.55,
+      "rank": 11724,
+      "rankBest": 6922,
+      "rankWorst": 18838
+    },
+    {
+      "marks": 190,
+      "percentile": 99.452,
+      "low": 99.12,
+      "high": 99.677,
+      "rank": 8427,
+      "rankBest": 4976,
+      "rankWorst": 13541
+    },
+    {
+      "marks": 200,
+      "percentile": 99.612,
+      "low": 99.376,
+      "high": 99.771,
+      "rank": 5974,
+      "rankBest": 3527,
+      "rankWorst": 9598
+    },
+    {
+      "marks": 210,
+      "percentile": 99.73,
+      "low": 99.566,
+      "high": 99.841,
+      "rank": 4152,
+      "rankBest": 2452,
+      "rankWorst": 6671
+    },
+    {
+      "marks": 220,
+      "percentile": 99.816,
+      "low": 99.704,
+      "high": 99.891,
+      "rank": 2832,
+      "rankBest": 1672,
+      "rankWorst": 4550
+    },
+    {
+      "marks": 230,
+      "percentile": 99.876,
+      "low": 99.801,
+      "high": 99.927,
+      "rank": 1903,
+      "rankBest": 1124,
+      "rankWorst": 3058
+    },
+    {
+      "marks": 240,
+      "percentile": 99.918,
+      "low": 99.868,
+      "high": 99.952,
+      "rank": 1262,
+      "rankBest": 745,
+      "rankWorst": 2027
+    },
+    {
+      "marks": 250,
+      "percentile": 99.948,
+      "low": 99.917,
+      "high": 99.97,
+      "rank": 794,
+      "rankBest": 469,
+      "rankWorst": 1276
+    },
+    {
+      "marks": 260,
+      "percentile": 99.971,
+      "low": 99.954,
+      "high": 99.983,
+      "rank": 442,
+      "rankBest": 261,
+      "rankWorst": 709
+    },
+    {
+      "marks": 270,
+      "percentile": 99.987,
+      "low": 99.979,
+      "high": 99.992,
+      "rank": 202,
+      "rankBest": 119,
+      "rankWorst": 324
+    },
+    {
+      "marks": 280,
+      "percentile": 99.995,
+      "low": 99.992,
+      "high": 99.997,
+      "rank": 77,
+      "rankBest": 46,
+      "rankWorst": 124
+    },
+    {
+      "marks": 290,
+      "percentile": 99.998,
+      "low": 99.997,
+      "high": 99.999,
+      "rank": 29,
+      "rankBest": 17,
+      "rankWorst": 46
+    },
+    {
+      "marks": 300,
+      "percentile": 99.999,
+      "low": 99.999,
+      "high": 100,
+      "rank": 13,
+      "rankBest": 8,
+      "rankWorst": 20
+    }
+  ]
+}

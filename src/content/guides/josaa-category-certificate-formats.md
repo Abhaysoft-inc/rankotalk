@@ -2,7 +2,7 @@
 title: "JoSAA Category Certificate Formats: OBC-NCL, EWS, SC, ST"
 description: "What the JoSAA OBC-NCL, GEN-EWS, SC, ST and PwD certificate formats require: who can issue them, the date rules, and the mistakes that get them rejected."
 published: "2026-11-18"
-updated: "2026-11-18"
+updated: "2026-11-22"
 order: 11
 faq:
   - q: "Is a state OBC certificate valid for JoSAA?"
@@ -123,6 +123,7 @@ If a certificate is rejected and cannot be fixed within the round, your category
 - [JoSAA documents required: counselling and reporting list](/guides/documents-required-for-josaa-reporting)
 - [JoSAA undertaking form](/guides/josaa-undertaking-form)
 - [JoSAA eligibility criteria](/guides/josaa-eligibility-criteria)
+- [JEE Main application form: category certificate fields](/guides/jee-main-application-form-category-certificate)
 
 ## Sources
 
