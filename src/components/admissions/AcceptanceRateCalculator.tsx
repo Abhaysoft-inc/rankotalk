@@ -53,7 +53,7 @@ const AcceptanceRateCalculator: FunctionalComponent = () => {
               {Number.isFinite(result.oneIn)
                 ? `About 1 in ${fmt(result.oneIn)} applicants was admitted.`
                 : 'No applicants were admitted.'}{' '}
-              Use this rate in the admissions calculator above.
+              Use this rate in the <a href="/college-admissions-calculator">college chance &amp; admissions calculator</a>.
             </p>
           </div>
         )}

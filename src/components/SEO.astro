@@ -8,10 +8,11 @@ interface Props {
   image: string;
   noindex?: boolean;
   type?: 'website' | 'article';
+  ogLocale?: string;
   jsonLd?: object[];
 }
 
-const { title, description, canonical, image, noindex = false, type = 'website', jsonLd = [] } = Astro.props;
+const { title, description, canonical, image, noindex = false, type = 'website', ogLocale = SITE.locale.replace('-', '_'), jsonLd = [] } = Astro.props;
 ---
 
 <title>{title}</title>
@@ -20,7 +21,7 @@ const { title, description, canonical, image, noindex = false, type = 'website',
 <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
 
 <meta property="og:site_name" content={SITE.name} />
-<meta property="og:locale" content="en_IN" />
+<meta property="og:locale" content={ogLocale} />
 <meta property="og:type" content={type} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />

@@ -14,16 +14,17 @@ interface Props {
   description: string;
   noindex?: boolean;
   type?: 'website' | 'article';
+  locale?: string;
   jsonLd?: object[];
 }
 
-const { title, description, noindex, type, jsonLd } = Astro.props;
+const { title, description, noindex, type, locale = SITE.locale, jsonLd } = Astro.props;
 const canonical = new URL(cleanPath(Astro.url.pathname), Astro.site).href;
 const image = new URL('/og-default.png', Astro.site).href;
 ---
 
 <!doctype html>
-<html lang={SITE.locale}>
+<html lang={locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -42,7 +43,7 @@ const image = new URL('/og-default.png', Astro.site).href;
     {import.meta.env.PUBLIC_BING_SITE_VERIFICATION && (
       <meta name="msvalidate.01" content={import.meta.env.PUBLIC_BING_SITE_VERIFICATION} />
     )}
-    <SEO {title} {description} {canonical} {image} {noindex} {type} {jsonLd} />
+    <SEO {title} {description} {canonical} {image} {noindex} {type} ogLocale={locale.replace('-', '_')} {jsonLd} />
     <Analytics />
     <script is:inline type="text/javascript">
       (function(c,l,a,r,i,t,y){

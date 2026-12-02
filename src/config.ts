@@ -71,7 +71,10 @@ export const NAV: (NavLink | NavMenu)[] = [
       },
       {
         label: 'US colleges',
-        links: [{ href: '/college-admissions-calculator', label: 'College Admissions Calculator' }],
+        links: [
+          { href: '/college-admissions-calculator', label: 'College Chance Calculator' },
+          { href: '/college-acceptance-rate-calculator', label: 'Acceptance Rate Calculator' },
+        ],
       },
     ],
   },

@@ -24,7 +24,13 @@ export const faqLd = (faqs: Faq[]) => ({
   })),
 });
 
-export const webAppLd = (opts: { name: string; url: string; description: string }) => ({
+export const webAppLd = (opts: {
+  name: string;
+  url: string;
+  description: string;
+  inLanguage?: string;
+  priceCurrency?: string;
+}) => ({
   '@context': 'https://schema.org',
   '@type': 'WebApplication',
   name: opts.name,
@@ -32,9 +38,9 @@ export const webAppLd = (opts: { name: string; url: string; description: string 
   description: opts.description,
   applicationCategory: 'EducationalApplication',
   operatingSystem: 'Any',
-  inLanguage: SITE.locale,
+  inLanguage: opts.inLanguage ?? SITE.locale,
   isAccessibleForFree: true,
-  offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+  offers: { '@type': 'Offer', price: '0', priceCurrency: opts.priceCurrency ?? 'INR' },
   publisher: { '@type': 'Organization', name: SITE.name },
 });
 

@@ -10,8 +10,9 @@ const CONTENT_UPDATED = '2026-10-31';
 // Pages edited after CONTENT_UPDATED. Add a page here when its content changes, so lastmod stays accurate.
 const LASTMOD = {
   '/': '2026-12-02',
-  '/about': '2026-11-22',
-  '/college-admissions-calculator': '2026-11-22',
+  '/about': '2026-12-02',
+  '/college-admissions-calculator': '2026-12-02',
+  '/college-acceptance-rate-calculator': '2026-12-02',
   '/jee-main-percentile-vs-rank': '2026-12-02',
   '/jee-main-college-predictor': '2026-11-09',
   '/jee-advanced-college-predictor': '2026-12-02',

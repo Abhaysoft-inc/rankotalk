@@ -1,0 +1,168 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import FAQ from '../components/FAQ.astro';
+import AuthorBox from '../components/AuthorBox.astro';
+import AcceptanceRateCalculator from '../components/admissions/AcceptanceRateCalculator.tsx';
+import { SITE } from '../config';
+import { faqLd, webAppLd } from '../lib/schema';
+
+const title = `College Acceptance Rate & Yield Calculator | ${SITE.name}`;
+const description =
+  'Free college acceptance rate and yield calculator. Enter applied, admitted, and enrolled counts from Common Data Set Section C1 or IPEDS.';
+const updated = '2026-12-02';
+
+const SOURCES = {
+  scorecard: 'https://collegescorecard.ed.gov',
+  cds: 'https://commondataset.org',
+  ipeds: 'https://nces.ed.gov/ipeds/datacenter/',
+};
+
+const faqs = [
+  {
+    q: 'How do you calculate a college acceptance rate?',
+    a: 'Divide the number of first-year applicants admitted by the total number who applied, and multiply by 100: Acceptance rate = (Admitted ÷ Applied) × 100. Use counts from the same admissions cycle in Section C1 of the Common Data Set.',
+  },
+  {
+    q: 'How do you calculate yield rate in college admissions?',
+    a: 'Divide the number of admitted first-year students who enrolled by the total number admitted, and multiply by 100: Yield = (Enrolled ÷ Admitted) × 100.',
+  },
+  {
+    q: 'Where do I find Applied, Admitted, and Enrolled numbers for a college?',
+    a: 'Look in Section C1 (First-Time, First-Year Admission) of the college’s Common Data Set, or check the US Department of Education’s College Scorecard or IPEDS Data Center.',
+  },
+  {
+    q: 'Is acceptance rate the same as my chance of getting in?',
+    a: 'No. An overall acceptance rate is an average across all applicants. Your individual chance depends on your GPA, SAT or ACT scores, course rigor, essays, major selectivity, and whether you apply early or regular decision.',
+  },
+  {
+    q: 'Why is Early Decision acceptance rate higher than Regular Decision?',
+    a: 'Many colleges report higher admit rates for Early Decision because the pool often includes recruited athletes, legacy applicants, and high-fit students committing to attend if admitted.',
+  },
+  {
+    q: 'Should transfer applicants be included in the first-year acceptance rate?',
+    a: 'No. Common Data Set Section C1 counts degree-seeking, first-time, first-year students separately from transfer students (which appear in Section D). Always keep the two pools separate.',
+  },
+];
+
+const jsonLd = [
+  webAppLd({
+    name: `${SITE.name} College Acceptance Rate & Yield Calculator`,
+    url: new URL('/college-acceptance-rate-calculator', Astro.site).href,
+    description,
+    inLanguage: 'en-US',
+    priceCurrency: 'USD',
+  }),
+  faqLd(faqs),
+];
+
+const toc = [
+  ['formula', 'Acceptance rate and yield formulas'],
+  ['where-to-find', 'Where to find official applicant and admit numbers'],
+  ['types-of-rates', 'Overall vs early, international, and major rates'],
+  ['next-step', 'Turn the acceptance rate into your admission chances'],
+  ['faq', 'Frequently asked questions'],
+];
+---
+
+<Base {title} {description} locale="en-US" {jsonLd}>
+  <div class="container">
+    <Breadcrumbs
+      items={[
+        { name: 'Home', href: '/' },
+        { name: 'College Acceptance Rate Calculator', href: '/college-acceptance-rate-calculator' },
+      ]}
+    />
+
+    <div class="page-head">
+      <h1>College Acceptance Rate &amp; Yield Calculator</h1>
+      <p class="lead">
+        Calculate any college’s acceptance rate, admit ratio (1 in N), and enrollment yield from Section C1 of the
+        Common Data Set or IPEDS. Then plug that rate into the{' '}
+        <a href="/college-admissions-calculator">college chance &amp; admissions calculator</a>.
+      </p>
+    </div>
+
+    <AcceptanceRateCalculator client:visible />
+
+    <div class="article prose">
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ol>
+          {toc.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}
+        </ol>
+      </nav>
+
+      <h2 id="formula">Acceptance rate and yield formulas</h2>
+      <div class="callout">
+        <p><strong>Acceptance rate (%) = (Admitted ÷ Applied) × 100</strong></p>
+        <p><strong>Yield rate (%) = (Enrolled ÷ Admitted) × 100</strong></p>
+      </div>
+      <p>
+        Both numbers measure different sides of admissions selectivity. Acceptance rate shows how selective a college is
+        among all applicants. Yield shows what share of admitted students actually choose to attend, which colleges use
+        to decide how many offers to send and how heavily to rely on waitlists.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <caption>Example (invented numbers, for illustration only)</caption>
+          <thead>
+            <tr><th scope="col">Common Data Set C1 line</th><th scope="col" class="num">Count</th><th scope="col">Formula</th><th scope="col" class="num">Result</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Applied</td><td class="num">40,000</td><td></td><td></td></tr>
+            <tr><td>Admitted</td><td class="num">6,000</td><td>6,000 ÷ 40,000 × 100</td><td class="num">15% acceptance rate (1 in 6.7)</td></tr>
+            <tr><td>Enrolled</td><td class="num">2,100</td><td>2,100 ÷ 6,000 × 100</td><td class="num">35% yield</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="where-to-find">Where to find official applicant and admit numbers</h2>
+      <ul>
+        <li>
+          <strong>Common Data Set (Section C1).</strong> Most US colleges publish a yearly{' '}
+          <a href={SOURCES.cds} rel="noopener" target="_blank">Common Data Set</a>. Section C1 lists total first-time,
+          first-year applicants, total admitted, and total enrolled, broken down by gender and often by Early Decision or
+          Waitlist outcomes in later lines.
+        </li>
+        <li>
+          <strong>College Scorecard.</strong> The US Department of Education’s{' '}
+          <a href={SOURCES.scorecard} rel="noopener" target="_blank">College Scorecard</a> publishes overall admission
+          rates alongside SAT/ACT quartiles for degree-granting US institutions.
+        </li>
+        <li>
+          <strong>IPEDS Data Center.</strong> The <a href={SOURCES.ipeds} rel="noopener" target="_blank">NCES IPEDS</a>{' '}
+          admissions survey collects the same underlying counts if a college does not post a Common Data Set PDF.
+        </li>
+      </ul>
+
+      <h2 id="types-of-rates">Overall vs early, international, and major rates</h2>
+      <p>An overall acceptance rate can hide large differences inside the same university:</p>
+      <ul>
+        <li><strong>Early Decision / Early Action vs Regular Decision:</strong> Early pools often post higher admit rates, partly because binding ED applicants commit to attend and recruited athletes apply early.</li>
+        <li><strong>Direct-admit majors:</strong> Engineering, computer science, business, and nursing frequently admit at much lower rates than the university-wide average.</li>
+        <li><strong>In-state vs out-of-state / international:</strong> Public universities and need-aware private colleges can have sharply different acceptance rates for out-of-state and international applicants.</li>
+      </ul>
+
+      <h2 id="next-step">Turn the acceptance rate into your admission chances</h2>
+      <p>
+        Once you calculate a college’s acceptance rate, enter it alongside the college’s 25th and 75th percentile SAT or
+        ACT scores (from Section C9 of the Common Data Set) in our{' '}
+        <a href="/college-admissions-calculator">College Chance &amp; Admissions Calculator</a> to see whether the school
+        is a Reach, Target, or Likely fit for your profile.
+      </p>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      <FAQ items={faqs} />
+
+      <AuthorBox
+        {updated}
+        sources={[
+          { label: 'the Common Data Set', href: SOURCES.cds },
+          { label: 'College Scorecard', href: SOURCES.scorecard },
+          { label: 'NCES IPEDS', href: SOURCES.ipeds },
+        ]}
+      />
+    </div>
+  </div>
+</Base>
