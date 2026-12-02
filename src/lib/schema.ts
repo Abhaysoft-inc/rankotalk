@@ -38,6 +38,8 @@ export const webAppLd = (opts: { name: string; url: string; description: string 
   publisher: { '@type': 'Organization', name: SITE.name },
 });
 
+const isoIst = (date: string) => (date.includes('T') ? date : `${date}T00:00:00+05:30`);
+
 export const articleLd = (opts: {
   title: string;
   description: string;
@@ -45,17 +47,22 @@ export const articleLd = (opts: {
   published: string;
   modified: string;
   image: string;
+  authorUrl?: string;
 }) => ({
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: opts.title,
   description: opts.description,
   mainEntityOfPage: opts.url,
-  datePublished: opts.published,
-  dateModified: opts.modified,
+  datePublished: isoIst(opts.published),
+  dateModified: isoIst(opts.modified),
   image: opts.image,
   inLanguage: SITE.locale,
-  author: { '@type': 'Person', name: SITE.authorName },
+  author: {
+    '@type': 'Person',
+    name: SITE.authorName,
+    ...(opts.authorUrl ? { url: opts.authorUrl } : {}),
+  },
   publisher: { '@type': 'Organization', name: SITE.name },
 });
 

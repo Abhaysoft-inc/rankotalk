@@ -1,12 +1,14 @@
 ---
-title: "JoSAA Category Certificate Formats: OBC-NCL, EWS, SC, ST"
-description: "What the JoSAA OBC-NCL, GEN-EWS, SC, ST and PwD certificate formats require: who can issue them, the date rules, and the mistakes that get them rejected."
+title: "JoSAA Category Certificate Formats 2026: OBC, EWS, SC/ST"
+description: "JoSAA 2026 category certificate formats, issuing authorities, OBC-NCL & EWS issue-date and expiry rules, central vs state list, and rejection reasons."
 published: "2026-11-18"
-updated: "2026-11-22"
+updated: "2026-12-02"
 order: 11
 faq:
   - q: "Is a state OBC certificate valid for JoSAA?"
     a: "Only if it is in the central format and your caste is on the central list of OBCs published by the National Commission for Backward Classes. A caste that is only on a state list does not qualify for OBC-NCL seats in JoSAA."
+  - q: "What is the validity or expiry date of OBC-NCL and EWS certificates for JoSAA?"
+    a: "For JoSAA 2026, an OBC-NCL or GEN-EWS certificate had to be issued on or after 1 April 2026, or be an online-verifiable government certificate valid until at least 21 July 2026 for IITs and 31 August 2026 (or physical reporting, whichever is later) for the NIT+ system. Certificates older than 1 April without online validity are rejected."
   - q: "What is the EWS income limit in the JoSAA format?"
     a: "The 2026 GEN-EWS format certifies that the family's gross annual income is below ₹8 lakh for the financial year 2025-26, and that the family does not own the assets listed on the form, such as 5 acres or more of agricultural land."
   - q: "Who can issue an EWS certificate for JoSAA?"

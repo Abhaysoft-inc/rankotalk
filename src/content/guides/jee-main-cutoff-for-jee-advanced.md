@@ -1,23 +1,31 @@
 ---
-title: "JEE Main Cutoff for JEE Advanced: 2026 and 2025"
-description: "Official category-wise JEE Main cutoff percentiles to qualify for JEE Advanced in 2026 and 2025, how many qualified, and how the top 2,50,000 rule works."
+title: "JEE Main Cutoff 2026 & 2025: Category-Wise Percentile"
+description: "Official JEE Main 2026 and 2025 category-wise cutoffs (General, OBC-NCL, EWS, SC, ST) to qualify for JEE Advanced, approximate marks, and NIT vs IIT rules."
 published: "2026-11-22"
-updated: "2026-11-22"
+updated: "2026-12-02"
 order: 13
 faq:
   - q: "What is the JEE Main cutoff for JEE Advanced 2026?"
     a: "According to NTA's press release of 20 April 2026, the lowest qualifying NTA scores were 93.4123549 for UR (General), 82.4164528 for EWS, 80.9232583 for OBC-NCL, 63.9172792 for SC, 52.0174712 for ST and 0.0023186 for UR-PwBD."
+  - q: "What was the OBC-NCL and General cutoff for JEE Main 2025?"
+    a: "In NTA's April 2025 press release, the JEE Main 2025 qualifying cutoff for JEE Advanced was 93.1023262 percentile for UR (General), 80.3830119 for GEN-EWS, 79.4313582 for OBC-NCL, 61.1526933 for SC, 47.9026465 for ST and 0.0079349 for UR-PwBD."
+  - q: "How many marks are needed in JEE Main to qualify for JEE Advanced?"
+    a: "NTA publishes the cutoff as a percentile (NTA score), not fixed marks, because marks vary by shift difficulty. Based on our 18-shift 2026 statistical model, 110 marks out of 300 gives a middle estimate of 93.98 percentile (range 90.33 to 96.45 across shifts) near the UR cutoff, while 70 to 80 marks sits around 84.02 to 86.98 percentile near the EWS and OBC-NCL cutoffs."
   - q: "How many candidates qualify for JEE Advanced from JEE Main?"
     a: "The top 2,50,000 successful candidates in JEE Main Paper 1 across all categories, as stated in the JEE Main information bulletin. NTA's category-wise tables added up to 2,50,182 candidates in 2026 and 2,50,236 in 2025, because candidates tied at the cutoff are all included."
   - q: "Is the JEE Main cutoff in marks or percentile?"
     a: "NTA publishes it as a percentile, the NTA score. Marks are converted to a percentile inside each shift, so the same percentile can correspond to different marks in different shifts."
   - q: "Why is the EWS, OBC, SC and ST range starting at 93.09 or 93.41?"
     a: "Each reserved-category range starts just below the UR cutoff, because reserved-category candidates above the UR cutoff are already counted in the UR-ALL list. The category list then continues down to the category's own cutoff."
+  - q: "Is the JEE Main cutoff the same as the NIT admission cutoff?"
+    a: "No. The NTA cutoff percentile only decides eligibility to write JEE Advanced. Admission to NITs, IIITs and GFTIs is decided by JoSAA opening and closing ranks based on your JEE Main rank, category and home state quota."
   - q: "Will the JEE Main 2027 cutoff for JEE Advanced be the same?"
     a: "No one can know before the result. The cutoff is set each year by taking the top 2,50,000 candidates with category-wise quotas, so it depends on how that year's candidates perform. NTA publishes it with the Session 2 result."
 ---
 
-**The JEE Main cutoff for JEE Advanced is the lowest NTA score (percentile) that puts you among the top 2,50,000 candidates, counted category-wise.** For 2026, NTA set it at **93.4123549 percentile for General (UR)**, 82.4164528 for EWS, 80.9232583 for OBC-NCL, 63.9172792 for SC and 52.0174712 for ST. These figures are from NTA's official result press release, not estimates.
+**The JEE Main cutoff for JEE Advanced is the lowest NTA score (percentile) that puts you among the top 2,50,000 candidates, counted category-wise.** For 2026, NTA set it at **93.4123549 percentile for General (UR)**, 82.4164528 for GEN-EWS, 80.9232583 for OBC-NCL, 63.9172792 for SC and 52.0174712 for ST. For 2025, the General cutoff was **93.1023262** and the OBC-NCL cutoff was **79.4313582**. These figures are from NTA's official result press releases, not estimates.
+
+> **Qualifying cutoff vs NIT admission cutoff:** The percentiles on this page qualify you to sit **JEE Advanced**. Admission to **NITs, IIITs and GFTIs** does not have a single fixed percentile cutoff; it depends on your JEE Main rank and JoSAA closing ranks. Check your rank options in the [JEE Main college predictor](/jee-main-college-predictor).
 
 ## JEE Main 2026 cutoff for JEE Advanced (official)
 
@@ -77,7 +85,21 @@ Every category except UR-PwBD needed a higher percentile in 2026 than in 2025. T
 - **Below the cutoff:** you can't sit JEE Advanced that year, but your JEE Main rank still counts for NITs, IIITs and GFTIs through [JoSAA counselling](/guides/josaa-counselling-process).
 - **The cutoff is not an admission cutoff.** Qualifying for JEE Advanced does not mean an IIT seat. IIT seats go by JEE Advanced rank.
 
-Want to know what percentile your marks may give? Use the [marks to percentile and rank predictor](/jee-main-percentile-vs-rank). For how NTA turns marks into a percentile, read [NTA score vs percentile](/guides/nta-score-vs-percentile).
+Want to know what percentile your marks may give? Use the [marks to percentile and rank predictor](/jee-main-percentile-vs-rank) or read our [JEE Main marks vs percentile guide](/guides/jee-main-marks-vs-percentile). For how NTA turns marks into a percentile, read [NTA score vs percentile](/guides/nta-score-vs-percentile).
+
+## Approximate marks for the JEE Main cutoff (2026 model estimate)
+
+NTA publishes the JEE Main cutoff **only as a percentile (NTA score)**, never as fixed marks out of 300, because raw marks vary by shift difficulty. Using our statistical model of 18 shifts from JEE Main 2026 (not official NTA figures), here is roughly where those category cutoffs fall:
+
+| Category | 2026 cutoff (NTA score) | Nearest model benchmark (marks out of 300) | Model percentile (middle) | Shift range across 2026 shifts |
+| --- | --- | --- | --- | --- |
+| UR (General) | 93.4123549 | ~110 marks | 93.98 | 90.33 to 96.45 |
+| GEN-EWS | 82.4164528 | ~70 marks | 84.02 | 74.32 to 90.56 |
+| OBC-NCL | 80.9232583 | ~60 to 70 marks | 79.77 to 84.02 | 69.63 to 90.56 |
+| SC | 63.9172792 | ~40 marks | 66.05 | 55.48 to 74.88 |
+| ST | 52.0174712 | ~30 marks | 54.66 | 44.43 to 63.82 |
+
+Treat these marks purely as a guide; in an easier shift you need higher marks for the same percentile, and in a tougher shift fewer marks can clear the same cutoff. Check the [JEE Advanced cutoff guide](/guides/jee-advanced-cutoff) for the marks needed inside JEE Advanced itself.
 
 ## Where the 2024 and earlier figures are
 

@@ -1,8 +1,8 @@
 ---
-title: "JoSAA Counselling Fee: Seat Acceptance Fee and Refunds"
-description: "JoSAA counselling fees for 2026: registration, seat acceptance fee and partial admission fee by category, how to pay, and refunds if you withdraw."
+title: "JoSAA Counselling Fee 2026: Seat Acceptance & Refund"
+description: "JoSAA counselling fees 2026: seat acceptance fee (₹30,000 / ₹15,000), partial admission fee, withdrawal refunds and how to check refund status."
 published: "2026-11-18"
-updated: "2026-11-22"
+updated: "2026-12-02"
 order: 9
 faq:
   - q: "What is the JoSAA counselling fee?"
@@ -13,6 +13,8 @@ faq:
     a: "₹30,000 for GEN, GEN-EWS and OBC-NCL candidates, and ₹15,000 for SC, ST and all PwD candidates. Both amounts include ₹5,000 of JoSAA processing charges. The rest is adjusted against the institute's admission fee."
   - q: "Is the JoSAA seat acceptance fee refundable?"
     a: "Not as such. But if you validly withdraw, it is refunded minus ₹7,000. If your seat is cancelled because you do not meet the eligibility rules or a document problem is not resolved, it is refunded minus ₹5,000."
+  - q: "How do I check my JoSAA refund status?"
+    a: "Log in to the JoSAA portal (josaa.nic.in) with your application number and password to check your withdrawal and fee payment status. Refunds are processed in batches after counselling rounds conclude and credited directly to the bank account from the cancelled cheque or passbook image you uploaded during online reporting."
   - q: "Do I have to pay the seat acceptance fee again in the next round?"
     a: "No. You pay it only once, in the round where you are first allotted a seat. An upgrade through Float or Slide does not need another payment."
   - q: "What is the partial admission fee in JoSAA?"
@@ -83,6 +85,13 @@ If you want to try for a better seat in the CSAB special rounds **and** keep you
 The CSAB 2026 brochure explains the ₹7,000 as the ₹5,000 JoSAA processing fee plus a ₹2,000 withdrawal fee. JoSAA refunds to the bank account you gave during online reporting, which is why the cheque or passbook image is on the [documents list](/guides/documents-required-for-josaa-reporting).
 
 If you leave an IIT seat for a seat won in the CSAB special rounds, the fee paid to the IIT is not moved to the new institute. You have to claim it under the IIT's own refund rules.
+
+## Refund timeline and how to check refund status
+
+1. **Where the money goes:** JoSAA credits refunds directly to the bank account shown on the cancelled cheque or passbook image you uploaded during online reporting.
+2. **When refunds arrive:** Refunds are processed in batches **after** all JoSAA and CSAB counselling rounds conclude, rather than immediately after you click Withdraw.
+3. **How to check status:** Log in to [josaa.nic.in](https://josaa.nic.in) with your application number and password to view your withdrawal confirmation and fee status on the candidate dashboard, and check your bank statement for an NEFT/RTGS credit from the organizing institute or CSAB.
+4. **If your refund is delayed:** The most common reason is an incorrect account number or IFSC code. Watch the JoSAA/CSAB portal for bank-detail correction notices, or email the official JoSAA/CSAB helpdesk listed on the portal with your application number and transaction receipt.
 
 ## Withdrawing from JoSAA
 

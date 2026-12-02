@@ -122,6 +122,7 @@ Session 2 is in April 2027, with a separate application window. Check [jeemain.n
 ## Related pages
 
 - [JEE Main percentile vs rank calculator](/jee-main-percentile-vs-rank)
+- [JEE Main marks vs percentile and rank (2026 shift data)](/guides/jee-main-marks-vs-percentile)
 - [JEE Main college predictor](/jee-main-college-predictor)
 - [JEE Main cutoff for JEE Advanced: 2026 and 2025](/guides/jee-main-cutoff-for-jee-advanced)
 - [JEE Main 2027 exam pattern, marking scheme and dates](/guides/jee-main-exam-pattern)

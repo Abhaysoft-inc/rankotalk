@@ -27,6 +27,7 @@ const jsonLd = [
     published,
     modified: updated,
     image: new URL('/og-default.png', Astro.site).href,
+    authorUrl: new URL('/about', Astro.site).href,
   }),
   ...(faq.length ? [faqLd(faq)] : []),
 ];

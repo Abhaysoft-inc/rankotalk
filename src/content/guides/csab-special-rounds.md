@@ -2,7 +2,7 @@
 title: "CSAB Special Rounds: Counselling Fees, Eligibility, Process"
 description: "CSAB special rounds after JoSAA: counselling fees for 2026, who can apply, fresh choice filling, Freeze, Float, Slide and Surrender, withdrawal and refunds."
 published: "2026-11-18"
-updated: "2026-11-22"
+updated: "2026-12-02"
 order: 10
 faq:
   - q: "What is CSAB counselling?"
@@ -11,6 +11,8 @@ faq:
     a: "Yes. A fresh registration on csab.nic.in is mandatory. Your JoSAA registration and JoSAA choices are not used."
   - q: "What are the CSAB counselling fees?"
     a: "In 2026 the special round enrolment fee was ₹40,000 for GEN, GEN-EWS and OBC-NCL candidates and ₹19,000 for SC, ST and PwD candidates. It includes a non-refundable ₹5,000 processing fee. Candidates who already paid the JoSAA seat acceptance fee pay only the difference."
+  - q: "Can I withdraw my money from CSAB counselling after Round 2?"
+    a: "No. In CSAB special rounds, Withdraw and Exit are available only in Special Round 1. In Special Round 2 (the final round), every allotment is treated as Freeze, and there is no refund from CSAB if you fail to report, fail verification, or choose not to join; the balance fee is transferred to the allotted institute and follows that institute's refund rules."
   - q: "Can I take part in CSAB without losing my JoSAA seat?"
     a: "Yes, if you hold an NIT+ seat and paid the partial admission fee. Your JoSAA seat is kept as your last choice. If CSAB allots you a new seat, the old one is cancelled automatically."
   - q: "How many special rounds does CSAB have?"
@@ -21,7 +23,7 @@ faq:
     a: "Candidates who had an IIT seat can apply if that seat was cancelled after document verification, if they validly withdrew from it, or if they took admission there. CSAB itself only allots NIT+ seats, and fees paid to an IIT are not moved to the new institute."
 ---
 
-**CSAB special rounds fill the seats still vacant in NITs, IIEST, IIITs, SPAs and other GFTIs after JoSAA ends.** They are run by the Central Seat Allocation Board on its own portal, [csab.nic.in](https://csab.nic.in), and seats go by JEE Main rank. You must register again, pay an enrolment fee, and fill a new list of choices, even if you took part in JoSAA. IIT seats are not included.
+**CSAB (Central Seat Allocation Board) special rounds fill the seats still vacant in NITs, IIEST, IIITs, SPAs and other GFTIs after JoSAA ends.** They are run by CSAB on its own portal, [csab.nic.in](https://csab.nic.in), and seats go by JEE Main rank. You must register again, pay an enrolment fee, and fill a new list of choices, even if you took part in JoSAA. IIT seats are not included.
 
 This guide follows the CSAB Special Rounds 2026 information brochure. CSAB 2026 ran **two** special rounds.
 

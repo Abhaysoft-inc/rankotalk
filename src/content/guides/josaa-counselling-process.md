@@ -1,14 +1,18 @@
 ---
-title: "JoSAA Counselling Process: Steps and Rounds Explained"
-description: "What JoSAA counselling is and its full procedure: registration, choice filling, mock allotment, five rounds, Freeze, Float and Slide, reporting and CSAB."
+title: "JoSAA Counselling Process 2026: Steps, Fees & Rounds"
+description: "JoSAA (Joint Seat Allocation Authority) counselling process: registration, choice filling, mock allotment, 5 rounds, fees, Freeze/Float/Slide & CSAB."
 published: "2026-10-31"
-updated: "2026-11-18"
+updated: "2026-12-02"
 order: 1
 faq:
   - q: "What is JoSAA counselling?"
-    a: "JoSAA counselling is the single online admission process for IITs, IISc, NITs, IIEST, IIITs and other government-funded technical institutes. You register once, fill one ordered list of choices, and JoSAA allots one seat per round based on your JEE Advanced rank (IITs and IISc) or JEE Main rank (the other institutes)."
+    a: "JoSAA (Joint Seat Allocation Authority) counselling is the single online admission process for IITs, IISc, NITs, IIEST, IIITs and other government-funded technical institutes. You register once, fill one ordered list of choices, and JoSAA allots one seat per round based on your JEE Advanced rank (IITs and IISc) or JEE Main rank (the other institutes)."
   - q: "What is the full form of JoSAA?"
     a: "Joint Seat Allocation Authority."
+  - q: "How do I apply for JoSAA counselling?"
+    a: "Registration opens on josaa.nic.in after the JEE Advanced result. You log in using your JEE Main application number and password, verify your personal and state-of-eligibility details, and fill and lock your college-and-branch choice list before the deadline. Registration is free."
+  - q: "What is the eligibility criteria for JoSAA counselling?"
+    a: "You need a valid JEE Advanced rank (for IITs and IISc) or JEE Main rank (for NITs, IIEST, IIITs and GFTIs), plus at least 75% aggregate marks in five Class 12 subjects (65% for SC, ST and PwD) or a place in your board's category-wise top 20 percentile."
   - q: "Is JoSAA registration free?"
     a: "Yes. JoSAA does not charge any fee for registration or choice filling. You pay the seat acceptance fee only if a seat is allotted to you and you accept it."
   - q: "How many rounds are there in JoSAA counselling?"
@@ -21,7 +25,7 @@ faq:
     a: "JoSAA allots seats in IITs and the NIT+ system in its main rounds. CSAB runs special rounds after JoSAA for seats that are still vacant in the NIT+ system only. CSAB needs a fresh registration and fresh choices."
 ---
 
-**JoSAA counselling is the common admission process for IITs, NITs, IIITs and other government-funded technical institutes.** You register once on the JoSAA portal, fill one list of choices in order of preference, and JoSAA allots you at most one seat in each round. IIT and IISc seats go by JEE Advanced rank. Seats in NITs, IIEST, IIITs and other GFTIs (together called the NIT+ system) go by JEE Main rank.
+**JoSAA (Joint Seat Allocation Authority) counselling is the common admission process for IITs, NITs, IIITs and other government-funded technical institutes.** You register once on the JoSAA portal, fill one list of choices in order of preference, and JoSAA allots you at most one seat in each round. IIT and IISc seats go by JEE Advanced rank. Seats in NITs, IIEST, IIITs and other GFTIs (together called the NIT+ system) go by JEE Main rank.
 
 This guide walks through the JoSAA counselling procedure in the order you will meet it, using the 2026 business rules as the example.
 

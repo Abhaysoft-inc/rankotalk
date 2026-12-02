@@ -14,11 +14,11 @@ const title = `JEE Main Marks vs Percentile vs Rank Calculator | ${SITE.name}`;
 const description =
   'Predict your JEE Main percentile and rank from marks and shift, or convert percentile to rank. With the formula and rank tables based on 2026 NTA data.';
 
-const updated = '2026-11-18';
+const updated = '2026-12-02';
 // Unique candidates who appeared for Paper 1 (B.E./B.Tech.) across both 2026 sessions, from NTA's press release of 20 April 2026.
 const CANDIDATES_2026 = 1_538_468;
 const candidatesLabel = CANDIDATES_2026.toLocaleString('en-IN');
-const percentiles = [99.9, 99.5, 99, 98, 97, 95, 90, 85, 80, 75, 70];
+const percentiles = [99.9, 99.5, 99, 98, 97.5, 97, 95, 90, 85, 80, 75, 70];
 const rows = percentiles.map((p) => ({ p, rank: percentileToRank(p, CANDIDATES_2026) }));
 const ranks = [1_000, 5_000, 10_000, 15_000, 20_000, 25_000, 30_000, 40_000, 50_000, 75_000, 1_00_000, 1_50_000, 2_00_000, 2_50_000];
 const rankRows = ranks.map((r) => ({ r, p: rankToPercentile(r, CANDIDATES_2026) }));
@@ -34,6 +34,8 @@ const at = (m: number) => {
 const m40 = at(40);
 const m10 = at(10);
 const m20 = at(20);
+const m140 = at(140);
+const m150 = at(150);
 const fmt3 = (p: number) => p.toFixed(2);
 
 const faqs = [
@@ -44,6 +46,14 @@ const faqs = [
   {
     q: 'What percentile is a 30,000 rank in JEE Main?',
     a: 'About 98.05 percentile, using the 15,38,468 unique candidates who appeared in 2026: (15,38,468 − 30,000) ÷ 15,38,468 × 100 ≈ 98.05. The exact figure depends on the number of candidates in your year.',
+  },
+  {
+    q: 'What percentile is a 40,000 or 75,000 rank in JEE Main?',
+    a: `Using the 15,38,468 unique candidates in 2026, a 40,000 rank is about ${fmtPct(rankToPercentile(40_000, CANDIDATES_2026))} percentile and a 75,000 rank is about ${fmtPct(rankToPercentile(75_000, CANDIDATES_2026))} percentile.`,
+  },
+  {
+    q: 'How many marks are needed for 97.5 percentile in JEE Main?',
+    a: `Around 140 to 150 marks out of 300 in a middle shift, based on our 2026 statistical model: 140 marks is about ${fmt3(m140.percentile)} percentile (${fmt3(m140.low)} to ${fmt3(m140.high)} across shifts) and 150 marks is about ${fmt3(m150.percentile)} percentile. It is an estimate, not an official NTA figure.`,
   },
   {
     q: 'Is the NTA score the same as percentile?',
@@ -186,14 +196,16 @@ const jsonLd = [
       </div>
       <p>
         For example, a rank of 30,000 is about {fmtPct(rankToPercentile(30_000, CANDIDATES_2026))} percentile:
-        ({candidatesLabel} − 30,000) ÷ {candidatesLabel} × 100.
+        ({candidatesLabel} − 30,000) ÷ {candidatesLabel} × 100. A rank of 40,000 is about {fmtPct(rankToPercentile(40_000, CANDIDATES_2026))} percentile, and 75,000 is about {fmtPct(rankToPercentile(75_000, CANDIDATES_2026))} percentile.
       </p>
 
       <h2 id="marks-vs-percentile">JEE Main marks vs percentile: why your shift matters</h2>
       <p>
         Many websites publish a table that says a certain number of marks equals a certain percentile. We could not find an
         official marks-to-percentile table from NTA, and a single table cannot be right, because percentile is worked out
-        inside each shift, not across the whole exam.
+        inside each shift, not across the whole exam. Read our{' '}
+        <a href="/guides/jee-main-marks-vs-percentile">JEE Main marks vs percentile guide</a> for a full breakdown of
+        the marks needed for 99, 98, 97.5 and 95 percentile.
       </p>
       <p>
         NTA made this point itself in a note on X on 21 April 2026 about the nine shifts of Session 2 (2 to 8 April): the raw marks needed for the

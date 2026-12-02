@@ -1,9 +1,20 @@
 ---
 title: "Home State vs Other State Quota in JoSAA Explained"
-description: "What Home State (HS), Other State (OS) and All India (AI) quotas mean in JoSAA, who counts as a home state candidate and how it changes your options."
+description: "What Home State (HS), Other State (OS) and All India (AI) quotas mean in JoSAA, state of eligibility proof, and how it changes NIT seat options."
 published: "2026-10-31"
-updated: "2026-11-18"
+updated: "2026-12-02"
 order: 3
+faq:
+  - q: "What is Home State (HS) quota in JoSAA?"
+    a: "Home State (HS) quota reserves roughly 50% of seats at each NIT for candidates whose state of eligibility is the same state where that NIT is located. The remaining seats fall under the Other State (OS) quota for candidates from all other states."
+  - q: "What is the difference between HS, OS and AI quotas in JoSAA?"
+    a: "HS (Home State) applies to NIT seats for candidates who passed Class 12 in that institute's state. OS (Other State) applies to NIT seats for candidates from outside that state. AI (All India) applies to all IITs and most IIITs where there is no state-wise split."
+  - q: "What proof is needed for State of Eligibility in JoSAA?"
+    a: "Your Class 12 marksheet or passing certificate is the primary proof of your state of eligibility, because it shows the state where you first appeared for Class 12. If you passed Class 12 outside India, you upload your Indian passport showing your permanent address in India."
+  - q: "Which state is my Home State if I studied Class 12 outside my native state?"
+    a: "Your Home State is the state where you first appeared for Class 12, not your native place or where your parents live. For example, under Clause 8 of the JoSAA 2026 business rules, a student living in Noida who took Class 12 in Delhi has Delhi as their state of eligibility."
+  - q: "Is there any Home State quota in IITs?"
+    a: "No. All 23 IITs admit students strictly under the All India (AI) quota using JEE Advanced ranks."
 ---
 
 When you open the JoSAA opening and closing rank data, you will see the same branch listed several times with codes such as HS, OS and AI. These are quotas, and understanding them can change your options a lot. This guide explains what they mean.
