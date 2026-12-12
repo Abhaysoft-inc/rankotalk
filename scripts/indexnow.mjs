@@ -1,8 +1,16 @@
 // Tells Bing and other IndexNow search engines that pages changed.
-// Run after a deploy:  SITE_URL=https://yourdomain npm run indexnow
+// Run after a deploy:  npm run indexnow  (reads SITE_URL from .env, or set it in the shell)
 // The key file in /public must be live at https://yourdomain/<key>.txt first.
 import { readdirSync, readFileSync } from 'node:fs';
 
+// Node does not load .env by itself, so read it here unless SITE_URL is already set in the shell.
+if (!process.env.SITE_URL) {
+  try {
+    process.loadEnvFile('.env');
+  } catch {
+    // no .env file: fall through to the check below
+  }
+}
 const site = (process.env.SITE_URL ?? '').replace(/\/$/, '');
 if (!site) {
   console.error('Set SITE_URL to the live site, for example SITE_URL=https://example.com');
