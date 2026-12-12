@@ -52,6 +52,14 @@ const image = new URL('/og-default.png', Astro.site).href;
           y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
       })(window, document, "clarity", "script", "zmoxglppsw");
     </script>
+    {import.meta.env.PUBLIC_AGENT_ANALYTICS_URL && import.meta.env.PUBLIC_AGENT_ANALYTICS_KEY && (
+      <script
+        is:inline
+        defer
+        src={`${import.meta.env.PUBLIC_AGENT_ANALYTICS_URL.replace(/\/$/, '')}/a.js`}
+        data-key={import.meta.env.PUBLIC_AGENT_ANALYTICS_KEY}
+      ></script>
+    )}
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
