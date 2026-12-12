@@ -109,6 +109,7 @@ Challenge only when you have clear evidence: a calculation, a textbook reference
 
 ## Related guides
 
+- [JEE Main exam day guidelines](/guides/jee-main-exam-day-guidelines)
 - [JEE Main 2027 exam pattern, marking scheme and dates](/guides/jee-main-exam-pattern)
 - [NTA score vs percentile](/guides/nta-score-vs-percentile)
 - [JEE Main cutoff for JEE Advanced](/guides/jee-main-cutoff-for-jee-advanced)

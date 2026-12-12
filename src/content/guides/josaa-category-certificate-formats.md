@@ -2,7 +2,7 @@
 title: "JoSAA Category Certificate Formats 2026: OBC, EWS, SC/ST"
 description: "JoSAA 2026 category certificate formats, issuing authorities, OBC-NCL & EWS issue-date and expiry rules, central vs state list, and rejection reasons."
 published: "2026-11-18"
-updated: "2026-12-02"
+updated: "2026-12-13"
 order: 11
 faq:
   - q: "Is a state OBC certificate valid for JoSAA?"
@@ -22,6 +22,18 @@ faq:
 **JoSAA accepts category certificates only in the Government of India formats it publishes, issued by a competent authority.** For OBC-NCL and GEN-EWS there is also a date rule: in 2026 the certificate had to be issued on or after 1 April 2026, or be an online-verifiable government certificate valid until a set date. A certificate in a state format, from the wrong office, or with an old date is the most common reason a reserved-category seat is lost.
 
 Download the current formats from the [JoSAA certificate formats page](https://josaa.nic.in/certificate-format/). This guide explains what each one requires, using the 2026 formats.
+
+## Download the official category certificate formats (PDF)
+
+| Certificate | Official PDF |
+| --- | --- |
+| OBC-NCL certificate | [Download FORM-OBC-NCL (JoSAA 2026)](https://cdnbbsr.s3waas.gov.in/s313111c20aee51aeb480ecbd988cd8cc9/uploads/2026/06/202606011359697410.pdf) |
+| GEN-EWS income and asset certificate | [Download FORM-GEN-EWS (JoSAA 2026)](https://cdnbbsr.s3waas.gov.in/s313111c20aee51aeb480ecbd988cd8cc9/uploads/2026/06/20260601495666725.pdf) |
+| SC / ST certificate | [Download FORM-SC-ST (JoSAA 2026)](https://cdnbbsr.s3waas.gov.in/s313111c20aee51aeb480ecbd988cd8cc9/uploads/2026/06/202606012070083700.pdf) |
+| Undertaking for OBC candidates | [Download (JoSAA 2026)](https://cdnbbsr.s3waas.gov.in/s313111c20aee51aeb480ecbd988cd8cc9/uploads/2026/06/202606011837694454.pdf) |
+| Top 20 percentile certificate from your board | [Download (JoSAA 2026)](https://cdnbbsr.s3waas.gov.in/s313111c20aee51aeb480ecbd988cd8cc9/uploads/2026/06/20260601612080184.pdf) |
+
+These are the 2026 files published on the official JoSAA [certificate formats page](https://josaa.nic.in/certificate-format/). JoSAA publishes new formats each counselling year, so use that page for the current year once it is out.
 
 ## The formats JoSAA publishes
 

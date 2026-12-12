@@ -2,7 +2,7 @@
 title: "JoSAA Undertaking Form 2026: Download, Format & Upload"
 description: "Download and fill the JoSAA undertaking form: OBC-NCL declaration, category change, withdrawal (Annexure 8), Maharashtra caste validity & portal upload steps."
 published: "2026-11-09"
-updated: "2026-12-02"
+updated: "2026-12-13"
 order: 5
 faq:
   - q: "What is the JoSAA undertaking form?"
@@ -24,6 +24,18 @@ faq:
 A JoSAA undertaking is a signed declaration in a format published by JoSAA. You upload it on the JoSAA portal during online reporting, or in reply to a query from the verifying officer. Each form is for one specific situation, and none of them replaces a required certificate.
 
 JoSAA published five such declarations for 2026 on its [certificate formats page](https://josaa.nic.in/certificate-format/). This guide covers what each one says, who needs it, and how to fill and upload it.
+
+## Download the official JoSAA undertaking forms (PDF)
+
+| Form | Official PDF |
+| --- | --- |
+| Undertaking for OBC candidates | [Download (JoSAA 2026)](https://cdnbbsr.s3waas.gov.in/s313111c20aee51aeb480ecbd988cd8cc9/uploads/2026/06/202606011837694454.pdf) |
+| Category change: OBC-NCL / GEN-EWS to GEN | [Download (JoSAA 2026)](https://cdnbbsr.s3waas.gov.in/s313111c20aee51aeb480ecbd988cd8cc9/uploads/2026/06/202606011955362536.pdf) |
+| Category change: SC / ST to GEN | [Download (JoSAA 2026)](https://cdnbbsr.s3waas.gov.in/s313111c20aee51aeb480ecbd988cd8cc9/uploads/2026/06/20260601318602419.pdf) |
+| Withdrawal of allotted seat (Annexure 8) | [Download (JoSAA 2026)](https://cdnbbsr.s3waas.gov.in/s313111c20aee51aeb480ecbd988cd8cc9/uploads/2026/06/202606011133471261.pdf) |
+| Caste validity undertaking (Maharashtra, NIT+ system) | [Download (JoSAA 2026)](https://cdnbbsr.s3waas.gov.in/s313111c20aee51aeb480ecbd988cd8cc9/uploads/2026/06/20260601731372256.pdf) |
+
+These are the 2026 files published on the official JoSAA [certificate formats page](https://josaa.nic.in/certificate-format/). JoSAA publishes new formats each counselling year, so use that page for the current year once it is out.
 
 ## The JoSAA undertaking forms at a glance
 

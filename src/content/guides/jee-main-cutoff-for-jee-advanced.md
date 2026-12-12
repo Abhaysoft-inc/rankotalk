@@ -2,7 +2,7 @@
 title: "JEE Main Cutoff 2026 & 2025: Category-Wise Percentile"
 description: "Official JEE Main 2026 and 2025 category-wise cutoffs (General, OBC-NCL, EWS, SC, ST) to qualify for JEE Advanced, approximate marks, and NIT vs IIT rules."
 published: "2026-11-22"
-updated: "2026-12-02"
+updated: "2026-12-13"
 order: 13
 faq:
   - q: "What is the JEE Main cutoff for JEE Advanced 2026?"
@@ -69,6 +69,23 @@ From NTA's press release declaring the JEE Main 2025 Paper 1 results (April 2025
 | UR-PwBD | 0.0079349 | 0.0023186 | −0.0056163 |
 
 Every category except UR-PwBD needed a higher percentile in 2026 than in 2025. The change column is simple subtraction of NTA's two figures.
+
+## OBC, EWS, SC and ST cutoff for JEE Main (2025 and 2026)
+
+**Official NTA figures**, the lowest qualifying NTA score for JEE Advanced in each reserved category:
+
+| Category | 2025 cutoff | Qualified in 2025 | 2026 cutoff | Qualified in 2026 |
+| --- | --- | --- | --- | --- |
+| OBC-NCL | 79.4313582 | 67,614 | 80.9232583 | 67,597 |
+| GEN-EWS | 80.3830119 | 25,009 | 82.4164528 | 25,009 |
+| SC | 61.1526933 | 37,519 | 63.9172792 | 37,522 |
+| ST | 47.9026465 | 18,823 | 52.0174712 | 18,790 |
+| UR-PwBD | 0.0079349 | 3,950 | 0.0023186 | 4,391 |
+
+- **OBC cutoff for JEE Main 2025:** 79.4313582 percentile. It rose to 80.9232583 in 2026.
+- **SC cutoff:** 61.1526933 in 2025 and 63.9172792 in 2026.
+- **ST cutoff:** 47.9026465 in 2025 and 52.0174712 in 2026.
+- These are cutoffs to **sit JEE Advanced**, not admission cutoffs for NITs. NIT, IIIT and GFTI seats depend on JoSAA closing ranks for your category.
 
 ## How the cutoff is decided
 

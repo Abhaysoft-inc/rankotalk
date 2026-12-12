@@ -2,7 +2,7 @@
 title: "JoSAA Documents Required 2026: Counselling & Reporting"
 description: "Documents required for JoSAA counselling 2026: the official list for IITs and NITs, certificate date rules, formats, and how to upload them at reporting."
 published: "2026-10-31"
-updated: "2026-11-22"
+updated: "2026-12-13"
 order: 4
 faq:
   - q: "What documents are required for JoSAA counselling?"
@@ -22,6 +22,8 @@ faq:
 JoSAA asks for documents only after a seat is allotted to you, during **online reporting** for that round. You upload scanned copies on the JoSAA portal, pay the seat acceptance fee, and answer any query from the verifying officer. Your seat is cancelled if any step is not finished before the round deadline.
 
 This page lists the documents required for JoSAA counselling 2026, as named in the official business rules (Annexure 3), separately for IITs and for the NIT+ system (NITs, IIEST, IIITs and other GFTIs).
+
+**Official formats you may need (PDF):** [medical certificate, Annexure 7](https://cdnbbsr.s3waas.gov.in/s313111c20aee51aeb480ecbd988cd8cc9/uploads/2026/06/20260601805391490.pdf) · [OBC-NCL certificate](https://cdnbbsr.s3waas.gov.in/s313111c20aee51aeb480ecbd988cd8cc9/uploads/2026/06/202606011359697410.pdf) · [GEN-EWS certificate](https://cdnbbsr.s3waas.gov.in/s313111c20aee51aeb480ecbd988cd8cc9/uploads/2026/06/20260601495666725.pdf) · [SC/ST certificate](https://cdnbbsr.s3waas.gov.in/s313111c20aee51aeb480ecbd988cd8cc9/uploads/2026/06/202606012070083700.pdf) · [OBC undertaking](https://cdnbbsr.s3waas.gov.in/s313111c20aee51aeb480ecbd988cd8cc9/uploads/2026/06/202606011837694454.pdf). These are the JoSAA 2026 files; check the [certificate formats page](https://josaa.nic.in/certificate-format/) for the current year.
 
 ## Documents required for JoSAA counselling
 

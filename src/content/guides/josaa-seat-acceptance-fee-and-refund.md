@@ -2,7 +2,7 @@
 title: "JoSAA Counselling Fee 2026: Seat Acceptance & Refund"
 description: "JoSAA counselling fees 2026: seat acceptance fee (₹30,000 / ₹15,000), partial admission fee, withdrawal refunds and how to check refund status."
 published: "2026-11-18"
-updated: "2026-12-02"
+updated: "2026-12-13"
 order: 9
 faq:
   - q: "What is the JoSAA counselling fee?"
@@ -11,6 +11,8 @@ faq:
     a: "No. JoSAA does not charge any fee for registration or choice filling."
   - q: "What is the JoSAA seat acceptance fee for 2026?"
     a: "₹30,000 for GEN, GEN-EWS and OBC-NCL candidates, and ₹15,000 for SC, ST and all PwD candidates. Both amounts include ₹5,000 of JoSAA processing charges. The rest is adjusted against the institute's admission fee."
+  - q: "How much money will I get back if I withdraw from JoSAA?"
+    a: "Under the 2026 rules, the seat acceptance fee is refunded minus ₹7,000. So a GEN, GEN-EWS or OBC-NCL candidate who paid ₹30,000 gets back ₹30,000 − ₹7,000 = ₹23,000, and an SC, ST or PwD candidate who paid ₹15,000 gets back ₹15,000 − ₹7,000 = ₹8,000. The partial admission fee, if paid, is not refunded."
   - q: "Is the JoSAA seat acceptance fee refundable?"
     a: "Not as such. But if you validly withdraw, it is refunded minus ₹7,000. If your seat is cancelled because you do not meet the eligibility rules or a document problem is not resolved, it is refunded minus ₹5,000."
   - q: "How do I check my JoSAA refund status?"
@@ -73,6 +75,9 @@ In 2026 it was payable from 22 to 24 July (17:00 IST). It is adjusted against th
 If you want to try for a better seat in the CSAB special rounds **and** keep your current one, you must pay the PAF. Your retained seat then becomes your last choice in CSAB. See the [CSAB special rounds guide](/guides/csab-special-rounds).
 
 ## Refunds: what you get back
+
+**Quick answer (2026 rules):** if you withdraw, you get back ₹23,000 of ₹30,000 (GEN, GEN-EWS, OBC-NCL) or ₹8,000 of ₹15,000 (SC, ST, PwD). If your seat is cancelled for eligibility or document reasons, you get back ₹25,000 or ₹10,000. Each figure is the fee minus the deduction in the table below.
+
 
 | Situation | Refund of the seat acceptance fee |
 | --- | --- |

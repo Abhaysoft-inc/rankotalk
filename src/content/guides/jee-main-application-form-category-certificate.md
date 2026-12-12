@@ -2,7 +2,7 @@
 title: "JEE Main Application Form: Category Certificate Fields"
 description: "What the JEE Main form asks about your category certificate, who can issue one, what to enter, the upload sizes, and why the category you pick matters later."
 published: "2026-11-22"
-updated: "2026-11-22"
+updated: "2026-12-13"
 order: 15
 faq:
   - q: "What does 'Do you have a valid category certificate issued by an authorized government office?' mean in the JEE Main form?"
@@ -15,6 +15,8 @@ faq:
     a: "It is not on the list of authorities printed on the official SC/ST certificate format used for JoSAA, which says a certificate issued by any other authority will be rejected."
   - q: "Can I change my category after submitting the JEE Main form?"
     a: "Only during the correction window, and only if NTA enables the category field for correction. For Session 1 of 2027 the window was 27 to 29 November 2026. The category you enter in JEE Main is also used for JEE Advanced, so check it carefully."
+  - q: "श्रेणी प्रमाण पत्र क्या होता है?"
+    a: "श्रेणी प्रमाण पत्र (category certificate) एक सरकारी प्रमाण पत्र है जो बताता है कि आप SC, ST, OBC-NCL या EWS श्रेणी से हैं। यह तहसीलदार, SDM, जिलाधिकारी जैसे सक्षम अधिकारी द्वारा तय फॉर्मेट में जारी होता है। JEE Main फॉर्म में SC, ST या OBC चुनने पर इसका नंबर, जारी होने की तारीख और जारी करने वाले अधिकारी का नाम पूछा जाता है, और JoSAA काउंसलिंग में इसकी मूल प्रति दिखानी होती है।"
   - q: "What if I don't have the category certificate yet?"
     a: "The bulletin does not say what happens if you answer No. It does say that the certificate is verified at seat allocation and admission, and that reserved-category candidates who cannot show the original certificate in the prescribed format will not be considered for admission in that category. Apply for the certificate early."
 ---

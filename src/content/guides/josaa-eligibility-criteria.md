@@ -2,7 +2,7 @@
 title: "JoSAA Eligibility Criteria 2026: 75% & Top 20 Percentile"
 description: "JoSAA eligibility criteria 2026: 75% aggregate in 5 subjects (not PCM alone) or top 20 percentile marks out of 500 for CBSE, RBSE, Bihar, MPBSE & state boards."
 published: "2026-11-18"
-updated: "2026-12-02"
+updated: "2026-12-13"
 order: 8
 faq:
   - q: "What does 75% aggregate mean for JoSAA?"
@@ -15,6 +15,14 @@ faq:
     a: "For IITs: Physics, Chemistry, Mathematics, one language, and one other subject with the highest marks. For B.E. or B.Tech in the NIT+ system: Physics, Mathematics, one of Chemistry, Biology, Biotechnology or a technical vocational subject, one language, and one other subject with the highest marks."
   - q: "What is the top 20 percentile cut-off for CBSE in 2026?"
     a: "According to the list published by CSAB, the 2026 CBSE cut-offs out of 500 were 418 for GEN, 407 for GEN-EWS and OBC-NCL, 391 for SC, and 380 for ST and PwD."
+  - q: "What does top 20 percentile mean in JoSAA?"
+    a: "It means your Class 12 total is among the top 20% of successful candidates in your board that year, counted separately for each category. Each board sets a cut-off in marks out of 500; if your total of five counted subjects is at or above it, you meet the JoSAA Class 12 rule even without 75%."
+  - q: "What is the top 20 percentile cut-off for UP Board in 2026?"
+    a: "According to CSAB's 2026 list, the UP Board of High School and Intermediate Education cut-offs out of 500 were 352 for GEN, 345 for GEN-EWS and OBC-NCL, 334 for SC, and 332 for ST and PwD."
+  - q: "What is the top 20 percentile cut-off for Maharashtra HSC in 2026?"
+    a: "According to CSAB's 2026 list, the Maharashtra State Board cut-offs out of 500 were 359 for GEN and GEN-EWS, 367 for OBC-NCL, 337 for SC, 355 for ST and 337 for PwD."
+  - q: "75% aggregate का मतलब क्या है?"
+    a: "JoSAA में 75% aggregate का मतलब है कि Class 12 के पांच गिने जाने वाले subjects (हर subject 100 में से) का कुल 500 में से कम से कम 375 marks हो। SC, ST और PwD के लिए यह 65% यानी 325 marks है। अगर यह नहीं है, तो आपके board के top 20 percentile cut-off से ऊपर होना भी काफी है।"
   - q: "What if my board has not published a top 20 percentile cut-off?"
     a: "You must get a certificate from your board, in the format given in Annexure 11 of the JoSAA business rules, saying you are in the top 20 percentile. If you cannot, the CBSE cut-off marks for your category are used."
   - q: "Can I combine marksheets from two boards?"
@@ -89,29 +97,51 @@ If your result changes after re-evaluation, Clause 72 explains what happens. For
 - The PwD cut-off is the lowest of the GEN, OBC-NCL, SC and ST cut-offs.
 - If your board did not send its cut-off, you need a certificate from your board (Annexure 11 format) saying you are in the top 20 percentile. Without it, the CBSE cut-off for your category is used.
 
-## Top 20 percentile cut-offs for 2026 (selected boards)
+## Top 20 percentile cut-offs for 2026 (all boards)
 
-These are the marks out of 500 that CSAB published as received from each board by 24 June 2026. They are copied from the official list for the boards that sent figures. Check the [CSAB website](https://csab.nic.in) for every board.
+**Official figures.** These are the category-wise cut-off marks out of 500 that CSAB published for 2026, as received from each board by 24 June 2026. The last column is the GEN cut-off as a percentage (marks ÷ 500 × 100), for comparison with the 75% rule.
 
-| Board | GEN | GEN-EWS | OBC-NCL | SC | ST | PwD |
-| --- | --- | --- | --- | --- | --- | --- |
-| CBSE | 418 | 407 | 407 | 391 | 380 | 380 |
-| CISCE (ISC) | 452 | 441 | 441 | 428 | 392 | 392 |
-| Andhra Pradesh Board of Intermediate Education | 479 | 469.5 | 469.5 | 453.5 | 442.5 | 442.5 |
-| Telangana State Board of Intermediate Education | 476 | 465 | 465 | 465 | 470 | 465 |
-| Karnataka School Examination and Assessment Board | 472 | 462 | 462 | 442 | 449 | 442 |
-| Rajasthan Board of Secondary Education | 437 | 440 | 440 | 425 | 419 | 419 |
-| Haryana Board of School Education | 421 | 411 | 411 | 396 | 382 | 382 |
-| Madhya Pradesh Board of Secondary Education | 419 | 411 | 411 | 402 | 386 | 386 |
-| Gujarat Secondary and Higher Secondary Education Board | 403 | 393 | 393 | 382 | 360 | 360 |
-| Uttarakhand Board of School Education | 360 | 360 | 360 | 360 | 360 | 360 |
-| Maharashtra State Board | 359 | 359 | 367 | 337 | 355 | 337 |
-| UP Board of High School and Intermediate Education | 352 | 345 | 345 | 334 | 332 | 332 |
-| Bihar School Examination Board | 339 | 340 | 340 | 323 | 323 | 323 |
+| Board | GEN | GEN-EWS | OBC-NCL | SC | ST | PwD | GEN as % |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Aligarh Muslim University, Aligarh | 440 | 428 | 428 | 411 | 400 | 400 | 88.0% |
+| Andhra Pradesh Board of Intermediate Education | 479 | 469.5 | 469.5 | 453.5 | 442.5 | 442.5 | 95.8% |
+| Assam Higher Secondary Education Council | 342 | 352 | 352 | 337 | 324 | 324 | 68.4% |
+| Bihar School Examination Board (BSEB) | 339 | 340 | 340 | 323 | 323 | 323 | 67.8% |
+| CBSE (Central Board of Secondary Education) | 418 | 407 | 407 | 391 | 380 | 380 | 83.6% |
+| Chhattisgarh Board of Secondary Education | 415 | 418 | 418 | 405 | 397 | 397 | 83.0% |
+| CISCE (ISC) | 452 | 441 | 441 | 428 | 392 | 392 | 90.4% |
+| Goa Board of Secondary and Higher Secondary Education | 391 | 381 | 381 | 350 | 380 | 350 | 78.2% |
+| Gujarat Secondary and Higher Secondary Education Board | 403 | 393 | 393 | 382 | 360 | 360 | 80.6% |
+| Haryana Board of School Education | 421 | 411 | 411 | 396 | 382 | 382 | 84.2% |
+| Himachal Pradesh Board of School Education | 417 | 408 | 408 | 403 | 408 | 403 | 83.4% |
+| Jharkhand Academic Council | 379 | 379 | 385 | 373 | 365 | 365 | 75.8% |
+| Karnataka School Examination and Assessment Board | 472 | 462 | 462 | 442 | 449 | 442 | 94.4% |
+| Kerala Board of Higher Secondary Examinations | 454 | 438 | 438 | 384 | 383 | 383 | 90.8% |
+| Madhya Pradesh Board of Secondary Education (MPBSE) | 419 | 411 | 411 | 402 | 386 | 386 | 83.8% |
+| Maharashtra State Board (HSC) | 359 | 359 | 367 | 337 | 355 | 337 | 71.8% |
+| Manipur Council of Higher Secondary Education | 355 | 365 | 365 | 354 | 352 | 352 | 71.0% |
+| Meghalaya Board of School Education | 342 | 362 | 362 | 342 | 329 | 329 | 68.4% |
+| Mizoram Board of School Education | 388 | 377 | 377 | 324 | 328 | 324 | 77.6% |
+| Nagaland Board of School Education | 373 | 373 | 373 | 362 | 360 | 360 | 74.6% |
+| Odisha Council of Higher Secondary Education | 398 | 400 | 403 | 372 | 355 | 355 | 79.6% |
+| Punjab School Education Board | 416 | 390 | 390 | 394 | 404 | 390 | 83.2% |
+| Rajasthan Board of Secondary Education (RBSE) | 437 | 440 | 440 | 425 | 419 | 419 | 87.4% |
+| Telangana State Board of Intermediate Education | 476 | 465 | 465 | 465 | 470 | 465 | 95.2% |
+| UP Board of High School and Intermediate Education | 352 | 345 | 345 | 334 | 332 | 332 | 70.4% |
+| Uttarakhand Board of School Education | 360 | 360 | 360 | 360 | 360 | 360 | 72.0% |
 
-On the same list, several boards, including the Tamil Nadu and West Bengal higher secondary boards, were marked "not received". Candidates from those boards fall back on a board certificate or the CBSE cut-off.
+**Boards marked "not received" (NR) on the 2026 list:** Tamil Nadu Board of Higher Secondary Examinations, West Bengal Council of Higher Secondary Education, J & K State Board of School Education, National Institute of Open Schooling (NIOS), International Baccalaureate (IB), Cambridge International (IGCSE), Pearson Edexcel, CBSE International, Tripura Board of Secondary Education, Telangana Open School Society, Andhra Pradesh Open School Society, Bihar Board of Open Schooling and Examination, M P State Open School Education Board, Rajasthan State Open School, Chhattisgarh State Open School, West Bengal Council of Rabindra Open Schooling, Jamia Millia Islamia, AMU Board of Secondary and Senior Secondary Education, Banasthali Vidyapeeth, Bharatiya Shiksha Board, Dayalbagh Educational Institute, Directorate General of Military Training (RIMC), Rajiv Gandhi University of Knowledge Technologies, Vishwa Bharti University. Candidates from these boards need a certificate from their board (Annexure 11 format) saying they are in the top 20 percentile. Without one, the CBSE cut-off for their category is used. CSAB's note adds that CBSE cut-offs are also used for other boards listed by the JEE Apex Board.
 
-**How to use it:** add the marks of your five counted subjects (scaled to 100 each). If the total is at or above your board's cut-off for your category, you meet the top 20 percentile rule even if you are below 75%.
+**How to use it:** add the marks of your five counted subjects (each scaled to 100). If the total is at or above your board's cut-off for your category, you meet the top 20 percentile rule even if you are below 75%.
+
+**Example (not a real student):** a GEN candidate from the UP Board with 360 out of 500 (72%) is below 75%, but above the UP Board's 2026 GEN cut-off of 352, so they meet the rule.
+
+## How to check your board's top 20 percentile cut-off
+
+1. Open the [CSAB website](https://csab.nic.in) and find "Top 20 percentile – Category wise cut-off marks (out of 500)" for your year. CSAB also lists the previous two years.
+2. Find your board's row and your category's column.
+3. Add your five counted subjects (see "Which five subjects are counted" above), each out of 100, and compare.
+4. If your board shows NR, ask your board for a top 20 percentile certificate in the Annexure 11 format before counselling.
 
 ## Related guides
 

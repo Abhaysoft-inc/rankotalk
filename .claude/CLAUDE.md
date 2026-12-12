@@ -25,6 +25,7 @@ The full plan is in `docs/IMPLEMENTATION_PLAN.md` and the pre-launch gates are i
 - Do not run browser tests, Lighthouse, preview servers or screenshots unless asked. The user tests in production with PageSpeed Insights. Unit tests (`npm test`) and `npm run build` are fine for checking your own work.
 - Act on clear requests. Ask only when a decision is genuinely the user's.
 - Never commit or push unless asked.
+- Log every content or page change in `docs/CONTENT_LOG.md` (newest first): the URL, what changed, why (usually a Search Console signal), the sources, and which URLs need indexing. Keep its "Current pages" table and "To do and refresh" list current.
 
 ## Content rules
 

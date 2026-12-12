@@ -123,6 +123,8 @@ Centres outside India cost more: from ₹2,500 to ₹5,000 for one paper and ₹
 
 ## Related guides
 
+- [JEE Main 2027 admit card and city intimation slip](/guides/jee-main-admit-card)
+- [JEE Main exam day guidelines: documents, timings and rules](/guides/jee-main-exam-day-guidelines)
 - [JEE Main application form: category certificate fields](/guides/jee-main-application-form-category-certificate)
 - [JEE Main answer key challenge and score calculation](/guides/jee-main-answer-key-challenge)
 - [JEE Main cutoff for JEE Advanced](/guides/jee-main-cutoff-for-jee-advanced)
