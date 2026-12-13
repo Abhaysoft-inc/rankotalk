@@ -7,8 +7,15 @@
 const HEADERS = ['user-agent', 'referer', 'accept', 'signature', 'signature-input', 'signature-agent'];
 
 export const config = {
-  // Pages only: skip Astro's hashed assets and static files.
-  matcher: ['/((?!_astro/|.*\\.(?:png|jpg|jpeg|gif|webp|avif|svg|ico|css|js|mjs|map|woff2?|webmanifest|txt|xml)$).*)'],
+  // Pages, plus the files crawlers read to decide what to fetch (robots.txt, llms.txt, sitemap).
+  // Astro's hashed assets and other static files are skipped.
+  matcher: [
+    '/((?!_astro/|.*\\.(?:png|jpg|jpeg|gif|webp|avif|svg|ico|css|js|mjs|map|woff2?|webmanifest|txt|xml)$).*)',
+    '/robots.txt',
+    '/llms.txt',
+    '/sitemap.xml',
+    '/sitemap-index.xml',
+  ],
 };
 
 export default function middleware(request, context) {

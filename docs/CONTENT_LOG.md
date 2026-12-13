@@ -35,6 +35,7 @@ Live domain: `https://www.rankotalk.in` (all URLs below are paths on it).
 **Changed**
 - Created this log (`docs/CONTENT_LOG.md`) and added a rule to `.claude/CLAUDE.md` to keep it updated.
 - Confirmed the www fix is live: canonicals and the sitemap now use `https://www.rankotalk.in`.
+- `/jee-main-percentile-vs-rank`: the percentile and rank calculator now always uses NTA's 2026 count of 15,38,468 candidates. The editable "Candidates who appeared" field was removed and replaced by a note; the FAQ was reworded to match.
 - Re-applied the `scripts/indexnow.mjs` fix that loads `SITE_URL` from `.env` (the 2026-11-22 change had never been committed). Submitted 37 URLs to IndexNow (HTTP 200).
 
 **New guides** (sources: JEE Main 2027 information bulletin, Chapters 5 to 10; NTA advisory for 2026 Session 2, 31 March 2026)
