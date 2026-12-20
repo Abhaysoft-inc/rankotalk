@@ -8,6 +8,16 @@ Live domain: `https://www.rankotalk.in` (all URLs below are paths on it).
 
 ---
 
+## 2026-12-21
+
+**Changed**
+- All pages (`src/layouts/Base.astro`): added Google Analytics 4 (`G-BP3S8W1L5D`) and the Monetag verification meta tag.
+- `/privacy`: now describes Google Analytics, Microsoft Clarity and Agent Analytics, lists the analytics cookies, and explains that predictor inputs in the page address can reach analytics tools. Reason: the old text said the site set no tracking cookies. Sources: the site's own code, and the Google Analytics and Microsoft Clarity cookie documentation.
+
+**Request indexing for:** none needed.
+
+---
+
 ## 2026-12-13
 
 **Search Console review (7 days, 4 to 10 December 2026)**

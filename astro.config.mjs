@@ -9,6 +9,7 @@ const site = process.env.SITE_URL ?? 'https://www.rankotalk.in';
 const CONTENT_UPDATED = '2026-10-31';
 // Pages edited after CONTENT_UPDATED. Add a page here when its content changes, so lastmod stays accurate.
 const LASTMOD = {
+  '/privacy': '2026-12-21',
   '/guides/jee-main-admit-card': '2026-12-13',
   '/guides/jee-main-exam-day-guidelines': '2026-12-13',
   '/': '2026-12-13',
