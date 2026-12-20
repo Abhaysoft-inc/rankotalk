@@ -1,0 +1,169 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import FAQ from '../../components/FAQ.astro';
+import AuthorBox from '../../components/AuthorBox.astro';
+import CanadaFundsCalculator from '../../components/studyabroad/CanadaFundsCalculator.tsx';
+import { CURRENT, PREVIOUS, calculateCanada, cad, inrFmt, livingFunds } from '../../components/studyabroad/canada';
+import { SITE } from '../../config';
+import { faqLd, webAppLd } from '../../lib/schema';
+
+const path = '/study-abroad/canada-proof-of-funds-calculator';
+const title = `Canada Study Permit Proof of Funds Calculator | ${SITE.name}`;
+const description =
+  'Proof of funds for a Canada study permit: CAD 23,448 for one person from 1 September 2026, plus tuition and travel. Calculate it in CAD and rupees.';
+const updated = '2026-12-21';
+
+const IRCC = 'https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html';
+const QUEBEC = 'https://www.quebec.ca/en/education/study-quebec/required-conditions/costs-studies';
+
+const one = livingFunds(1);
+const example = calculateCanada({ familySize: 1, tuition: 20000, transport: 2000, alreadyPaid: 0, scholarship: 0, rate: 60 });
+const sizes = [1, 2, 3, 4, 5, 6, 7];
+
+const faqs = [
+  {
+    q: 'How much proof of funds do I need for a Canada study permit?',
+    a: `For applications made on or after 1 September 2026, a single student going anywhere except Quebec needs ${cad(one)} for living expenses for one year. You must also show your first-year tuition and the cost of travel to and from Canada, because the IRCC amount does not include them.`,
+  },
+  {
+    q: 'What was the old proof of funds amount?',
+    a: `For applications from 1 January 2025 to 31 August 2026, a single student needed ${cad(livingFunds(1, PREVIOUS))}. It rose to ${cad(one)} for applications from 1 September 2026.`,
+  },
+  {
+    q: 'Does the proof of funds include tuition fees?',
+    a: 'No. IRCC says its amounts do not include tuition and transportation. Add your first-year tuition from your letter of acceptance and your travel costs on top of the living expenses amount.',
+  },
+  {
+    q: 'How much proof of funds do I need with my spouse or children?',
+    a: `It depends on how many people come with you. For example, IRCC says you and 2 family members need ${cad(livingFunds(3))} for living expenses for a year, on top of tuition and travel. Above 7 people, add ${cad(CURRENT.eachAdditional)} for each extra person.`,
+  },
+  {
+    q: 'Can I show an education loan as proof of funds?',
+    a: 'Yes. IRCC lists proof of a student or education loan from a bank as an example of acceptable proof, along with paid tuition receipts, scholarships, bank statements for the past 6 months, a guaranteed investment certificate (GIC) and letters from the people supporting you.',
+  },
+  {
+    q: 'Is a GIC compulsory for a Canada study permit?',
+    a: 'IRCC lists a guaranteed investment certificate from a Canadian financial institution as one example of proof, not as the only one. You can also use bank statements, an education loan, a scholarship or paid tuition receipts.',
+  },
+  {
+    q: 'Do I need to show funds for the whole course?',
+    a: 'You must show enough for the first year. If your course is longer than a year, IRCC also asks how you plan to pay for the rest of it, for example a scholarship that runs for more than a year or proof that your parents are employed.',
+  },
+  {
+    q: 'How much proof of funds is needed for Quebec?',
+    a: 'Quebec sets its own amounts for the Quebec Acceptance Certificate (CAQ). Check the costs of studies page on the Quebec government website.',
+  },
+];
+
+const jsonLd = [
+  webAppLd({ name: `${SITE.name} Canada Study Permit Proof of Funds Calculator`, url: new URL(path, Astro.site).href, description }),
+  faqLd(faqs),
+];
+
+const toc = [
+  ['amounts', 'Living expenses you must show'],
+  ['what-to-add', 'What to add on top'],
+  ['proof', 'Documents you can use as proof'],
+  ['longer-courses', 'Courses longer than a year'],
+  ['example', 'A worked example'],
+  ['old-amounts', 'Amounts before 1 September 2026'],
+  ['faq', 'Frequently asked questions'],
+];
+---
+
+<Base {title} {description} {jsonLd}>
+  <div class="container">
+    <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Canada Proof of Funds Calculator', href: path }]} />
+
+    <div class="page-head">
+      <h1>Canada Study Permit Proof of Funds Calculator</h1>
+      <p class="lead">
+        <strong>From 1 September 2026, a single student needs {cad(one)} for a year of living expenses, plus first-year
+        tuition and travel.</strong>{' '}This applies everywhere in Canada except Quebec. Enter your tuition and family size
+        to see the total you must show, in Canadian dollars and rupees.
+      </p>
+    </div>
+
+    <CanadaFundsCalculator client:visible />
+
+    <div class="article prose">
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ol>{toc.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ol>
+      </nav>
+
+      <h2 id="amounts">Living expenses you must show</h2>
+      <p>These are IRCC’s amounts for study permit applications made <strong>on or after 1 September 2026</strong>, for any province or territory except Quebec. They cover living expenses for one year.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">People coming, including you</th><th scope="col" class="num">Living expenses for a year</th></tr></thead>
+          <tbody>
+            {sizes.map((n) => <tr><td>{n}</td><td class="num">{cad(livingFunds(n))}</td></tr>)}
+            <tr><td>More than 7: for each extra person</td><td class="num">+{cad(CURRENT.eachAdditional)}</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>IRCC says these amounts are updated each year. Source: <a href={IRCC}>IRCC, proof of financial support</a>.</p>
+
+      <h2 id="what-to-add">What to add on top</h2>
+      <p>IRCC’s amounts <strong>do not include tuition or transportation</strong>. You must show that you can pay all of these without working in Canada:</p>
+      <ul>
+        <li>first-year tuition fees for your course;</li>
+        <li>living expenses for yourself and any family members who come with you (the table above);</li>
+        <li>travel to and from Canada for everyone who comes.</li>
+      </ul>
+      <p>Formula: funds to show = living expenses + first-year tuition + travel − tuition already paid − scholarship.</p>
+
+      <h2 id="proof">Documents you can use as proof</h2>
+      <p>IRCC gives these as examples. It is not a complete list, and your visa office may ask for more.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">For</th><th scope="col">Examples IRCC accepts</th></tr></thead>
+          <tbody>
+            <tr><td>Tuition and study costs</td><td>Receipt for first-year tuition and housing paid to your school; a student or education loan from a bank; a scholarship</td></tr>
+            <tr><td>Support from others</td><td>A letter from the person or institution paying, with their job, relationship to you and the amount; proof of the relationship; pay slips</td></tr>
+            <tr><td>Your own money</td><td>Bank statements for the past 6 months showing the source of the money; a guaranteed investment certificate (GIC) from a Canadian financial institution; a Canadian bank account in your name; pension or rental income documents</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>If your scholarship covers only tuition, you still need to show money for living expenses and travel.</p>
+
+      <h2 id="longer-courses">Courses longer than a year</h2>
+      <p>You must show enough money for the <strong>first year</strong>. If your course is longer, IRCC also wants to know how you will pay for the later years, for example a scholarship that lasts more than a year or proof that your parents are employed. An education loan that covers the whole course can help here.</p>
+
+      <h2 id="example">A worked example</h2>
+      <p><strong>Example only.</strong> The tuition, travel cost and exchange rate here are round figures, not real fees or today’s rate. One student, outside Quebec:</p>
+      <ul>
+        <li>Living expenses: {cad(example.living)}</li>
+        <li>First-year tuition (example): CAD 20,000</li>
+        <li>Travel (example): CAD 2,000</li>
+        <li>Total to show: {cad(example.toShow)}, which is {inrFmt(example.toShowInr)} at an example rate of ₹60 per Canadian dollar</li>
+      </ul>
+
+      <h2 id="old-amounts">Amounts before 1 September 2026</h2>
+      <p>For applications made from 1 January 2025 to 31 August 2026, the living expenses amounts were lower:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">People coming, including you</th><th scope="col" class="num">Until 31 August 2026</th><th scope="col" class="num">From 1 September 2026</th></tr></thead>
+          <tbody>
+            {sizes.map((n) => <tr><td>{n}</td><td class="num">{cad(livingFunds(n, PREVIOUS))}</td><td class="num">{cad(livingFunds(n))}</td></tr>)}
+            <tr><td>Each extra person above 7</td><td class="num">+{cad(PREVIOUS.eachAdditional)}</td><td class="num">+{cad(CURRENT.eachAdditional)}</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Quebec is different: it sets its own amounts for the Quebec Acceptance Certificate (CAQ). See the <a href={QUEBEC}>Quebec government’s costs of studies page</a>.</p>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      <FAQ items={faqs} />
+
+      <AuthorBox
+        {updated}
+        sources={[
+          { label: 'IRCC, proof of financial support', href: IRCC },
+          { label: 'the Quebec government’s costs of studies page', href: QUEBEC },
+        ]}
+      />
+    </div>
+  </div>
+</Base>

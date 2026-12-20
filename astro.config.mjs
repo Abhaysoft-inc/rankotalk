@@ -9,6 +9,7 @@ const site = process.env.SITE_URL ?? 'https://www.rankotalk.in';
 const CONTENT_UPDATED = '2026-10-31';
 // Pages edited after CONTENT_UPDATED. Add a page here when its content changes, so lastmod stays accurate.
 const LASTMOD = {
+  '/study-abroad/canada-proof-of-funds-calculator': '2026-12-21',
   '/study-abroad/germany-blocked-account-calculator': '2026-12-21',
   '/about': '2026-12-21',
   '/privacy': '2026-12-21',

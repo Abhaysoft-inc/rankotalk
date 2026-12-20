@@ -11,6 +11,7 @@ Live domain: `https://www.rankotalk.in` (all URLs below are paths on it).
 ## 2026-12-21
 
 **Changed**
+- **New tool** `/study-abroad/canada-proof-of-funds-calculator`: IRCC living-expense amounts outside Quebec by family size for applications from 1 September 2026 (CAD 23,448 for one person, +6,318 per person above 7), the previous table (1 January 2025 to 31 August 2026, CAD 22,895 for one), plus first-year tuition and travel, minus tuition paid and scholarships, in CAD and rupees. Quebec sends users to the Quebec government page. Reason: second page of `docs/STUDY_ABROAD_CONTENT_PLAN.md`. Source: IRCC proof of financial support page (page date 2026-08-28, read 2026-12-21). IRCC says amounts are updated each year.
 - **New tool** `/study-abroad/germany-blocked-account-calculator`: how much a student must block for a German visa (€992 a month, €11,904 a year), with purposes €1,091 for university applicants and non-preparatory language courses, a scholarship field, provider fees, exchange rate, margin and bank charges, and the BAföG formula 475 + 380 + 102 + 35. Reason: first page of `docs/STUDY_ABROAD_CONTENT_PLAN.md`, aimed at loan affiliate traffic. Sources: Make it in Germany overview PDF (as of January 2026), BAföG §13 and §13a and Residence Act §2(3) and §16b on gesetze-im-internet.de (read 2026-12-21), Federal Foreign Office blocked account page. TCS left out on purpose: secondary sources disagree on the 2026 rates. Linked from the nav (new "Study abroad" group), footer, home page, About page and llms.txt.
 - All pages (`src/layouts/Base.astro`): added Google Analytics 4 (`G-BP3S8W1L5D`) and the Monetag verification meta tag.
 - `/privacy`: now describes Google Analytics, Microsoft Clarity and Agent Analytics, lists the analytics cookies, and explains that predictor inputs in the page address can reach analytics tools. Reason: the old text said the site set no tracking cookies. Sources: the site's own code, and the Google Analytics and Microsoft Clarity cookie documentation.
@@ -19,7 +20,7 @@ Live domain: `https://www.rankotalk.in` (all URLs below are paths on it).
 - Later the same day: removed the Adsterra ads from both guides, along with `AdScript.astro`, its styles and the privacy Advertising section. Reason: trying affiliate links instead.
 - All pages: removed the Monetag verification meta tag. The AdSense tag stays.
 
-**Request indexing for:** `/study-abroad/germany-blocked-account-calculator`, `/`.
+**Request indexing for:** `/study-abroad/germany-blocked-account-calculator`, `/study-abroad/canada-proof-of-funds-calculator`, `/`.
 
 ---
 
@@ -177,7 +178,7 @@ Live domain: `https://www.rankotalk.in` (all URLs below are paths on it).
 | jee-main-exam-day-guidelines | JEE Main Exam Day Guidelines: Documents, Timings, Rules | 2026-12-13 |
 
 ### Tools
-`/study-abroad/germany-blocked-account-calculator` (added 2026-12-21; recheck the BAföG rates every month). `/jee-main-college-predictor` (placeholder data), `/jee-advanced-college-predictor` (placeholder data), `/jee-main-percentile-vs-rank` (live model API), `/college-admissions-calculator`, `/college-acceptance-rate-calculator`, and the 5 MBBS abroad tools under `/mbbs-abroad/`.
+`/study-abroad/germany-blocked-account-calculator` (added 2026-12-21; recheck the BAföG rates every month). `/study-abroad/canada-proof-of-funds-calculator` (added 2026-12-21; recheck the IRCC table every month, it changes yearly). `/jee-main-college-predictor` (placeholder data), `/jee-advanced-college-predictor` (placeholder data), `/jee-main-percentile-vs-rank` (live model API), `/college-admissions-calculator`, `/college-acceptance-rate-calculator`, and the 5 MBBS abroad tools under `/mbbs-abroad/`.
 
 ---
 
@@ -193,4 +194,5 @@ Live domain: `https://www.rankotalk.in` (all URLs below are paths on it).
 - [ ] After the Session 2 result (April 2027): 2027 cutoff tables in the two cutoff guides; answer key windows in the answer key guide.
 - [ ] Before JoSAA 2027 (June): replace 2026 dates, fees and cut-offs in the JoSAA guides with the 2027 business rules.
 - [ ] Every month: check BAföG §13 and §13a and the Make it in Germany overview for a new blocked account amount, and update `src/components/studyabroad/blocked.ts`.
+- [ ] Every month: check the IRCC proof of financial support page for a new table, and update `src/components/studyabroad/canada.ts`.
 - [ ] Backlinks: Quora, Reddit and education sites (5 to 10 genuine links).

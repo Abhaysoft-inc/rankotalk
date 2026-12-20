@@ -56,6 +56,11 @@ export const STUDY_ABROAD_TOOLS: (NavLink & { description: string })[] = [
     label: 'Germany Blocked Account Calculator',
     description: 'How much to put in a German blocked account for a student visa (€992 a month in 2026), in euros and rupees, with fees.',
   },
+  {
+    href: '/study-abroad/canada-proof-of-funds-calculator',
+    label: 'Canada Proof of Funds Calculator',
+    description: 'Funds to show for a Canada study permit outside Quebec: IRCC living expenses by family size (CAD 23,448 for one person from 1 September 2026), plus tuition and travel, in CAD and rupees.',
+  },
 ];
 
 // Top-level items stay few; tools live in the dropdown, grouped by audience.
