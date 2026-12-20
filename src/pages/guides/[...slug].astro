@@ -4,7 +4,6 @@ import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import AuthorBox from '../../components/AuthorBox.astro';
 import FAQ from '../../components/FAQ.astro';
-import AdScript from '../../components/AdScript.astro';
 import { SITE } from '../../config';
 import { articleLd, faqLd } from '../../lib/schema';
 
@@ -73,6 +72,5 @@ const toc = [
       </div>
       <AuthorBox {updated} />
     </article>
-    {entry.body?.includes('data-ad-slot') && <AdScript />}
   </div>
 </Base>

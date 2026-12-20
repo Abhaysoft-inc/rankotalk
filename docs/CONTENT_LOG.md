@@ -15,6 +15,7 @@ Live domain: `https://www.rankotalk.in` (all URLs below are paths on it).
 - `/privacy`: now describes Google Analytics, Microsoft Clarity and Agent Analytics, lists the analytics cookies, and explains that predictor inputs in the page address can reach analytics tools. Reason: the old text said the site set no tracking cookies. Sources: the site's own code, and the Google Analytics and Microsoft Clarity cookie documentation.
 - `/guides/jee-main-marks-vs-percentile` and `/guides/josaa-eligibility-criteria`: one Adsterra Native Banner (4:1) each, through `<div data-ad-slot></div>` in the Markdown and `src/components/AdScript.astro`. Placement is based on Clarity data for 21 November to 21 December 2026: the marks guide had the most sessions (75) and the eligibility guide the most of the other guides (25). On phones, 31 of 45 views of the marks guide scrolled at least 20% down the page. The ads sit after the main marks table and after the 75% rule and five-subject sections. Watch the rankings of both pages, and remove the slot if they drop.
 - `/privacy`: new Advertising section covering Adsterra.
+- Later the same day: removed the Adsterra ads from both guides, along with `AdScript.astro`, its styles and the privacy Advertising section. Reason: trying affiliate links instead.
 
 **Request indexing for:** none needed.
 
