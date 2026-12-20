@@ -1,0 +1,33 @@
+---
+// Adsterra Native Banner (4:1). It fills the <div data-ad-slot></div> placed in a guide's Markdown.
+// The ad code supports one slot per page. It loads only when the reader scrolls near the slot, and only
+// on the live domain, so previews and local development do not create invalid impressions.
+---
+
+<script is:inline>
+  (function () {
+    var slot = document.querySelector('[data-ad-slot]');
+    if (!slot || location.hostname !== 'www.rankotalk.in' || !('IntersectionObserver' in window)) {
+      if (slot) slot.remove();
+      return;
+    }
+    var key = 'f183c7726bd4646aad6952fcdee28872';
+    var label = document.createElement('p');
+    label.className = 'ad-label';
+    label.textContent = 'Advertisement';
+    var box = document.createElement('div');
+    box.id = 'container-' + key;
+    slot.append(label, box);
+    var io = new IntersectionObserver(function (entries) {
+      if (!entries.some(function (e) { return e.isIntersecting; })) return;
+      io.disconnect();
+      var s = document.createElement('script');
+      s.async = true;
+      s.dataset.cfasync = 'false';
+      s.src = 'https://bauval.org/21/' + key;
+      s.onerror = function () { slot.remove(); };
+      document.body.appendChild(s);
+    }, { rootMargin: '600px 0px' });
+    io.observe(slot);
+  })();
+</script>

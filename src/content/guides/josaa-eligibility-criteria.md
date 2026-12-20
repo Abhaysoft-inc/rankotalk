@@ -69,6 +69,8 @@ For IITs, Physics, Chemistry and Mathematics must be compulsory subjects in your
 
 **Example (not real marks):** Physics 78, Chemistry 70, Mathematics 85, English 80 and Computer Science 90 add up to 403 out of 500, which is 80.6%. That clears the 75% rule.
 
+<div data-ad-slot></div>
+
 ## Special cases in how marks are read
 
 - **Letter grades only:** get a certificate from your board that gives the equivalent marks, and submit it when you accept your seat.

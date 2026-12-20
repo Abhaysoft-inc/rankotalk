@@ -183,6 +183,11 @@ caption { text-align: left; color: var(--color-muted); font-size: .875rem; paddi
 }
 .callout p:first-child { margin-top: 0; }
 
+/* Ad slot: reserves space so the page does not jump when the ad loads (2x2 on phones, 4 across above 680px) */
+[data-ad-slot] { min-height: 420px; margin-top: 3rem; padding-block: .5rem 1rem; border-block: 1px solid var(--color-border); }
+@media (min-width: 681px) { [data-ad-slot] { min-height: 260px; } }
+.prose .ad-label { margin: 0 0 .5rem; font-size: .875rem; color: var(--color-muted); }
+
 /* Table of contents */
 .toc { border: 1px solid var(--color-border); background: var(--color-surface); border-radius: 4px; padding: 1rem 1.25rem; margin-top: 2rem; font-size: 1rem; }
 .toc h2 { font-size: 1rem; font-weight: 600; margin: 0 0 .5rem; }

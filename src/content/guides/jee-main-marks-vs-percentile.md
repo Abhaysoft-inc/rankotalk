@@ -75,6 +75,8 @@ This table summarises our 18-shift 2026 model: the middle (median) percentile, t
 
 <!-- generated:shift-tables:start -->
 
+<div data-ad-slot></div>
+
 ## Marks needed for 99, 98, 97, 95 and 90 percentile, shift by shift
 
 **Model estimate, not an NTA figure.** Each cell is the lowest whole number of marks at which our model of that shift reaches the percentile, found by linear interpolation between the model's estimates at every 5 marks. Data saved on 2026-12-12.
