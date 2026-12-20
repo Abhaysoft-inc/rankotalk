@@ -49,6 +49,15 @@ export const MBBS_TOOLS: (NavLink & { description: string })[] = [
   },
 ];
 
+// Study abroad tools for all courses. Feeds the nav, the footer, the home page and llms.txt.
+export const STUDY_ABROAD_TOOLS: (NavLink & { description: string })[] = [
+  {
+    href: '/study-abroad/germany-blocked-account-calculator',
+    label: 'Germany Blocked Account Calculator',
+    description: 'How much to put in a German blocked account for a student visa (€992 a month in 2026), in euros and rupees, with fees.',
+  },
+];
+
 // Top-level items stay few; tools live in the dropdown, grouped by audience.
 export const NAV: (NavLink | NavMenu)[] = [
   {
@@ -68,6 +77,10 @@ export const NAV: (NavLink | NavMenu)[] = [
           { href: '/mbbs-abroad', label: 'All MBBS abroad tools' },
           ...MBBS_TOOLS.map(({ href, label }) => ({ href, label })),
         ],
+      },
+      {
+        label: 'Study abroad',
+        links: STUDY_ABROAD_TOOLS.map(({ href, label }) => ({ href, label })),
       },
       {
         label: 'US colleges',

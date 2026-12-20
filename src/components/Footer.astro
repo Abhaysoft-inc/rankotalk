@@ -1,5 +1,5 @@
 ---
-import { SITE, OFFICIAL, MBBS_TOOLS } from '../config';
+import { SITE, OFFICIAL, MBBS_TOOLS, STUDY_ABROAD_TOOLS } from '../config';
 const year = new Date().getFullYear();
 ---
 
@@ -27,6 +27,10 @@ const year = new Date().getFullYear();
         <ul>
           <li><a href="/college-admissions-calculator">College Chance Calculator</a></li>
           <li><a href="/college-acceptance-rate-calculator">Acceptance Rate Calculator</a></li>
+        </ul>
+        <h2 style="margin-top:1.25rem">Study abroad</h2>
+        <ul>
+          {STUDY_ABROAD_TOOLS.map((t) => <li><a href={t.href}>{t.label}</a></li>)}
         </ul>
         <h2 style="margin-top:1.25rem">Official websites</h2>
         <ul>

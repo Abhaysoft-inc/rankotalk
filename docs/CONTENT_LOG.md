@@ -11,6 +11,7 @@ Live domain: `https://www.rankotalk.in` (all URLs below are paths on it).
 ## 2026-12-21
 
 **Changed**
+- **New tool** `/study-abroad/germany-blocked-account-calculator`: how much a student must block for a German visa (€992 a month, €11,904 a year), with purposes €1,091 for university applicants and non-preparatory language courses, a scholarship field, provider fees, exchange rate, margin and bank charges, and the BAföG formula 475 + 380 + 102 + 35. Reason: first page of `docs/STUDY_ABROAD_CONTENT_PLAN.md`, aimed at loan affiliate traffic. Sources: Make it in Germany overview PDF (as of January 2026), BAföG §13 and §13a and Residence Act §2(3) and §16b on gesetze-im-internet.de (read 2026-12-21), Federal Foreign Office blocked account page. TCS left out on purpose: secondary sources disagree on the 2026 rates. Linked from the nav (new "Study abroad" group), footer, home page, About page and llms.txt.
 - All pages (`src/layouts/Base.astro`): added Google Analytics 4 (`G-BP3S8W1L5D`) and the Monetag verification meta tag.
 - `/privacy`: now describes Google Analytics, Microsoft Clarity and Agent Analytics, lists the analytics cookies, and explains that predictor inputs in the page address can reach analytics tools. Reason: the old text said the site set no tracking cookies. Sources: the site's own code, and the Google Analytics and Microsoft Clarity cookie documentation.
 - `/guides/jee-main-marks-vs-percentile` and `/guides/josaa-eligibility-criteria`: one Adsterra Native Banner (4:1) each, through `<div data-ad-slot></div>` in the Markdown and `src/components/AdScript.astro`. Placement is based on Clarity data for 21 November to 21 December 2026: the marks guide had the most sessions (75) and the eligibility guide the most of the other guides (25). On phones, 31 of 45 views of the marks guide scrolled at least 20% down the page. The ads sit after the main marks table and after the 75% rule and five-subject sections. Watch the rankings of both pages, and remove the slot if they drop.
@@ -18,7 +19,7 @@ Live domain: `https://www.rankotalk.in` (all URLs below are paths on it).
 - Later the same day: removed the Adsterra ads from both guides, along with `AdScript.astro`, its styles and the privacy Advertising section. Reason: trying affiliate links instead.
 - All pages: removed the Monetag verification meta tag. The AdSense tag stays.
 
-**Request indexing for:** none needed.
+**Request indexing for:** `/study-abroad/germany-blocked-account-calculator`, `/`.
 
 ---
 
@@ -176,7 +177,7 @@ Live domain: `https://www.rankotalk.in` (all URLs below are paths on it).
 | jee-main-exam-day-guidelines | JEE Main Exam Day Guidelines: Documents, Timings, Rules | 2026-12-13 |
 
 ### Tools
-`/jee-main-college-predictor` (placeholder data), `/jee-advanced-college-predictor` (placeholder data), `/jee-main-percentile-vs-rank` (live model API), `/college-admissions-calculator`, `/college-acceptance-rate-calculator`, and the 5 MBBS abroad tools under `/mbbs-abroad/`.
+`/study-abroad/germany-blocked-account-calculator` (added 2026-12-21; recheck the BAföG rates every month). `/jee-main-college-predictor` (placeholder data), `/jee-advanced-college-predictor` (placeholder data), `/jee-main-percentile-vs-rank` (live model API), `/college-admissions-calculator`, `/college-acceptance-rate-calculator`, and the 5 MBBS abroad tools under `/mbbs-abroad/`.
 
 ---
 
@@ -191,4 +192,5 @@ Live domain: `https://www.rankotalk.in` (all URLs below are paths on it).
 - [ ] After the JEE Main 2027 Session 1 result (February 2027): new candidate count, model retrain, `node scripts/fetch-marks-table.mjs`.
 - [ ] After the Session 2 result (April 2027): 2027 cutoff tables in the two cutoff guides; answer key windows in the answer key guide.
 - [ ] Before JoSAA 2027 (June): replace 2026 dates, fees and cut-offs in the JoSAA guides with the 2027 business rules.
+- [ ] Every month: check BAföG §13 and §13a and the Make it in Germany overview for a new blocked account amount, and update `src/components/studyabroad/blocked.ts`.
 - [ ] Backlinks: Quora, Reddit and education sites (5 to 10 genuine links).

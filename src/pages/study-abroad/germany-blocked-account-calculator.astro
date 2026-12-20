@@ -1,0 +1,187 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import FAQ from '../../components/FAQ.astro';
+import AuthorBox from '../../components/AuthorBox.astro';
+import BlockedAccountCalculator from '../../components/studyabroad/BlockedAccountCalculator.tsx';
+import { BAFOG_PARTS, PURPOSES, STUDENT_MONTHLY, calculateBlocked, eur, inr } from '../../components/studyabroad/blocked';
+import { SITE } from '../../config';
+import { faqLd, webAppLd } from '../../lib/schema';
+
+const path = '/study-abroad/germany-blocked-account-calculator';
+const title = `Germany Blocked Account Calculator: €992 a Month | ${SITE.name}`;
+const description =
+  'How much money to put in a German blocked account for a student visa: €11,904 for 12 months (€992 a month). Calculate it in rupees, with fees.';
+const updated = '2026-12-21';
+
+const SRC = {
+  mig: 'https://www.make-it-in-germany.com/fileadmin/1_Rebrush_2022/a_Fachkraefte/PDF-Dateien/3_Visum_u_Aufenthalt/Visagrafik_EN/Lebensunterhaltssicherung_Uebersicht_EN.pdf',
+  aa: 'https://www.auswaertiges-amt.de/en/sperrkonto/388600',
+  bafog13: 'https://www.gesetze-im-internet.de/baf_g/__13.html',
+  bafog13a: 'https://www.gesetze-im-internet.de/baf_g/__13a.html',
+  aufenthg2: 'https://www.gesetze-im-internet.de/aufenthg_2004/__2.html',
+  aufenthg16b: 'https://www.gesetze-im-internet.de/aufenthg_2004/__16b.html',
+};
+
+const yearly = STUDENT_MONTHLY * 12;
+const example = calculateBlocked({
+  purpose: 'study', months: 12, scholarshipMonthly: 0, setupFee: 0, monthlyFee: 0, rate: 100, bufferPct: 0, bankChargesInr: 0,
+});
+
+const faqs = [
+  {
+    q: 'How much money do I need in a German blocked account?',
+    a: `For a student visa you must show ${eur(STUDENT_MONTHLY)} a month, which is ${eur(yearly)} for 12 months. This is the 2026 amount in the official Make it in Germany overview. If you are coming to look for a university place, or for a German language course that does not prepare you for a degree, the amount is ${eur(PURPOSES.applicant.monthly)} a month.`,
+  },
+  {
+    q: 'Will the blocked account amount change in 2027?',
+    a: `The student amount follows the BAföG student grant rates, so it changes only when those rates change. On 21 December 2026 the BAföG law still gave 475 + 380 + 102 + 35 = 992 euros a month. Check the German mission's website before you transfer, because a new rate can apply from a fixed date.`,
+  },
+  {
+    q: 'How much is the blocked account in rupees?',
+    a: `It depends on the exchange rate on the day you send the money. Multiply ${eur(yearly)} by the number of rupees your bank charges for one euro, then add any provider fees and bank charges. The calculator on this page does this for you.`,
+  },
+  {
+    q: 'How much can I withdraw from a blocked account each month?',
+    a: `The account releases a fixed amount each month. The Federal Foreign Office says that for students this is currently ${eur(STUDENT_MONTHLY)} a month.`,
+  },
+  {
+    q: 'Is a blocked account the only way to prove funds for a German student visa?',
+    a: 'No. According to the Make it in Germany overview, students can also prove their funds with a scholarship offer or a Declaration of Commitment (Verpflichtungserklärung), in which someone living in Germany promises to cover your costs.',
+  },
+  {
+    q: 'Do I need a blocked account for a Studienkolleg or a preparatory language course?',
+    a: `A Studienkolleg and a language course that is a condition of your university admission count as preparation for study under Section 16b of the Residence Act, so the student amount of ${eur(STUDENT_MONTHLY)} a month applies. A German course that does not prepare you for a degree needs ${eur(PURPOSES.language.monthly)} a month.`,
+  },
+  {
+    q: 'Does the blocked account include health insurance?',
+    a: 'No. The 992 euros includes 102 euros and 35 euros that the BAföG law counts for health and care insurance, but it is not an insurance policy. German law counts health insurance as part of a secure livelihood, so you need your own cover as well.',
+  },
+  {
+    q: 'Will my bank in India charge tax on the transfer?',
+    a: 'It may. Banks collect tax at source (TCS) on some money sent abroad, and the rules for education were changed in 2025 and 2026. Ask your bank which rate applies to your transfer and whether a loan-funded transfer is treated differently. TCS can usually be claimed back against your income tax.',
+  },
+];
+
+const jsonLd = [
+  webAppLd({ name: `${SITE.name} Germany Blocked Account Calculator`, url: new URL(path, Astro.site).href, description }),
+  faqLd(faqs),
+];
+
+const toc = [
+  ['how-much', 'How much money you must show'],
+  ['formula', 'How the €992 is worked out'],
+  ['ways', 'Three ways to prove the money'],
+  ['steps', 'Steps for students in India'],
+  ['example', 'A worked example'],
+  ['changes', 'When the amount changes'],
+  ['faq', 'Frequently asked questions'],
+];
+---
+
+<Base {title} {description} {jsonLd}>
+  <div class="container">
+    <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Germany Blocked Account Calculator', href: path }]} />
+
+    <div class="page-head">
+      <h1>Germany Blocked Account Calculator</h1>
+      <p class="lead">
+        <strong>To study in Germany you must show {eur(STUDENT_MONTHLY)} a month, which is {eur(yearly)} for one year.</strong>
+        {' '}Most students prove this with a blocked account. Use the calculator to see how much to block and what it costs
+        in rupees, including provider fees and bank charges.
+      </p>
+    </div>
+
+    <BlockedAccountCalculator client:visible />
+
+    <div class="article prose">
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ol>{toc.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ol>
+      </nav>
+
+      <h2 id="how-much">How much money you must show</h2>
+      <p>The amount depends on why you are coming to Germany. These are the 2026 minimums in the official <a href={SRC.mig}>Make it in Germany overview</a> (as of January 2026).</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Reason for your visa</th><th scope="col" class="num">Per month</th><th scope="col" class="num">For 12 months</th><th scope="col">Legal basis</th></tr></thead>
+          <tbody>
+            {(Object.keys(PURPOSES) as (keyof typeof PURPOSES)[]).map((p) => (
+              <tr><td>{PURPOSES[p].label}</td><td class="num">{eur(PURPOSES[p].monthly)}</td><td class="num">{eur(PURPOSES[p].monthly * 12)}</td><td>{PURPOSES[p].basis}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p>A blocked account (Sperrkonto) is an account in Germany that you fill before you travel. Once you are in Germany it pays out a fixed amount each month, so the visa officer knows you can pay your living costs.</p>
+
+      <h2 id="formula">How the €992 is worked out</h2>
+      <p>
+        Section 2(3) of the <a href={SRC.aufenthg2}>Residence Act</a> says a student has enough money if they have the
+        monthly amount set in Sections 13 and 13a(1) of the BAföG law, Germany’s student grant law. Add up those amounts and
+        you get the figure:
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Part</th><th scope="col" class="num">Per month</th></tr></thead>
+          <tbody>
+            {BAFOG_PARTS.map((p) => <tr><td>{p.label}</td><td class="num">{eur(p.euro)}</td></tr>)}
+            <tr><th scope="row">Total</th><td class="num"><strong>{eur(STUDENT_MONTHLY)}</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Formula: 475 + 380 + 102 + 35 = {STUDENT_MONTHLY} euros a month, and {STUDENT_MONTHLY} × 12 = {yearly.toLocaleString('en-IN')} euros a year. Sources: <a href={SRC.bafog13}>BAföG §13</a> and <a href={SRC.bafog13a}>BAföG §13a</a>.</p>
+
+      <h2 id="ways">Three ways to prove the money</h2>
+      <p>The <a href={SRC.mig}>Make it in Germany overview</a> lists three ways for students:</p>
+      <ol>
+        <li><strong>A blocked account</strong> with the full amount for the period you need.</li>
+        <li><strong>A scholarship offer</strong> that covers your living costs.</li>
+        <li><strong>A Declaration of Commitment</strong> (Verpflichtungserklärung), in which someone who lives in Germany promises to pay your costs.</li>
+      </ol>
+      <p>If your scholarship covers only part of the amount, ask the German mission whether you can block the rest. The calculator lets you enter a monthly scholarship for this case.</p>
+
+      <h2 id="steps">Steps for students in India</h2>
+      <ol>
+        <li>Get your admission letter, or your Studienkolleg or language course confirmation.</li>
+        <li>Check the German mission’s current requirements for your visa, including the amount and the accepted ways to prove it.</li>
+        <li>Open a blocked account with a provider and compare their fees. Check whether fees are charged on top of the deposit or taken from it.</li>
+        <li>Send the money from your bank in India. The bank will ask for the purpose of the transfer and may collect tax at source (TCS). Ask about the rate before you send.</li>
+        <li>Add the provider’s confirmation to your visa application.</li>
+      </ol>
+
+      <h2 id="example">A worked example</h2>
+      <p>
+        <strong>Example only.</strong> The exchange rate here is a round figure, not today’s rate. A student coming to study
+        for 12 months, with no scholarship and no provider fees, at an example rate of ₹100 per euro:
+      </p>
+      <ul>
+        <li>Amount to block: {eur(STUDENT_MONTHLY)} × 12 = {eur(example.blocked)}</li>
+        <li>In rupees: {eur(example.blocked)} × 100 = {inr(example.totalInr)}</li>
+      </ul>
+      <p>Enter your bank’s real rate and your provider’s fees in the calculator to get your own figure.</p>
+
+      <h2 id="changes">When the amount changes</h2>
+      <p>
+        The student amount is not set by a separate rule. It moves with the BAföG rates. When those rates rise, the
+        blocked account amount rises too. On 21 December 2026 the BAföG law still gave the amounts above, and we found no
+        official change for 2027. When the law changes, we update this page and its date.
+      </p>
+      <p>The <a href={SRC.aa}>Federal Foreign Office’s blocked account page</a> and your German mission have the final word.</p>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      <FAQ items={faqs} />
+
+      <AuthorBox
+        {updated}
+        sources={[
+          { label: 'Make it in Germany (Federal Ministry for Economic Affairs and Energy)', href: SRC.mig },
+          { label: 'the Federal Foreign Office', href: SRC.aa },
+          { label: 'BAföG §13', href: SRC.bafog13 },
+          { label: 'BAföG §13a', href: SRC.bafog13a },
+          { label: 'Residence Act §2', href: SRC.aufenthg2 },
+          { label: 'Residence Act §16b', href: SRC.aufenthg16b },
+        ]}
+      />
+    </div>
+  </div>
+</Base>

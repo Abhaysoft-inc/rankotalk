@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
-import { SITE, MBBS_TOOLS } from '../config';
+import { SITE, MBBS_TOOLS, STUDY_ABROAD_TOOLS } from '../config';
 
 // A plain-text map of the site for AI assistants and other agents (see llmstxt.org).
 export const GET: APIRoute = async ({ site }) => {
@@ -27,6 +27,9 @@ export const GET: APIRoute = async ({ site }) => {
     '## MBBS abroad (for Indian students)',
     `- [MBBS abroad tools](${abs('/mbbs-abroad')}): overview of the NMC rules for foreign medical degrees and all MBBS abroad tools. NMC publishes no list of approved foreign universities; courses must meet the Foreign Medical Graduate Licentiate Regulations, 2021.`,
     ...MBBS_TOOLS.map((t) => `- [MBBS Abroad ${t.label}](${abs(t.href)}): ${t.description}`),
+    '',
+    '## Study abroad (all courses)',
+    ...STUDY_ABROAD_TOOLS.map((t) => `- [${t.label}](${abs(t.href)}): ${t.description}`),
     '',
     '## Guides',
     ...guides.map((g) => `- [${g.data.title}](${abs(`/guides/${g.id}`)}): ${g.data.description}`),
