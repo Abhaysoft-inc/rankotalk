@@ -148,6 +148,8 @@ If your result changes after re-evaluation, Clause 72 explains what happens. For
 - [JoSAA documents required 2026: counselling and reporting](/guides/documents-required-for-josaa-reporting)
 - [JoSAA counselling process](/guides/josaa-counselling-process)
 - [Home State vs Other State quota](/guides/home-state-vs-other-state-quota)
+- [JEE Advanced cutoff: qualifying marks and percentage](/guides/jee-advanced-cutoff)
+- [JEE Main application form: category certificate fields](/guides/jee-main-application-form-category-certificate)
 
 ## Sources
 

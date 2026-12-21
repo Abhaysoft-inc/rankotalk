@@ -128,6 +128,7 @@ NTA publishes these tables in the result press release each year. Its current we
 - [NTA score vs percentile](/guides/nta-score-vs-percentile)
 - [JEE Main 2027 exam pattern, marking scheme and dates](/guides/jee-main-exam-pattern)
 - [JEE Advanced (IIT) college predictor](/jee-advanced-college-predictor)
+- [JEE Advanced cutoff: qualifying marks and percentage](/guides/jee-advanced-cutoff)
 
 ## Sources
 

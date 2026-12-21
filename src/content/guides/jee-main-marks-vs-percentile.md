@@ -459,6 +459,9 @@ To test any exact marks or percentile value, use the [percentile vs rank calcula
 - [NTA score vs percentile: how scores are calculated](/guides/nta-score-vs-percentile)
 - [JEE Main cutoff for JEE Advanced: 2026 and 2025](/guides/jee-main-cutoff-for-jee-advanced)
 - [JEE Main answer key challenge and score calculation](/guides/jee-main-answer-key-challenge)
+- [JEE Main 2027 exam pattern, marking scheme and dates](/guides/jee-main-exam-pattern)
+- [JEE Main 2027 admit card and city intimation slip](/guides/jee-main-admit-card)
+- [JEE Main exam day guidelines: documents, timings and rules](/guides/jee-main-exam-day-guidelines)
 
 ## Sources
 
