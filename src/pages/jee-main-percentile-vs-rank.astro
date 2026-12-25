@@ -14,7 +14,7 @@ const title = `JEE Main Marks vs Percentile vs Rank Calculator | ${SITE.name}`;
 const description =
   'Predict your JEE Main percentile and rank from marks and shift, or convert percentile to rank. With the formula and rank tables based on 2026 NTA data.';
 
-const updated = '2026-12-02';
+const updated = '2026-12-24';
 // Unique candidates who appeared for Paper 1 (B.E./B.Tech.) across both 2026 sessions, from NTA's press release of 20 April 2026.
 const CANDIDATES_2026 = 1_538_468;
 const candidatesLabel = CANDIDATES_2026.toLocaleString('en-IN');
@@ -36,6 +36,15 @@ const m10 = at(10);
 const m20 = at(20);
 const m140 = at(140);
 const m150 = at(150);
+// Official JoSAA 2026 round 5 closing ranks, OPEN gender-neutral. Checked against the data in src/components/josaa/closingRanks.test.ts.
+const goals = [
+  { label: 'CSE at NIT Tiruchirappalli (the hardest NIT seat)', rank: 1_373 },
+  { label: 'CSE at the middle NIT', rank: 13_866 },
+  { label: 'CSE at the NIT where it closed last (NIT Manipur)', rank: 43_239 },
+  { label: 'Last B.Tech seat at any NIT', rank: 64_980 },
+  { label: 'Last B.Tech seat at any IIIT', rank: 70_610 },
+  { label: 'Last B.Tech seat at any GFTI', rank: 1_32_404 },
+];
 const fmt3 = (p: number) => p.toFixed(2);
 
 const faqs = [
@@ -295,6 +304,35 @@ const jsonLd = [
         <li><strong>Category ranks.</strong> Your category rank (EWS, OBC-NCL, SC, ST) is a separate list and is much smaller than your CRL rank. This calculator estimates the CRL rank only.</li>
       </ul>
 
+      <h2 id="percentile-for-nit-iiit">What percentile do you need for an NIT, IIIT or GFTI?</h2>
+      <p>
+        In JoSAA's final round of 2026, a General candidate from another state needed about 95.78 percentile for the last
+        B.Tech seat at any NIT. These are the last OPEN, gender-neutral seats that candidates from other states could get.
+        The ranks are official JoSAA closing ranks, and the percentiles come from the formula on this page.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <caption>Last general seats in JoSAA 2026, round 5</caption>
+          <thead>
+            <tr><th scope="col">Goal</th><th scope="col" class="num">Closing rank (CRL)</th><th scope="col" class="num">Percentile (about)</th></tr>
+          </thead>
+          <tbody>
+            {goals.map((g) => (
+              <tr>
+                <td>{g.label}</td>
+                <td class="num">{g.rank.toLocaleString('en-IN')}</td>
+                <td class="num">{fmtPct(rankToPercentile(g.rank, CANDIDATES_2026))}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><a href="/guides/jee-main-percentile-for-nit">Percentile required for NIT</a>: all 31 NITs by branch, category and home state.</li>
+        <li><a href="/guides/jee-main-percentile-wise-colleges">Percentile-wise colleges</a>: what was open at 99, 97, 95, 90, 85 and 80, including IIITs and GFTIs.</li>
+        <li><a href="/guides/josaa-round-1-vs-final-round-closing-ranks">Round 1 vs final round</a>: how far closing ranks move, and whether a seat may still reach your rank.</li>
+      </ul>
+
       <h2 id="next">What to do with your estimated rank</h2>
       <ol>
         <li>Enter the rank in the <a href="/jee-main-college-predictor">college predictor</a> along with your category, gender and home state.</li>
@@ -312,7 +350,7 @@ const jsonLd = [
         {updated}
         sources={[
           { label: 'NTA JEE Main (result press release, 20 April 2026, and the 2027 information bulletin)', href: OFFICIAL.jeeMain },
-          { label: 'JoSAA', href: OFFICIAL.josaa },
+          { label: 'JoSAA 2026 opening and closing ranks (round 5)', href: 'https://josaa.admissions.nic.in/applicant/SeatAllotmentResult/CurrentORCR.aspx' },
         ]}
       />
     </div>

@@ -2,7 +2,7 @@
 title: "Home State vs Other State Quota in JoSAA Explained"
 description: "What Home State (HS), Other State (OS) and All India (AI) quotas mean in JoSAA, state of eligibility proof, and how it changes NIT seat options."
 published: "2026-10-31"
-updated: "2026-12-02"
+updated: "2026-12-24"
 order: 3
 faq:
   - q: "What is Home State (HS) quota in JoSAA?"
@@ -44,9 +44,18 @@ For NITs, your home state is your state of eligibility. In general this is the s
 
 ## Why quota changes your options
 
-Home State and Other State seats are two separate pools, and each pool has its own closing rank. At an NIT, the Home State pool has fewer candidates in it, because only students from that state compete. This usually means the closing ranks are more relaxed for Home State candidates.
+Home State and Other State seats are two separate pools, and each pool has its own closing rank. At an NIT, the Home State pool has fewer candidates in it, because only students from that state compete. This usually means the closing ranks are more relaxed for Home State candidates, but not always.
 
-An example with imaginary numbers: if an NIT’s computer science branch closes at rank 3,000 in the Other State pool, it could close at a rank several times higher in the Home State pool. A candidate from that state with rank 8,000 could get a seat there, while a candidate from another state with the same rank could not.
+Here are real closing ranks from JoSAA's final round of 2026, for OPEN, gender-neutral seats in Computer Science and Engineering:
+
+| NIT | Home State closing rank | Other State closing rank | Easier pool |
+| --- | --- | --- | --- |
+| NIT Puducherry | 65,630 | 19,869 | Home State, by a lot |
+| NIT Tiruchirappalli | 4,015 | 1,373 | Home State |
+| NIT Kurukshetra | 9,766 | 8,701 | Home State, slightly |
+| SVNIT Surat | 9,327 | 9,517 | Other State, slightly |
+
+So a candidate from Puducherry with rank 40,000 could get CSE at NIT Puducherry, while a candidate from another state with the same rank could not. At SVNIT Surat, being from Gujarat did not help in 2026. The full list for all NITs is in [JEE Main percentile required for NIT](/guides/jee-main-percentile-for-nit#percentile-needed-at-your-home-state-nit).
 
 You can use this in two ways.
 
@@ -73,6 +82,7 @@ The [JEE Main college predictor](/jee-main-college-predictor) takes your home st
 
 ## Related guides
 
+- [JEE Main percentile required for NIT, home state and other state](/guides/jee-main-percentile-for-nit)
 - [JoSAA documents required: counselling and reporting list](/guides/documents-required-for-josaa-reporting)
 - [CSAB special rounds](/guides/csab-special-rounds)
 
@@ -80,3 +90,4 @@ The [JEE Main college predictor](/jee-main-college-predictor) takes your home st
 
 - [JoSAA official website](https://josaa.nic.in)
 - [JoSAA 2026 Business Rules](https://josaa.nic.in/document/business-rule-3/): Clause 8 (state code of eligibility)
+- [JoSAA 2026 opening and closing ranks](https://josaa.admissions.nic.in/applicant/SeatAllotmentResult/CurrentORCR.aspx): round 5, downloaded 24 December 2026

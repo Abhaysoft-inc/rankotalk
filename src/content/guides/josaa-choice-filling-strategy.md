@@ -2,7 +2,7 @@
 title: "JoSAA Choice Filling Strategy: How to Order Your List"
 description: "How to build a JoSAA choice list that works: order by preference, mix Reach, Moderate and Safe options, and decide between branch and college."
 published: "2026-10-31"
-updated: "2026-11-18"
+updated: "2026-12-24"
 order: 2
 ---
 
@@ -51,7 +51,7 @@ A practical approach is to write both versions of your list, one branch-first an
 ## Using the mock allotments and rounds
 
 - Check the mock allotment and ask yourself whether you would happily join that seat. If you would not, change the list.
-- After round 1, look at the closing ranks to see how the seats moved. Closing ranks tend to relax in later rounds as students upgrade or withdraw.
+- After round 1, look at the closing ranks to see how the seats moved. Closing ranks relax in later rounds as students upgrade or withdraw: by about 15% at NITs between round 1 and the final round, in both 2025 and 2026. See [how much JoSAA cutoffs change](/guides/josaa-round-1-vs-final-round-closing-ranks).
 - If you got a seat you like but a better one may still open up, Float keeps the door open. If you got your dream seat, Freeze it. The [Freeze, Float and Slide guide](/guides/josaa-freeze-float-slide) covers the rules.
 
 ## A worked example
@@ -76,6 +76,7 @@ The student keeps the whole list in the order they want it, and the system gives
 - [JoSAA mock allotment and rounds](/guides/josaa-mock-allotment-and-rounds): use the mock results to test your list before it is locked.
 - [Freeze, Float and Slide in JoSAA](/guides/josaa-freeze-float-slide)
 - [JoSAA eligibility criteria](/guides/josaa-eligibility-criteria)
+- [JEE Main percentile required for NIT](/guides/jee-main-percentile-for-nit)
 
 ## Sources
 

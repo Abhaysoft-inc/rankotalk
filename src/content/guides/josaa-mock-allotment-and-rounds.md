@@ -61,6 +61,8 @@ In every round, each candidate is given the **highest choice on their list** tha
 
 You see the result only on the portal. No separate message is sent.
 
+Closing ranks relax between rounds. [Round 1 vs final round](/guides/josaa-round-1-vs-final-round-closing-ranks) compares both for every NIT and IIIT.
+
 ## The JoSAA 2026 rounds
 
 | Round | Seat allocation | What else happened in that round |

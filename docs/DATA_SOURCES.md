@@ -69,7 +69,19 @@ src/data/ or public/data/
 - **Current year:** the "Opening and Closing Ranks" page for each round on the JoSAA portal during counselling (June to July).
 - **CSAB special rounds:** the same kind of OR-CR pages on `https://csab.nic.in`.
 
-**How to collect it:**
+**Scripts (working since 2026-12-24):**
+
+```
+python scripts/fetch-josaa-orcr.py --year 2026 --current            # last round of the season on JoSAA's current page
+python scripts/fetch-josaa-orcr.py --year 2026 --current --round 1
+python scripts/fetch-josaa-orcr.py --year 2025                      # older years, from the archive
+node scripts/build-josaa-tables.mjs data                            # raw HTML to src/data/josaa-closing-ranks-<year>.json
+node scripts/build-josaa-tables.mjs guides                          # tables in the three closing-rank guides
+```
+
+Each round takes about 80 seconds to download and is cached in `data/raw/josaa/`. An empty dropdown must not be sent back in the form, or JoSAA returns an error page. OPEN ranks are CRL ranks; all other categories are category ranks, so never convert those to a percentile.
+
+**How it works, in case the form changes:**
 
 The archive is an ASP.NET form. You choose the year, round, institute type, institute, academic programme, quota, seat type and gender from dropdowns, and the results table appears after the form posts back. Plain URL scraping does not work, because every dropdown change posts hidden fields (`__VIEWSTATE`, `__EVENTVALIDATION`) back to the server.
 

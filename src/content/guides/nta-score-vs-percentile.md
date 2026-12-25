@@ -86,7 +86,7 @@ Your rank is roughly the number of candidates with a higher NTA score:
 
 NTA's 2026 press release says **15,38,468 unique candidates** appeared for Paper 1 across both sessions. With that number, an NTA score of 99 gives (100 − 99) ÷ 100 × 15,38,468 ≈ **15,385**. This is an estimate: NTA publishes the real rank, and tie-breaks and the merging of sessions make the official number differ a little.
 
-Use the [JEE Main percentile vs rank calculator](/jee-main-percentile-vs-rank) for any score, then take the rank to the [JEE Main college predictor](/jee-main-college-predictor).
+Use the [JEE Main percentile vs rank calculator](/jee-main-percentile-vs-rank) for any score, then see [which colleges were open at your percentile](/guides/jee-main-percentile-wise-colleges) in 2026.
 
 ## Cut-offs are percentiles too
 

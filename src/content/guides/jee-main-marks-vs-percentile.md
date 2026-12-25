@@ -455,6 +455,8 @@ To test any exact marks or percentile value, use the [percentile vs rank calcula
 
 ## Related pages
 
+- [JEE Main percentile required for NIT (2026 closing ranks)](/guides/jee-main-percentile-for-nit)
+- [Colleges at 80, 90, 95 and 99 percentile](/guides/jee-main-percentile-wise-colleges)
 - [JEE Main marks vs percentile vs rank calculator](/jee-main-percentile-vs-rank)
 - [NTA score vs percentile: how scores are calculated](/guides/nta-score-vs-percentile)
 - [JEE Main cutoff for JEE Advanced: 2026 and 2025](/guides/jee-main-cutoff-for-jee-advanced)

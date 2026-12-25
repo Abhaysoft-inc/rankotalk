@@ -8,6 +8,29 @@ Live domain: `https://www.rankotalk.in` (all URLs below are paths on it).
 
 ---
 
+## 2026-12-24
+
+**Topic cluster around `/jee-main-percentile-vs-rank`.** Plan, page test and rejected ideas are in `docs/TOPIC_CLUSTERS.md`. Reason: this topic gets most of our clicks and AI impressions, and no page answered "what does my percentile get me?". Search results for those queries are mostly coaching-site estimates that disagree with each other.
+
+**New data:** official JoSAA closing ranks for 2026 (rounds 1 and 5) and 2025 (rounds 1 and 6), in `src/data/josaa-closing-ranks-<year>.json`. B.Tech at NITs, IIITs and GFTIs, without PwD seats. All 7,774 rows of 2026 round 5 were checked against the downloaded page with a second parser: no mismatches.
+
+**New guides**
+- `/guides/jee-main-percentile-for-nit`: percentile and closing rank for all 31 NITs (other state, home state), by branch and by category, and 2025 against 2026.
+- `/guides/jee-main-percentile-wise-colleges`: what was open at 99.5 to 80 percentile, with IIIT and GFTI tables. Main finding: no general other-state NIT seat below about 95.78 percentile, so "NITs at 90 percentile" means home state seats only.
+- `/guides/josaa-round-1-vs-final-round-closing-ranks`: how far closing ranks move (about 15% at NITs in both years), and how often a seat reaches a given rank.
+
+**Updated**
+- `/jee-main-percentile-vs-rank`: new section "What percentile do you need for an NIT, IIIT or GFTI?" linking to the three guides.
+- `/guides/home-state-vs-other-state-quota`: the example with imaginary numbers is now a table of real 2026 closing ranks, including one NIT where the home state pool was harder.
+- `/guides/josaa-choice-filling-strategy`: "closing ranks tend to relax" now has the measured figure.
+- Links only (so `updated` was not changed): `/jee-main-college-predictor`, and the marks, NTA score, JEE Advanced cutoff, Freeze/Float/Slide and mock allotment guides.
+
+**Sources:** JoSAA 2026 opening and closing ranks (current page and archive), JoSAA 2026 Business Rules (Clauses 9 to 12 and 19), NTA press release of 20 April 2026.
+
+**Request indexing for:** `/guides/jee-main-percentile-for-nit`, `/guides/jee-main-percentile-wise-colleges`, `/guides/josaa-round-1-vs-final-round-closing-ranks`, `/jee-main-percentile-vs-rank`, `/guides/home-state-vs-other-state-quota`.
+
+---
+
 ## 2026-12-21
 
 **Changed**
@@ -158,8 +181,8 @@ Live domain: `https://www.rankotalk.in` (all URLs below are paths on it).
 | Slug | Title | Last content change |
 | --- | --- | --- |
 | josaa-counselling-process | JoSAA Counselling Process 2026: Steps, Fees & Rounds | 2026-12-02 |
-| josaa-choice-filling-strategy | JoSAA Choice Filling Strategy: How to Order Your List | 2026-11-18 |
-| home-state-vs-other-state-quota | Home State vs Other State Quota in JoSAA Explained | 2026-12-02 |
+| josaa-choice-filling-strategy | JoSAA Choice Filling Strategy: How to Order Your List | 2026-12-24 |
+| home-state-vs-other-state-quota | Home State vs Other State Quota in JoSAA Explained | 2026-12-24 |
 | documents-required-for-josaa-reporting | JoSAA Documents Required 2026: Counselling & Reporting | 2026-12-13 |
 | josaa-undertaking-form | JoSAA Undertaking Form 2026: Download, Format & Upload | 2026-12-13 |
 | josaa-freeze-float-slide | Freeze, Float and Slide in JoSAA: Meaning and Rules | 2026-11-22 |
@@ -177,6 +200,9 @@ Live domain: `https://www.rankotalk.in` (all URLs below are paths on it).
 | jee-main-marks-vs-percentile | JEE Main Marks vs Percentile & Rank (2026 Shift Data) | 2026-12-13 |
 | jee-main-admit-card | JEE Main 2027 Admit Card and City Intimation Slip | 2026-12-13 |
 | jee-main-exam-day-guidelines | JEE Main Exam Day Guidelines: Documents, Timings, Rules | 2026-12-13 |
+| jee-main-percentile-for-nit | JEE Main Percentile Required for NIT: 2026 Closing Ranks | 2026-12-24 |
+| jee-main-percentile-wise-colleges | JEE Main Percentile-Wise Colleges: 80, 90, 95, 99 (2026) | 2026-12-24 |
+| josaa-round-1-vs-final-round-closing-ranks | JoSAA Round 1 vs Final Round: How Much Cutoffs Change | 2026-12-24 |
 
 ### Tools
 `/study-abroad/germany-blocked-account-calculator` (added 2026-12-21; recheck the BAföG rates every month). `/study-abroad/canada-proof-of-funds-calculator` (added 2026-12-21; recheck the IRCC table every month, it changes yearly). `/jee-main-college-predictor` (placeholder data), `/jee-advanced-college-predictor` (placeholder data), `/jee-main-percentile-vs-rank` (live model API), `/college-admissions-calculator`, `/college-acceptance-rate-calculator`, and the 5 MBBS abroad tools under `/mbbs-abroad/`.
@@ -189,7 +215,9 @@ Live domain: `https://www.rankotalk.in` (all URLs below are paths on it).
 - [ ] By about 20 January 2027: add the 2027 Session 1 answer key dates and challenge window to `/guides/jee-main-answer-key-challenge` on the day NTA posts the notice.
 - [ ] After the 2027 Session 1 result: retrain the model on 2027 data, then run `node scripts/fetch-shift-tables.mjs` and `node scripts/write-shift-tables.mjs`, and add 2027 tables to the marks guide.
 - [ ] Session 2 application (5 January to 3 February 2027): refresh the application form guide.
-- [ ] Connect real JoSAA closing-rank data to both predictors.
+- [ ] Connect real JoSAA closing-rank data to both predictors. For the JEE Main predictor the official data is now in `src/data/josaa-closing-ranks-2026.json`. It still needs mapping to `CutoffRow`, which has no quota or gender field.
+- [ ] After the final round of JoSAA 2027 (July): fetch the new ranks (`docs/DATA_SOURCES.md` section 3), rebuild the tables, and rewrite the text of the three closing-rank guides. `closingRanks.test.ts` fails if the text and data disagree.
+- [ ] Late January to February 2027: check the three new guides in Search Console (see `docs/TOPIC_CLUSTERS.md`).
 - [ ] Model API is missing the 8 April 2026 afternoon shift. If it is added, update the coverage text on `/jee-main-percentile-vs-rank` and the marks guide.
 - [ ] After the JEE Main 2027 Session 1 result (February 2027): new candidate count, model retrain, `node scripts/fetch-marks-table.mjs`.
 - [ ] After the Session 2 result (April 2027): 2027 cutoff tables in the two cutoff guides; answer key windows in the answer key guide.

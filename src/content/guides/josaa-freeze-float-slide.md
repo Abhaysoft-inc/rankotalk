@@ -73,6 +73,8 @@ Ask yourself one question: **is there any program above this seat on my list tha
 - **Yes, at other institutes too:** choose Float.
 - **Yes, but only at this institute:** choose Slide.
 
+Not sure a better seat will reach your rank? [Round 1 vs final round closing ranks](/guides/josaa-round-1-vs-final-round-closing-ranks) shows how often seats moved far enough in 2025 and 2026.
+
 Two traps to avoid:
 
 - **Floating with a list you didn't mean.** Every choice above your seat is a seat you have agreed to take. If your list has a choice you would not actually join, Float could move you into it, and you cannot go back. Choice lists are locked before round 1, so build them carefully. The [choice filling strategy guide](/guides/josaa-choice-filling-strategy) helps.

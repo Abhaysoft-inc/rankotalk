@@ -9,6 +9,9 @@ const site = process.env.SITE_URL ?? 'https://www.rankotalk.in';
 const CONTENT_UPDATED = '2026-10-31';
 // Pages edited after CONTENT_UPDATED. Add a page here when its content changes, so lastmod stays accurate.
 const LASTMOD = {
+  '/guides/jee-main-percentile-for-nit': '2026-12-24',
+  '/guides/jee-main-percentile-wise-colleges': '2026-12-24',
+  '/guides/josaa-round-1-vs-final-round-closing-ranks': '2026-12-24',
   '/study-abroad/canada-proof-of-funds-calculator': '2026-12-21',
   '/study-abroad/germany-blocked-account-calculator': '2026-12-21',
   '/about': '2026-12-21',
@@ -18,13 +21,13 @@ const LASTMOD = {
   '/': '2026-12-21',
   '/college-admissions-calculator': '2026-12-02',
   '/college-acceptance-rate-calculator': '2026-12-02',
-  '/jee-main-percentile-vs-rank': '2026-12-02',
+  '/jee-main-percentile-vs-rank': '2026-12-24',
   '/jee-main-college-predictor': '2026-11-09',
   '/jee-advanced-college-predictor': '2026-12-02',
-  '/guides': '2026-12-13',
+  '/guides': '2026-12-24',
   '/guides/josaa-counselling-process': '2026-12-02',
-  '/guides/josaa-choice-filling-strategy': '2026-11-18',
-  '/guides/home-state-vs-other-state-quota': '2026-12-02',
+  '/guides/josaa-choice-filling-strategy': '2026-12-24',
+  '/guides/home-state-vs-other-state-quota': '2026-12-24',
   '/guides/documents-required-for-josaa-reporting': '2026-12-13',
   '/guides/josaa-undertaking-form': '2026-12-13',
   '/guides/josaa-freeze-float-slide': '2026-11-22',

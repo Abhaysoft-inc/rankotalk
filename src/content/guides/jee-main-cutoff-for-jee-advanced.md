@@ -25,7 +25,7 @@ faq:
 
 **The JEE Main cutoff for JEE Advanced is the lowest NTA score (percentile) that puts you among the top 2,50,000 candidates, counted category-wise.** For 2026, NTA set it at **93.4123549 percentile for General (UR)**, 82.4164528 for GEN-EWS, 80.9232583 for OBC-NCL, 63.9172792 for SC and 52.0174712 for ST. For 2025, the General cutoff was **93.1023262** and the OBC-NCL cutoff was **79.4313582**. These figures are from NTA's official result press releases, not estimates.
 
-> **Qualifying cutoff vs NIT admission cutoff:** The percentiles on this page qualify you to sit **JEE Advanced**. Admission to **NITs, IIITs and GFTIs** does not have a single fixed percentile cutoff; it depends on your JEE Main rank and JoSAA closing ranks. Check your rank options in the [JEE Main college predictor](/jee-main-college-predictor).
+> **Qualifying cutoff vs NIT admission cutoff:** The percentiles on this page qualify you to sit **JEE Advanced**. Admission to **NITs, IIITs and GFTIs** does not have a single fixed percentile cutoff; it depends on your JEE Main rank and JoSAA closing ranks. See the [percentile required for each NIT](/guides/jee-main-percentile-for-nit), or check your rank options in the [JEE Main college predictor](/jee-main-college-predictor).
 
 ## JEE Main 2026 cutoff for JEE Advanced (official)
 
