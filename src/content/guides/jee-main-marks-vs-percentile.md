@@ -2,7 +2,7 @@
 title: "JEE Main Marks vs Percentile & Rank (2026 Shift Data)"
 description: "How many marks for 99, 98, 97.5, 95 and qualifying percentile in JEE Main: 2026 shift-wise model ranges, NTA toughest vs easiest shift data, and rank table."
 published: "2026-12-02"
-updated: "2026-12-13"
+updated: "2026-12-25"
 order: 18
 faq:
   - q: "How many marks are needed for 99 percentile in JEE Main?"
@@ -28,6 +28,23 @@ faq:
 The tables below combine NTA's official 2026 disclosures with **statistical model estimates** across 18 shifts of JEE Main 2026 (10 January shifts and 8 April shifts, using NTA's 15,38,468 unique candidates). They are guides, not official NTA figures.
 
 > **Where these numbers come from.** *Official (NTA):* the 2026 candidate count (15,38,468), the 99th-percentile shift spread (165 to 196 marks) and all cutoffs. *Model estimate:* every marks-to-percentile figure, from our statistical model of each 2026 shift (a smoothing spline from 70 marks up and a cubic curve below 70). *Calculated:* ranks, from rank = (100 − percentile) ÷ 100 × 15,38,468. NTA does not publish marks-to-percentile tables, so no website can give exact official figures.
+
+<!-- generated:marks-summary:start -->
+
+## How many marks for 99, 98, 97, 96, 95 and 90 percentile?
+
+**In a middle-difficulty shift, you need about 172 marks out of 300 for 99 percentile, 151 for 98, 137 for 97, 126 for 96, 118 for 95 and 91 for 90.** These are estimates from our model of 18 shifts of 2026, not NTA figures.
+
+| Percentile | Marks, middle shift | Marks, toughest to easiest shift | Rank (about) |
+| --- | --- | --- | --- |
+| 99 | 172 | 156 to 187 | 15,385 |
+| 98 | 151 | 133 to 165 | 30,769 |
+| 97 | 137 | 117 to 153 | 46,154 |
+| 96 | 126 | 106 to 143 | 61,539 |
+| 95 | 118 | 98 to 136 | 76,923 |
+| 90 | 91 | 69 to 109 | 1,53,847 |
+
+<!-- generated:marks-summary:end -->
 
 **Jump to your shift:** [marks needed by shift](#marks-needed-for-99-98-97-95-and-90-percentile-shift-by-shift) · [tables for each shift](#marks-vs-percentile-and-rank-for-each-shift-2026) · [rank for 99 to 100 percentile](#rank-for-99-to-100-percentile-in-jee-main)
 

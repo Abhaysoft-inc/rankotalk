@@ -75,7 +75,7 @@ What stands out:
 
 ## Percentile needed at your home state NIT
 
-If you passed Class 12 in the state where the NIT is located, you compete in the Home State (HS) pool there. JoSAA's rules (Clause 11) give home state seats only to candidates whose state code of eligibility matches the NIT's state.
+If you first appeared for Class 12 in the state where the NIT is located, you compete in the Home State (HS) pool there. JoSAA's rules (Clause 11) give home state seats only to candidates whose state code of eligibility matches the NIT's state.
 
 <!-- generated:nit-home-state:start -->
 

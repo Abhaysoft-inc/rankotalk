@@ -88,6 +88,35 @@ export function easiestAndToughest(data: ShiftData, target: number) {
   return { toughest: needed[0], easiest: needed[needed.length - 1] };
 }
 
+export const SUMMARY_TARGETS = [99, 98, 97, 96, 95, 90];
+
+/** Fewest, middle (median, rounded to a whole mark) and most marks needed for a percentile across the shifts. */
+export function marksSpread(data: ShiftData, target: number) {
+  const m = data.shifts
+    .map((s) => marksForPercentile(s.rows, target))
+    .filter((x): x is number => x !== null)
+    .sort((a, b) => a - b);
+  const mid = m.length / 2;
+  const median = m.length % 2 ? m[Math.floor(mid)] : (m[mid - 1] + m[mid]) / 2;
+  return { fewest: m[0], middle: Math.round(median), most: m[m.length - 1] };
+}
+
+/** Markdown for the short answer table near the top of the guide. */
+export function buildSummaryMarkdown(data: ShiftData): string {
+  return [
+    '## How many marks for 99, 98, 97, 96, 95 and 90 percentile?',
+    '',
+    `**In a middle-difficulty shift, you need about ${marksSpread(data, 99).middle} marks out of 300 for 99 percentile, ${marksSpread(data, 98).middle} for 98, ${marksSpread(data, 97).middle} for 97, ${marksSpread(data, 96).middle} for 96, ${marksSpread(data, 95).middle} for 95 and ${marksSpread(data, 90).middle} for 90.** These are estimates from our model of ${data.shifts.length} shifts of 2026, not NTA figures.`,
+    '',
+    '| Percentile | Marks, middle shift | Marks, toughest to easiest shift | Rank (about) |',
+    '| --- | --- | --- | --- |',
+    ...SUMMARY_TARGETS.map((t) => {
+      const s = marksSpread(data, t);
+      return `| ${t} | ${s.middle} | ${s.fewest} to ${s.most} | ${fmtInt(rankForPercentile(t, data.candidates))} |`;
+    }),
+  ].join('\n');
+}
+
 /** Markdown for the generated section of the marks vs percentile guide. */
 export function buildShiftMarkdown(data: ShiftData): string {
   const out: string[] = [];

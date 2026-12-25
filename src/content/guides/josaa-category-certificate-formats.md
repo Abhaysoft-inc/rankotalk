@@ -2,7 +2,7 @@
 title: "JoSAA Category Certificate Formats 2026: OBC, EWS, SC/ST"
 description: "JoSAA 2026 category certificate formats, issuing authorities, OBC-NCL & EWS issue-date and expiry rules, central vs state list, and rejection reasons."
 published: "2026-11-18"
-updated: "2026-12-13"
+updated: "2026-12-25"
 order: 11
 faq:
   - q: "Is a state OBC certificate valid for JoSAA?"
@@ -13,6 +13,8 @@ faq:
     a: "The 2026 GEN-EWS format certifies that the family's gross annual income is below ₹8 lakh for the financial year 2025-26, and that the family does not own the assets listed on the form, such as 5 acres or more of agricultural land."
   - q: "Who can issue an EWS certificate for JoSAA?"
     a: "The income and assets must be certified by an officer not below the rank of Tehsildar in the state or union territory, using the Income and Asset Certificate format published by JoSAA."
+  - q: "How do I get an EWS certificate for JoSAA?"
+    a: "Apply to your state's revenue department, online or at the local office depending on the state, with proof of your family's income and property. Ask for the central Income and Asset Certificate in the JoSAA format, signed by an officer not below the rank of Tehsildar. For JoSAA 2026 it had to be issued on or after 1 April 2026, unless it was an online-verifiable government certificate that was still valid."
   - q: "Does an SC or ST certificate expire for JoSAA?"
     a: "The JoSAA 2026 date rule (issued on or after 1 April, or online-verifiable and valid until a set date) is written for OBC-NCL and GEN-EWS certificates. SC and ST certificates must be in the central format and issued by a competent authority, with extra rules for Maharashtra and Tamil Nadu."
   - q: "What happens if I don't have a valid category certificate?"
@@ -90,6 +92,15 @@ The format states that a certificate from any other authority will be rejected.
 
 **Who can issue it:** an officer not below the rank of **Tehsildar**, who signs with seal, name and designation and attests your photograph.
 
+### How to get an EWS certificate
+
+1. **Check that you qualify** against the income and asset limits above, counting the whole family.
+2. **Download the [JoSAA GEN-EWS format](https://cdnbbsr.s3waas.gov.in/s313111c20aee51aeb480ecbd988cd8cc9/uploads/2026/06/20260601495666725.pdf)**, so you can ask for the central format and not a state one.
+3. **Apply to your state's revenue department** with proof of income and property. The portal, the office and the document list differ by state. In Delhi, for example, the 2019 rules say you apply only on the e-District portal, the area SDM issues the certificate, and it should come within 15 days of a complete application.
+4. **Check the certificate before you leave or download it:** the financial year, your name as in your JEE records, the officer's designation, the seal and the issue date.
+
+Apply after 1 April of your counselling year, so the certificate meets the date rule below.
+
 ## OBC-NCL and EWS: the date rule
 
 | Option | IITs and IISc (2026) | NIT+ system (2026) |
@@ -144,4 +155,5 @@ If a certificate is rejected and cannot be fixed within the round, your category
 - [JoSAA certificate formats (2026)](https://josaa.nic.in/certificate-format/): FORM-OBC-NCL, FORM-GEN-EWS, FORM-SC-ST and the PwD formats
 - [JoSAA 2026 Business Rules](https://josaa.nic.in/document/business-rule-3/): Annexure 3 (list of documents), Clauses 74 and 75
 - [JoSAA 2026 FAQs](https://josaa.nic.in/faq/): questions 42 to 46
+- [Delhi Revenue Department: issuance of Income and Asset Certificate to EWS (2019)](https://revenue.delhi.gov.in/sites/default/files/revenue/important-news/issuance_of_income_asset_certificate-compressed_1.pdf): the Delhi example
 - [National Commission for Backward Classes (central list)](https://www.ncbc.nic.in)

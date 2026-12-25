@@ -2,9 +2,11 @@ import { describe, expect, it } from 'vitest';
 import data from '../../data/marks-percentile-shifts-2026.json';
 import {
   buildShiftMarkdown,
+  buildSummaryMarkdown,
   buildTopRankMarkdown,
   easiestAndToughest,
   marksForPercentile,
+  marksSpread,
   percentileAt,
   rankForPercentile,
   shiftHeading,
@@ -68,6 +70,12 @@ describe('saved model data', () => {
   it('finds an easiest and a toughest shift for 99 percentile', () => {
     const { easiest, toughest } = easiestAndToughest(d, 99);
     expect(easiest.marks).toBeGreaterThanOrEqual(toughest.marks);
+  });
+
+  it('summarises the marks needed across shifts', () => {
+    const s = marksSpread(d, 99);
+    expect(s).toEqual({ fewest: 156, middle: 172, most: 187 }); // the figures quoted in the guide's FAQ
+    expect(buildSummaryMarkdown(d)).toContain('| 99 | 172 | 156 to 187 | 15,385 |');
   });
 
   it('builds markdown with one heading per shift', () => {

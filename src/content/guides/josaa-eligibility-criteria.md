@@ -2,7 +2,7 @@
 title: "JoSAA Eligibility Criteria 2026: 75% & Top 20 Percentile"
 description: "JoSAA eligibility criteria 2026: 75% aggregate in 5 subjects (not PCM alone) or top 20 percentile marks out of 500 for CBSE, RBSE, Bihar, MPBSE & state boards."
 published: "2026-11-18"
-updated: "2026-12-13"
+updated: "2026-12-25"
 order: 8
 faq:
   - q: "What does 75% aggregate mean for JoSAA?"
@@ -17,6 +17,8 @@ faq:
     a: "According to the list published by CSAB, the 2026 CBSE cut-offs out of 500 were 418 for GEN, 407 for GEN-EWS and OBC-NCL, 391 for SC, and 380 for ST and PwD."
   - q: "What does top 20 percentile mean in JoSAA?"
     a: "It means your Class 12 total is among the top 20% of successful candidates in your board that year, counted separately for each category. Each board sets a cut-off in marks out of 500; if your total of five counted subjects is at or above it, you meet the JoSAA Class 12 rule even without 75%."
+  - q: "How do I calculate the top 20 percentile in my board?"
+    a: "You cannot calculate it yourself, because it depends on the marks of every successful candidate in your board. Your board works out a cut-off in marks out of 500 for each category. Add your five counted subjects, each out of 100, and compare the total with your board's cut-off for your category. If your total is equal or higher, you are in the top 20 percentile."
   - q: "What is the top 20 percentile cut-off for UP Board in 2026?"
     a: "According to CSAB's 2026 list, the UP Board of High School and Intermediate Education cut-offs out of 500 were 352 for GEN, 345 for GEN-EWS and OBC-NCL, 334 for SC, and 332 for ST and PwD."
   - q: "What is the top 20 percentile cut-off for Maharashtra HSC in 2026?"
@@ -92,6 +94,8 @@ For IITs, Physics, Chemistry and Mathematics must be compulsory subjects in your
 If your result changes after re-evaluation, Clause 72 explains what happens. For 2026, candidates who became eligible had to email IIT Roorkee (the organising institute) by 15 July 2026.
 
 ## How the top 20 percentile cut-off works
+
+**You can't calculate the top 20 percentile from your own marks.** It depends on how every successful candidate in your board scored. The board sets a cut-off out of 500, and you compare your five-subject total with it. It also does not mean scoring 80%: in 2026, the UP Board's GEN cut-off was 352 out of 500 (70.4%).
 
 - Each board works out the cut-off, by category, from the marks of its successful candidates that year in the required subjects.
 - The PwD cut-off is the lowest of the GEN, OBC-NCL, SC and ST cut-offs.

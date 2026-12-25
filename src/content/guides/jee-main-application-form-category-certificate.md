@@ -91,7 +91,7 @@ The bulletin's screenshots also show these fields on the same page:
 | Are you diabetic? | Yes or No |
 | Place of residence, annual family income, mode of preparation, medium of schooling | Background questions |
 
-**State of eligibility** is the state where you passed (or are taking) Class 12, not where you live. The [Home State quota guide](/guides/home-state-vs-other-state-quota) explains why it matters.
+**State of eligibility** is the state where you first appeared (or are appearing) for Class 12, not where you live. The [Home State quota guide](/guides/home-state-vs-other-state-quota) explains why it matters.
 
 ## PwD and UDID fields
 
