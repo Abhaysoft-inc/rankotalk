@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { applicableClosingRank, classify, predict } from './predict';
-import type { CutoffRow } from './types';
+import { classify, isEligible, predict } from './predict';
+import type { CutoffRow, PredictInput } from './types';
 
 const row = (over: Partial<CutoffRow> = {}): CutoffRow => ({
   institute: 'Test NIT',
@@ -10,8 +10,11 @@ const row = (over: Partial<CutoffRow> = {}): CutoffRow => ({
   program: 'Computer Science and Engineering',
   category: 'OPEN',
   closingRank: 10000,
+  quota: 'AI',
+  female: false,
   ...over,
 });
+const input = (over: Partial<PredictInput> = {}): PredictInput => ({ rank: 9000, category: 'OPEN', gender: 'neutral', ...over });
 
 describe('classify', () => {
   it('returns safe, moderate, reach and null by ratio', () => {
@@ -23,43 +26,45 @@ describe('classify', () => {
   });
 });
 
-describe('applicableClosingRank', () => {
-  it('widens for home state at an NIT only', () => {
-    expect(applicableClosingRank(row(), { rank: 1, category: 'OPEN', gender: 'neutral', homeState: 'Kerala' })).toBe(13000);
-    expect(applicableClosingRank(row(), { rank: 1, category: 'OPEN', gender: 'neutral', homeState: 'Punjab' })).toBe(10000);
-    expect(
-      applicableClosingRank(row({ type: 'IIIT' }), { rank: 1, category: 'OPEN', gender: 'neutral', homeState: 'Kerala' }),
-    ).toBe(10000);
-  });
+describe('isEligible', () => {
+  const hs = row({ quota: 'HS', quotaStates: ['Kerala'] });
+  const os = row({ quota: 'OS', quotaStates: ['Kerala'] });
 
-  it('widens for the female pool', () => {
-    expect(applicableClosingRank(row(), { rank: 1, category: 'OPEN', gender: 'female' })).toBe(12000);
+  it('gives home state seats only to home state candidates', () => {
+    expect(isEligible(hs, input({ homeState: 'Kerala' }))).toBe(true);
+    expect(isEligible(hs, input({ homeState: 'Punjab' }))).toBe(false);
+    expect(isEligible(hs, input())).toBe(false);
+  });
+  it('gives other state seats to everyone except home state candidates', () => {
+    expect(isEligible(os, input({ homeState: 'Kerala' }))).toBe(false);
+    expect(isEligible(os, input({ homeState: 'Punjab' }))).toBe(true);
+    expect(isEligible(os, input())).toBe(true);
+  });
+  it('gives female-only seats only to female candidates', () => {
+    expect(isEligible(row({ female: true }), input())).toBe(false);
+    expect(isEligible(row({ female: true }), input({ gender: 'female' }))).toBe(true);
+    expect(isEligible(row({ female: false }), input({ gender: 'female' }))).toBe(true);
   });
 });
 
 describe('predict', () => {
-  const rows = [
-    row({ closingRank: 5000 }),
-    row({ slug: 'b', closingRank: 20000 }),
-    row({ slug: 'c', category: 'SC', closingRank: 900 }),
-  ];
+  const rows = [row({ closingRank: 5000 }), row({ slug: 'b', closingRank: 20000 }), row({ slug: 'c', category: 'SC', closingRank: 900 })];
 
   it('only returns rows for the selected category', () => {
-    const out = predict({ rank: 4000, category: 'SC', gender: 'neutral' }, rows);
-    expect(out).toHaveLength(0);
-    const sc = predict({ rank: 800, category: 'SC', gender: 'neutral' }, rows);
-    expect(sc.map((r) => r.slug)).toEqual(['c']);
+    expect(predict(input({ rank: 4000, category: 'SC' }), rows)).toHaveLength(0);
+    expect(predict(input({ rank: 800, category: 'SC' }), rows).map((r) => r.slug)).toEqual(['c']);
   });
-
   it('sorts by closing rank and drops seats that are out of reach', () => {
-    const out = predict({ rank: 4800, category: 'OPEN', gender: 'neutral' }, rows);
-    expect(out.map((r) => r.closingRank)).toEqual([5000, 20000]);
-    expect(out[0].chance).toBe('moderate');
-    expect(out[1].chance).toBe('safe');
+    const out = predict(input({ rank: 4800 }), rows);
+    expect(out.map((r) => [r.closingRank, r.chance])).toEqual([[5000, 'moderate'], [20000, 'safe']]);
+    expect(predict(input({ rank: 9000 }), rows).map((r) => r.slug)).toEqual(['b']);
   });
-
+  it('shows each branch once, using the easiest pool', () => {
+    const out = predict(input({ gender: 'female' }), [row(), row({ female: true, closingRank: 14000 })]);
+    expect(out.map((r) => [r.closingRank, r.female, r.chance])).toEqual([[14000, true, 'safe']]);
+  });
   it('returns nothing for invalid ranks', () => {
-    expect(predict({ rank: 0, category: 'OPEN', gender: 'neutral' }, rows)).toEqual([]);
-    expect(predict({ rank: NaN, category: 'OPEN', gender: 'neutral' }, rows)).toEqual([]);
+    expect(predict(input({ rank: 0 }), rows)).toEqual([]);
+    expect(predict(input({ rank: NaN }), rows)).toEqual([]);
   });
 });

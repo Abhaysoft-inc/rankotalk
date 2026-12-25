@@ -1,9 +1,12 @@
 // Turns the raw JoSAA pages saved by scripts/fetch-josaa-orcr.py into src/data/josaa-closing-ranks-<year>.json.
 //   node scripts/build-josaa-tables.mjs data      raw HTML → JSON (needs data/raw/josaa)
 //   node scripts/build-josaa-tables.mjs guides    JSON → the tables in the closing-rank guides
+//   node scripts/build-josaa-tables.mjs predictor JSON → src/data/predictor-cutoffs.json and predictor-iit-cutoffs.json (last round only, for the browser)
 import { readFile, writeFile, readdir } from 'node:fs/promises';
-import { changes, toSeat, unpack } from '../src/components/josaa/closingRanks.ts';
+import { branchName, changes, kindOf, shortName, toSeat, unpack } from '../src/components/josaa/closingRanks.ts';
+import { iitBranchName, iitShortName, toIitSeat } from '../src/components/josaa/iit.ts';
 import * as T from '../src/components/josaa/tables.ts';
+import { homeQuotas, stateOf } from '../src/components/predictor/institutes.ts';
 
 const RAW = new URL('../data/raw/josaa/', import.meta.url);
 const OUT = new URL('../src/data/', import.meta.url);
@@ -19,6 +22,10 @@ export function parseRows(html) {
 }
 
 async function buildData(year) {
+  await Promise.all([buildFile(year, 'josaa-closing-ranks', toSeat, 5000), buildFile(year, 'josaa-iit-closing-ranks', toIitSeat, 2000)]);
+}
+
+async function buildFile(year, name, pick, atLeast) {
   const dir = new URL(`${year}/`, RAW);
   const rounds = (await readdir(dir)).filter((f) => /^round-\d+\.html$/.test(f));
   const out = { year: Number(year), source: '', fetchedAt: '', columns: 'institute, programme, quota, category, female, closing rank', institutes: [], programmes: [], quotas: [], categories: [], rounds: {} };
@@ -27,19 +34,19 @@ async function buildData(year) {
     const n = f.match(/\d+/)[0];
     const meta = JSON.parse(await readFile(new URL(`round-${n}.meta.json`, dir), 'utf8'));
     const all = parseRows(await readFile(new URL(f, dir), 'utf8'));
-    const seats = all.map(toSeat).filter(Boolean);
-    if (all.length < 9000 || seats.length < 5000) throw new Error(`${year} round ${n}: only ${all.length} rows, ${seats.length} usable`);
+    const seats = all.map(pick).filter(Boolean);
+    if (all.length < 9000 || seats.length < atLeast) throw new Error(`${year} round ${n}: only ${all.length} rows, ${seats.length} usable`);
     out.source = meta.source;
     out.fetchedAt = meta.fetchedAt;
     out.rounds[n] = { officialRows: all.length, seats: seats.map((s) => [id(out.institutes, s.inst), id(out.programmes, s.prog), id(out.quotas, s.quota), id(out.categories, s.cat), s.female ? 1 : 0, s.close]) };
-    console.log(`${year} round ${n}: ${all.length} official rows, ${seats.length} B.Tech seat groups kept`);
+    console.log(`${year} round ${n}: ${all.length} official rows, ${seats.length} seat groups kept in ${name}`);
   }
   const body = JSON.stringify(out) + '\n';
-  await writeFile(new URL(`josaa-closing-ranks-${year}.json`, OUT), body);
+  await writeFile(new URL(`${name}-${year}.json`, OUT), body);
 }
 
 const CANDIDATES_2026 = 1_538_468; // unique Paper 1 candidates, NTA press release of 20 April 2026
-const load = async (y) => JSON.parse(await readFile(new URL(`josaa-closing-ranks-${y}.json`, OUT), 'utf8'));
+const load = async (y, name = 'josaa-closing-ranks') => JSON.parse(await readFile(new URL(`${name}-${y}.json`, OUT), 'utf8'));
 
 async function writeGuides() {
   const [d25, d26] = await Promise.all([load(2025), load(2026)]);
@@ -83,6 +90,26 @@ async function writeGuides() {
   }
 }
 
+/** The browser only needs the last round of the latest year, with short names and each institute's home states. */
+async function writePredictor(year, file, source, institute, branch) {
+  const d = await load(year, source);
+  const round = Math.max(...Object.keys(d.rounds).map(Number));
+  const out = {
+    year: d.year, round, source: d.source, fetchedAt: d.fetchedAt,
+    institutes: d.institutes.map(institute),
+    programmes: d.programmes.map(branch), quotas: d.quotas, categories: d.categories, seats: d.rounds[round].seats,
+  };
+  await writeFile(new URL(file, OUT), JSON.stringify(out) + '\n');
+  console.log(`${file}: JoSAA ${year} round ${round}, ${out.seats.length} seat groups`);
+}
+
 if (process.argv[2] === 'guides') await writeGuides();
+if (process.argv[2] === 'predictor') {
+  const year = process.argv[3] ?? 2026;
+  await writePredictor(year, 'predictor-cutoffs.json', 'josaa-closing-ranks',
+    (i) => ({ name: shortName(i), type: kindOf(i), state: stateOf(i), home: homeQuotas(i) }), branchName);
+  await writePredictor(year, 'predictor-iit-cutoffs.json', 'josaa-iit-closing-ranks',
+    (i) => ({ name: iitShortName(i), type: /Science,/.test(i) ? 'IISc' : 'IIT', state: stateOf(i), home: {} }), iitBranchName);
+}
 const years = process.argv[2] !== 'data' ? [] : (await readdir(RAW)).filter((y) => /^\d{4}$/.test(y));
 if (process.argv[2] === 'data') await Promise.all((process.argv[3] ? [process.argv[3]] : years).map(buildData));

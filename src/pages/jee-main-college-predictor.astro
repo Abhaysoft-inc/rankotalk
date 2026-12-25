@@ -11,16 +11,18 @@ const title = `JEE Main & JEE College Predictor ${SITE.examYear} by Rank | ${SIT
 const description =
   'Free JEE Main and JEE college predictor tool. Enter your rank, category, and state to find eligible NITs, IIITs, and GFTIs. No login or phone number needed.';
 
-const updated = '2026-11-09';
+const updated = '2026-12-25';
+
+const ranksUrl = 'https://josaa.admissions.nic.in/applicant/SeatAllotmentResult/CurrentORCR.aspx';
 
 const faqs = [
   {
     q: 'What is a JEE Main college predictor?',
-    a: 'A JEE Main college predictor is an admissions tool that compares your JEE Main rank against official opening and closing ranks from past JoSAA counselling rounds. It shows you which NITs, IIITs, and GFTIs (along with specific branches) you can realistically target.',
+    a: 'A JEE Main college predictor is an admissions tool that compares your JEE Main rank with official closing ranks from past JoSAA counselling. This one uses the final round of JoSAA 2026 (round 5). It shows you which NITs, IIITs, and GFTIs (along with specific branches) you can realistically target.',
   },
   {
     q: 'Which site gives an accurate JEE Main college predictor?',
-    a: 'An accurate predictor must rely strictly on official JoSAA closing ranks rather than promotional algorithms. RankOTalk evaluates your rank against authentic JoSAA opening and closing rank data without artificial score manipulation, sponsored private college bias, or mandatory phone-number gates.',
+    a: 'Look for one that names its data and the year. RankOtalk uses the official closing ranks of all 7,774 B.Tech seat groups at NITs, IIITs and GFTIs in the final round of JoSAA 2026, with separate Home State, Other State and female-only ranks. No predictor can be exact, because closing ranks change every year.',
   },
   {
     q: 'Do I need to log in or share my phone number to use this predictor?',
@@ -28,11 +30,11 @@ const faqs = [
   },
   {
     q: 'Does this college predictor show private colleges?',
-    a: 'No. This predictor evaluates only government colleges admitted through JoSAA: all 31 National Institutes of Technology (NITs), 26 Indian Institutes of Information Technology (IIITs), and Government Funded Technical Institutes (GFTIs). It contains zero sponsored private university promotions.',
+    a: 'No. It covers only institutes that admit through JoSAA: 31 National Institutes of Technology (NITs), 26 Indian Institutes of Information Technology (IIITs) and 54 Government Funded Technical Institutes (GFTIs). It has no sponsored colleges.',
   },
   {
     q: 'How accurate is this JEE college predictor?',
-    a: 'It provides a reliable baseline for building your JoSAA choice list. While cutoffs shift slightly each year based on seat additions, question paper difficulty, and applicant volume, closing ranks across top government institutes remain remarkably consistent. Options marked Safe represent very high probability, Moderate are realistic targets, and Reach are stretch choices.',
+    a: 'We tested the method on real results: final closing ranks of 2025 against 2026, for 6,924 seat groups offered in both years. A rank at the very edge of Safe would still have got the seat in 89% of them, at the edge of Moderate in 63%, and at the edge of Reach in 23%. That is one pair of years, not a guarantee for the next.',
   },
   {
     q: 'Which rank should I enter, CRL or category rank?',
@@ -48,15 +50,15 @@ const faqs = [
   },
   {
     q: 'Can I get an NIT with an 85 percentile in JEE Main?',
-    a: 'With ~13 to 15 lakh candidates appearing, an 85 percentile corresponds to an All India Rank near 1,95,000 to 2,25,000. In the OPEN category, this is beyond the closing rank for core NIT programs. However, for reserved categories (SC/ST/PwD) or Home State candidates at newer NITs (especially in the North East), seats may still be obtainable. Enter your category rank in the predictor to check exact matches.',
+    a: 'In the General category, only through Home State quota at a few NITs. With 15,38,468 candidates in 2026, 85 percentile is a CRL rank of about 2,30,770. In the final round of JoSAA 2026, no Other State General seat at an NIT was open at that rank, but some Home State seats were, at NIT Agartala, Manipur, Meghalaya, Mizoram, Puducherry, Sikkim and Srinagar. For reserved categories, enter your category rank in the predictor.',
   },
   {
     q: 'How does the predictor decide Safe, Moderate, and Reach?',
-    a: 'The tool compares your rank against the latest JoSAA closing rank for that institute, branch, category, and quota. Ranks comfortably inside past closing ranks are classified as Safe, ranks within a tight margin are Moderate, and choices slightly above past cutoffs are Reach.',
+    a: 'It divides your rank by the JoSAA 2026 final closing rank of that seat. Up to 0.85 is Safe, up to 1.00 is Moderate, and up to 1.15 is Reach. For example, for a seat that closed at 20,000, ranks up to 17,000 are Safe, up to 20,000 are Moderate, and up to 23,000 are Reach.',
   },
   {
     q: 'Does the predictor work for female-only seats?',
-    a: 'Yes. Select Female under Gender to automatically evaluate both gender-neutral seats and the supernumerary female-only seat pool created by JoSAA.',
+    a: 'Yes. Select Female under Gender. The tool then checks both the female-only and the gender-neutral closing rank of each branch, and shows the easier one.',
   },
   {
     q: 'Can I use the predictor before results are out using my expected percentile?',
@@ -111,7 +113,7 @@ const toc = [
       <h2 id="how-it-works">How this JEE Main college predictor works</h2>
       <p>
         Whether you are searching for a <strong>JEE Main college predictor</strong> or a general <strong>JEE college predictor</strong> for JoSAA engineering seats,
-        this tool compares your All India Rank (AIR) directly against verified opening and closing ranks from prior JoSAA counselling rounds.
+        this tool compares your rank with the official closing ranks of <a href={ranksUrl} rel="noopener" target="_blank">JoSAA 2026, round 5</a>, which was the final round.
       </p>
       <p>
         Every year, JoSAA publishes the opening and closing rank of each seat group after every counselling round.
@@ -126,8 +128,8 @@ const toc = [
         in a spreadsheet.
       </p>
       <p>
-        The results cover NITs, IIITs and GFTIs, which are the institutes that admit through JEE Main rank. You can
-        read more about the approach on the <a href="/methodology">methodology page</a>.
+        The results cover B.Tech seats (including dual degrees with a B.Tech) at NITs, IIITs and GFTIs, which admit through
+        JEE Main rank. B.Arch and B.Planning are not included, because they use a different rank. You can read more about the approach on the <a href="/methodology">methodology page</a>.
       </p>
 
       <h2 id="which-rank">Which rank should you enter?</h2>
@@ -155,22 +157,44 @@ const toc = [
           <tbody>
             <tr>
               <td><span class="tag tag-safe">Safe</span></td>
-              <td>Your rank is comfortably better than the past closing rank.</td>
+              <td>Your rank is at least 15% better than the 2026 closing rank.</td>
               <td>Keep a few of these at the end of your choice list so you are never left without a seat.</td>
             </tr>
             <tr>
               <td><span class="tag tag-moderate">Moderate</span></td>
-              <td>Your rank is close to the past closing rank. It could go either way.</td>
+              <td>Your rank is inside the 2026 closing rank, but by less than 15%.</td>
               <td>The core of your list. Fill many of these in your order of preference.</td>
             </tr>
             <tr>
               <td><span class="tag tag-reach">Reach</span></td>
-              <td>Your rank is slightly worse than the past closing rank.</td>
+              <td>Your rank is worse than the 2026 closing rank, by up to 15%.</td>
               <td>Put your dream choices at the top. Seats open up in later rounds, so reaches sometimes work out.</td>
             </tr>
           </tbody>
         </table>
       </div>
+
+      <h3>How often do these labels hold up?</h3>
+      <p>
+        <strong>Safe is a strong sign, not a promise.</strong> We took the final closing ranks of 2025 and checked them
+        against 2026, for the 6,924 seat groups offered in both years.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">If your rank was at the very edge of</th><th scope="col" class="num">Seats still open to you in 2026</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="tag tag-safe">Safe</span></td><td class="num">89%</td></tr>
+            <tr><td><span class="tag tag-moderate">Moderate</span></td><td class="num">63%</td></tr>
+            <tr><td><span class="tag tag-reach">Reach</span></td><td class="num">23%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        A better rank inside each band does better than this. Safe was weaker for categories with fewer seats: 92% for OPEN, 87% for SC
+        and 77% for ST. If you are in SC or ST, add more Safe choices. This is our own calculation from one pair of years.
+      </p>
 
       <h2 id="rank-bands">What kind of colleges to expect at different ranks</h2>
       <p>
@@ -228,7 +252,8 @@ const toc = [
       <p>
         The practical effect is large. If you are from Kerala, your rank only competes with other Kerala candidates for
         the Home State seats at NIT Calicut, so you can often get a better branch there than someone with the same rank
-        from another state. Select your home state in the predictor so that this is taken into account. Our guide on
+        from another state. The predictor uses the separate Home State and Other State closing ranks, so select your home state
+        to see the right ones. Our guide on
         <a href="/guides/home-state-vs-other-state-quota">Home State vs Other State quota</a> explains who counts as a
         home state candidate.
       </p>
@@ -242,7 +267,7 @@ const toc = [
         </li>
         <li>
           <strong>Female candidates:</strong> JoSAA has a separate female-only pool in addition to gender-neutral seats.
-          Choose Female as your gender and both are considered.
+          Choose Female as your gender, and the easier of the two closing ranks is shown for each branch.
         </li>
         <li>
           <strong>PwD candidates:</strong> PwD seat groups have their own rank lists and are not covered by this predictor.
@@ -270,7 +295,7 @@ const toc = [
         <li><strong>Seat numbers change.</strong> New branches, added seats or removed seats shift closing ranks.</li>
         <li><strong>The paper and the crowd change.</strong> An easier paper or more candidates in the same score range moves ranks around.</li>
         <li><strong>Rounds differ.</strong> Closing ranks usually relax in later rounds as candidates upgrade or withdraw.</li>
-        <li><strong>Branch demand shifts.</strong> Fast-growing branches such as AI and data science have been getting more competitive.</li>
+        <li><strong>Branch demand shifts.</strong> From 2025 to 2026, the typical OPEN closing rank relaxed by about 9% in Computer Science but only about 3% in Civil.</li>
         <li><strong>Rules can change.</strong> Eligibility, quotas and dates are published each year in the JoSAA information bulletin.</li>
       </ul>
       <div class="callout">
@@ -283,7 +308,14 @@ const toc = [
       <h2 id="faq">Frequently asked questions</h2>
       <FAQ items={faqs} />
 
-      <AuthorBox {updated} />
+      <AuthorBox
+        {updated}
+        sources={[
+          { label: 'JoSAA 2026 opening and closing ranks', href: ranksUrl },
+          { label: 'JoSAA 2026 business rules', href: 'https://josaa.nic.in/document/business-rule-3/' },
+          { label: 'JEE Main (NTA)', href: OFFICIAL.jeeMain },
+        ]}
+      />
     </div>
   </div>
 </Base>

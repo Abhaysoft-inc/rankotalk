@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import type { FunctionalComponent } from 'preact';
 import { predict } from './predict';
-import { loadCutoffs } from './data';
+import { loadCutoffs, SOURCE } from './data';
 import { STATES } from './states';
 import { CATEGORIES } from './types';
 import type { Category, Chance, Gender, PredictInput, PredictResult } from './types';
@@ -16,6 +16,13 @@ const CATEGORY_LABEL: Record<Category, string> = {
   ST: 'ST',
 };
 const MAX_ROWS = 80;
+
+/** "Home State, female-only": the seat pool a closing rank belongs to. IIT seats are all All India, so only the pool is shown. */
+function seatLabel(r: PredictResult, exam: 'main' | 'advanced'): string {
+  if (exam === 'advanced') return r.female ? 'Female-only' : 'Gender-neutral';
+  const quota = r.quota === 'AI' ? 'All India' : r.quota === 'OS' ? 'Other State' : 'Home State';
+  return r.female ? `${quota}, female-only` : quota;
+}
 
 function readParams(): { rank: string; category: Category; gender: Gender; state: string } {
   const empty = { rank: '', category: 'OPEN' as Category, gender: 'neutral' as Gender, state: '' };
@@ -179,6 +186,11 @@ const Predictor: FunctionalComponent<PredictorProps> = ({ exam = 'main' }) => {
                 ? <>No matches found for rank <strong>{submitted.rank.toLocaleString('en-IN')}</strong> in {CATEGORY_LABEL[submitted.category]}. Try a different category or check your rank.</>
                 : <>Found <strong>{results.length}</strong> options for rank <strong>{submitted.rank.toLocaleString('en-IN')}</strong> in {CATEGORY_LABEL[submitted.category]}.</>}
             </p>
+            {exam === 'main' && !submitted.homeState && (
+              <p class="disclaimer">
+                You have not selected a home state, so Home State seats are left out. Select it to see them.
+              </p>
+            )}
 
             {results.length > 0 && (
               <>
@@ -217,7 +229,8 @@ const Predictor: FunctionalComponent<PredictorProps> = ({ exam = 'main' }) => {
                             <th scope="col">Institute</th>
                             <th scope="col">Branch</th>
                             <th scope="col">Type</th>
-                            <th scope="col" class="num">Past closing rank</th>
+                            <th scope="col">Seat</th>
+                            <th scope="col" class="num">{SOURCE.year} closing rank</th>
                             <th scope="col">Chance</th>
                           </tr>
                         </thead>
@@ -227,6 +240,7 @@ const Predictor: FunctionalComponent<PredictorProps> = ({ exam = 'main' }) => {
                               <td>{r.institute}<br /><span class="hint">{r.state}</span></td>
                               <td>{r.program}</td>
                               <td>{r.type}</td>
+                              <td>{seatLabel(r, exam)}</td>
                               <td class="num">{r.closingRank.toLocaleString('en-IN')}</td>
                               <td><span class={`tag tag-${r.chance}`}>{CHANCE_LABEL[r.chance]}</span></td>
                             </tr>
@@ -246,11 +260,12 @@ const Predictor: FunctionalComponent<PredictorProps> = ({ exam = 'main' }) => {
       </div>
 
       <p class="disclaimer">
+        Closing ranks are from JoSAA {SOURCE.year}, round {SOURCE.round} (the final round).
         Results are estimates based on past closing ranks, not an official allotment. Cutoffs change every year with
         seats, exam difficulty and the number of candidates. Always confirm on the official JoSAA website.
         {exam === 'advanced'
-          ? ' This tool evaluates the 23 IITs based on JEE Advanced ranks (All India quota).'
-          : ' This tool covers NITs, IIITs and GFTIs; IITs admit through JEE Advanced.'}
+          ? ' This tool covers B.Tech, BS and dual degree programs at the 23 IITs and IISc Bangalore, by JEE Advanced rank. B.Arch and PwD seats are not included.'
+          : ' This tool covers B.Tech seats at NITs, IIITs and GFTIs; IITs admit through JEE Advanced.'}
       </p>
     </section>
   );

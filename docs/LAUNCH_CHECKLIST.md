@@ -4,9 +4,9 @@ Nothing should go live until every item in **Gate** is done.
 
 ## Gate: before the first deploy
 
-- [ ] **Real predictor data.** Replace the body of `loadCutoffs()` in `src/components/predictor/data.ts` with your backend call, returning rows in the `CutoffRow` shape (`src/components/predictor/types.ts`). If your rules differ from the simple ones in `predict.ts`, change `predict()` too. Delete `src/data/mock-cutoffs.json` afterwards.
-- [ ] **Check the results.** Compare at least 10 sample ranks across categories against the official JoSAA closing ranks.
-- [ ] **Update `/methodology`** so it matches the real data source and year.
+- [x] **Real predictor data (both predictors, done 2026-12-25).** Original note: replace the body of `loadCutoffs()` in `src/components/predictor/data.ts` with your backend call, returning rows in the `CutoffRow` shape (`src/components/predictor/types.ts`). If your rules differ from the simple ones in `predict.ts`, change `predict()` too. Delete `src/data/mock-cutoffs.json` afterwards.
+- [x] **Check the results (both predictors, done 2026-12-25; see `docs/CONTENT_LOG.md`).** Compare at least 10 sample ranks across categories against the official JoSAA closing ranks.
+- [x] **Update `/methodology`** (done 2026-12-25) so it matches the real data source and year.
 - [ ] **Fact-check every page** against the current JoSAA information bulletin and the NTA JEE Main bulletin: the four guides, the hub page, the percentile page, the FAQ answers and the rank-band table. The copy describes the general pattern of recent years. Confirm the quota split, certificate rules, number of rounds and the Freeze/Float/Slide rules.
 - [ ] **Authors.** The site says "Written by the RankOtalk editorial team". Add real names and short bios (a named author and reviewer helps E-E-A-T), and update `src/components/AuthorBox.astro`.
 - [ ] **Contact email.** `src/config.ts` has `contact@rankotalk.in`. Make sure this mailbox exists. Free options: forwarding at the registrar, Cloudflare Email Routing, or Zoho Mail's free plan.

@@ -4,7 +4,7 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { SITE, OFFICIAL } from '../config';
 
 const title = `How the College Predictor Works | ${SITE.name}`;
-const description = 'A plain explanation of how the RankOtalk JEE Main college predictor turns your rank into Safe, Moderate and Reach options, and where it falls short.';
+const description = 'A plain explanation of how the RankOtalk college predictors turn your rank into Safe, Moderate and Reach options, and where they fall short.';
 ---
 
 <Base {title} {description}>
@@ -27,23 +27,56 @@ const description = 'A plain explanation of how the RankOtalk JEE Main college p
       <h2>Step by step</h2>
       <ol>
         <li>You enter your rank, category, gender and home state.</li>
-        <li>We keep only the seat groups that apply to you. Your category decides which rank list and seats are used. Your gender decides whether the female-only pool is included. Your home state decides whether Home State seats at an NIT apply to you.</li>
-        <li>For each seat group we compare your rank with the past closing rank.</li>
-        <li>A seat is marked <strong>Safe</strong> when your rank is comfortably better than the closing rank, <strong>Moderate</strong> when it is close, and <strong>Reach</strong> when it is slightly worse. Seats that are far out of reach are left out.</li>
+        <li>We keep only the seat groups that apply to you. Your category decides which rank list and seats are used. Your gender decides whether the female-only pool is included. Your home state decides whether you see the Home State or the Other State closing rank.</li>
+        <li>For each seat group we divide your rank by the closing rank. If you can use more than one pool for the same branch, we show the one with the easier closing rank.</li>
+        <li>A result up to 0.85 is <strong>Safe</strong>, up to 1.00 is <strong>Moderate</strong>, and up to 1.15 is <strong>Reach</strong>. Anything beyond that is left out.</li>
         <li>The list is sorted from the most competitive seats to the least, and you can filter it by branch.</li>
       </ol>
 
+      <h2>Where the data comes from</h2>
+      <p>
+        Both predictors use the official closing ranks of
+        <a href="https://josaa.admissions.nic.in/applicant/SeatAllotmentResult/CurrentORCR.aspx" rel="noopener" target="_blank">JoSAA 2026, round 5</a>,
+        the final round, downloaded on 24 December 2026. The JEE Main predictor has 7,774 seat groups at 31 NITs, 26 IIITs and
+        54 GFTIs. The JEE Advanced predictor has 2,969 seat groups at the 23 IITs and IISc Bangalore. The ranks are shown
+        exactly as JoSAA published them. Which home state can use which seat follows Clauses 8, 11 and 12
+        of the JoSAA 2026 business rules.
+      </p>
+
+      <h2>How we tested it</h2>
+      <p>
+        We used the final closing ranks of 2025 to predict 2026, for every seat group offered in both years. The table shows how
+        often a rank at the very edge of each label would still have got the seat.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Edge of</th><th scope="col" class="num">NITs, IIITs, GFTIs (6,924 seat groups)</th><th scope="col" class="num">IITs, IISc (2,705 seat groups)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Safe</td><td class="num">89%</td><td class="num">91%</td></tr>
+            <tr><td>Moderate</td><td class="num">63%</td><td class="num">62%</td></tr>
+            <tr><td>Reach</td><td class="num">23%</td><td class="num">17%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Safe was weaker for ST seats: 77% at NITs, IIITs and GFTIs, and 80% at IITs. This is one pair of years, so treat it as a guide.
+      </p>
+
       <h2>What is covered</h2>
       <ul>
-        <li>NITs, IIITs and GFTIs, which admit through JEE Main rank.</li>
+        <li>B.Tech seats, including dual degrees with a B.Tech, at NITs, IIITs and GFTIs, which admit through JEE Main rank.</li>
+        <li>B.Tech, BS and dual degree seats at the 23 IITs and IISc Bangalore, which admit through JEE Advanced rank.</li>
         <li>The OPEN, EWS, OBC-NCL, SC and ST categories.</li>
-        <li>Gender-neutral and female-only seats, and Home State seats at NITs.</li>
+        <li>Gender-neutral and female-only seats, and Home State, Other State and All India seats.</li>
       </ul>
 
       <h2>What is not covered</h2>
       <ul>
-        <li>IITs, which admit through JEE Advanced rank.</li>
         <li>PwD seat groups.</li>
+        <li>B.Arch and B.Planning everywhere, and science degrees at NITs, IIITs and GFTIs.</li>
+        <li>CSAB special rounds, which come after JoSAA and have their own closing ranks.</li>
         <li>Private universities and state counselling, which have their own processes.</li>
       </ul>
 

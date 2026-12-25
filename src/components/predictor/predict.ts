@@ -1,18 +1,16 @@
 import type { Chance, CutoffRow, PredictInput, PredictResult } from './types';
 
-// A seat is "safe" when the rank is comfortably inside the closing rank,
-// "moderate" when close to it, and "reach" when slightly outside it.
-const BANDS = { safe: 0.85, moderate: 1.0, reach: 1.15 } as const;
+// "Safe" is a rank comfortably inside the closing rank, "moderate" is close to it, and "reach" is slightly outside it.
+// Checked against JoSAA 2025 → 2026 final rounds in predictorData.test.ts.
+export const BANDS = { safe: 0.85, moderate: 1.0, reach: 1.15 } as const;
 
-const HOME_STATE_BOOST = 1.3;
-const FEMALE_POOL_BOOST = 1.2;
-
-/** The closing rank that applies to this candidate for this seat group. */
-export function applicableClosingRank(row: CutoffRow, input: PredictInput): number {
-  let closing = row.closingRank;
-  if (row.type === 'NIT' && input.homeState && input.homeState === row.state) closing *= HOME_STATE_BOOST;
-  if (input.gender === 'female') closing *= FEMALE_POOL_BOOST;
-  return Math.round(closing);
+/** Can this candidate compete for this seat? Home state seats need a matching state; other state seats exclude it. */
+export function isEligible(row: CutoffRow, input: PredictInput): boolean {
+  if (row.category !== input.category) return false;
+  if (row.female && input.gender !== 'female') return false;
+  if (row.quota === 'AI') return true;
+  const isHome = !!input.homeState && !!row.quotaStates?.includes(input.homeState);
+  return row.quota === 'OS' ? !isHome : isHome;
 }
 
 export function classify(rank: number, closing: number): Chance | null {
@@ -23,15 +21,21 @@ export function classify(rank: number, closing: number): Chance | null {
   return null;
 }
 
+/**
+ * One result per institute and branch. When a candidate can use several pools for the same branch (female-only and
+ * gender-neutral, or home state and all India), the pool with the easiest closing rank is shown.
+ */
 export function predict(input: PredictInput, rows: CutoffRow[]): PredictResult[] {
   if (!Number.isFinite(input.rank) || input.rank < 1) return [];
 
-  const results: PredictResult[] = [];
+  const best = new Map<string, PredictResult>();
   for (const row of rows) {
-    if (row.category !== input.category) continue;
-    const closingRank = applicableClosingRank(row, input);
-    const chance = classify(input.rank, closingRank);
-    if (chance) results.push({ ...row, closingRank, chance });
+    if (!isEligible(row, input)) continue;
+    const chance = classify(input.rank, row.closingRank);
+    if (!chance) continue;
+    const key = `${row.slug}|${row.program}`;
+    const seen = best.get(key);
+    if (!seen || row.closingRank > seen.closingRank) best.set(key, { ...row, chance });
   }
-  return results.sort((a, b) => a.closingRank - b.closingRank);
+  return [...best.values()].sort((a, b) => a.closingRank - b.closingRank);
 }

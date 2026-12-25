@@ -75,8 +75,9 @@ src/data/ or public/data/
 python scripts/fetch-josaa-orcr.py --year 2026 --current            # last round of the season on JoSAA's current page
 python scripts/fetch-josaa-orcr.py --year 2026 --current --round 1
 python scripts/fetch-josaa-orcr.py --year 2025                      # older years, from the archive
-node scripts/build-josaa-tables.mjs data                            # raw HTML to src/data/josaa-closing-ranks-<year>.json
+node scripts/build-josaa-tables.mjs data                            # raw HTML to src/data/josaa-closing-ranks-<year>.json and josaa-iit-closing-ranks-<year>.json
 node scripts/build-josaa-tables.mjs guides                          # tables in the three closing-rank guides
+node scripts/build-josaa-tables.mjs predictor 2026                  # the browser files for both predictors (last round only)
 ```
 
 Each round takes about 80 seconds to download and is cached in `data/raw/josaa/`. An empty dropdown must not be sent back in the form, or JoSAA returns an error page. OPEN ranks are CRL ranks; all other categories are category ranks, so never convert those to a percentile.
@@ -114,11 +115,11 @@ Choosing "ALL" for institute, programme and seat type keeps it to one request ch
 
 **Cleaning rules:**
 
-- **Drop IIT rows.** IITs use JEE Advanced ranks and are out of scope for a JEE Main predictor.
+- **Keep IIT and IISc rows apart.** They use JEE Advanced ranks, so they go in their own files (`src/components/josaa/iit.ts`). B.Arch is dropped because it also needs the AAT.
 - **Seat type** combines category and PwD: "OPEN", "OBC-NCL (PwD)" and so on. Split it into `category` and `pwd`.
 - **Ranks ending in "P"** (for example `1234P`) are preparatory-course ranks for PwD candidates. Keep the number and set `preparatory: true`, or exclude these rows from the predictor.
 - **Gender:** "Gender-Neutral" or "Female-only (including Supernumerary)". Map these to `neutral` and `female`.
-- **State:** the archive does not give the institute's state. Keep a small hand-made table of institute → state (about 120 rows, one per institute). Home State quota depends on it.
+- **State:** the archive does not give the institute's state. It is set in `src/components/predictor/institutes.ts`, along with who can use each home state quota. The script stops if a new institute has no state.
 - **Use the last round** of each year for prediction, and keep all rounds for round-wise pages.
 
 **Checks before publishing:**

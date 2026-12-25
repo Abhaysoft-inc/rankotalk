@@ -25,7 +25,20 @@ Live domain: `https://www.rankotalk.in` (all URLs below are paths on it).
 
 **Sources:** JoSAA 2026 Business Rules (Clauses 8, 11 and 12, Annexure 2), JoSAA FORM-GEN-EWS 2026, Delhi Revenue Department office memorandum on EWS certificates (2019), saved 2026 model data.
 
-**Request indexing for:** `/guides/home-state-vs-other-state-quota`, `/guides/jee-main-marks-vs-percentile`, `/guides/josaa-eligibility-criteria`, `/guides/josaa-category-certificate-formats`, `/jee-main-college-predictor`.
+**JEE Main college predictor: real data.** Reason: it is the main target keyword and ran on 325 placeholder rows.
+- `/jee-main-college-predictor` now uses all 7,774 official B.Tech seat groups from JoSAA 2026 round 5, with real Home State, Other State, All India and female-only closing ranks. Before, home state and female ranks were guessed with multipliers. Results show the seat type, and a note appears when no home state is selected.
+- Safe, Moderate and Reach keep the same limits (0.85, 1.00, 1.15), now tested on 2025 against 2026 (6,924 seat groups): 89%, 63% and 23% at the edge of each band. Published on the page and on `/methodology`.
+- Corrected on the page: "AI and data science are getting more competitive" (their OPEN closing ranks relaxed in 2026), the 85 percentile answer, and "only government colleges".
+- `/methodology`: data source, year, test results and what is not covered. `llms.txt`: data source.
+- Checks: automatic tests compare the predictor file with the full official dataset, and a separate script compared every row with JoSAA's downloaded page.
+
+**JEE Advanced (IIT) predictor: real data.** Reason: it still ran on placeholder rows, with female-only ranks guessed by a multiplier.
+- `/jee-advanced-college-predictor` now uses 2,969 official seat groups from JoSAA 2026 round 5, at the 23 IITs and IISc Bangalore. B.Arch (needs the AAT) and PwD seats are left out.
+- New sections, built from the data: CSE closing rank at every IIT, and how many programs were still open at each rank. The FAQs on CSE ranks and on rank 10,000 now give real figures.
+- Labels tested on 2025 against 2026 (2,705 seat groups): 91%, 62% and 17% at the edge of Safe, Moderate and Reach. Also on `/methodology`.
+- Every row was compared with JoSAA's downloaded page by a separate script.
+
+**Request indexing for:** `/guides/home-state-vs-other-state-quota`, `/guides/jee-main-marks-vs-percentile`, `/guides/josaa-eligibility-criteria`, `/guides/josaa-category-certificate-formats`, `/jee-main-college-predictor`, `/jee-advanced-college-predictor`, `/methodology`.
 
 ---
 
@@ -226,7 +239,7 @@ Live domain: `https://www.rankotalk.in` (all URLs below are paths on it).
 | josaa-round-1-vs-final-round-closing-ranks | JoSAA Round 1 vs Final Round: How Much Cutoffs Change | 2026-12-24 |
 
 ### Tools
-`/study-abroad/germany-blocked-account-calculator` (added 2026-12-21; recheck the BAföG rates every month). `/study-abroad/canada-proof-of-funds-calculator` (added 2026-12-21; recheck the IRCC table every month, it changes yearly). `/jee-main-college-predictor` (placeholder data), `/jee-advanced-college-predictor` (placeholder data), `/jee-main-percentile-vs-rank` (live model API), `/college-admissions-calculator`, `/college-acceptance-rate-calculator`, and the 5 MBBS abroad tools under `/mbbs-abroad/`.
+`/study-abroad/germany-blocked-account-calculator` (added 2026-12-21; recheck the BAföG rates every month). `/study-abroad/canada-proof-of-funds-calculator` (added 2026-12-21; recheck the IRCC table every month, it changes yearly). `/jee-main-college-predictor` (JoSAA 2026 round 5 data since 2026-12-25), `/jee-advanced-college-predictor` (JoSAA 2026 round 5 data since 2026-12-25), `/jee-main-percentile-vs-rank` (live model API), `/college-admissions-calculator`, `/college-acceptance-rate-calculator`, and the 5 MBBS abroad tools under `/mbbs-abroad/`.
 
 ---
 
@@ -236,8 +249,9 @@ Live domain: `https://www.rankotalk.in` (all URLs below are paths on it).
 - [ ] By about 20 January 2027: add the 2027 Session 1 answer key dates and challenge window to `/guides/jee-main-answer-key-challenge` on the day NTA posts the notice.
 - [ ] After the 2027 Session 1 result: retrain the model on 2027 data, then run `node scripts/fetch-shift-tables.mjs` and `node scripts/write-shift-tables.mjs`, and add 2027 tables to the marks guide.
 - [ ] Session 2 application (5 January to 3 February 2027): refresh the application form guide.
-- [ ] Connect real JoSAA closing-rank data to both predictors. For the JEE Main predictor the official data is now in `src/data/josaa-closing-ranks-2026.json`. It still needs mapping to `CutoffRow`, which has no quota or gender field.
-- [ ] After the final round of JoSAA 2027 (July): fetch the new ranks (`docs/DATA_SOURCES.md` section 3), rebuild the tables, and rewrite the text of the three closing-rank guides. `closingRanks.test.ts` fails if the text and data disagree.
+- [x] Connect real JoSAA data to the JEE Main predictor (2026-12-25).
+- [x] Connect real JoSAA data to the JEE Advanced (IIT) predictor (2026-12-25).
+- [ ] After the final round of JoSAA 2027 (July): fetch the new ranks (`docs/DATA_SOURCES.md` section 3), rebuild the tables and the predictor file (`SOURCE` in `src/components/predictor/data.ts`), and rewrite the text of the three closing-rank guides. `closingRanks.test.ts` fails if the text and data disagree.
 - [ ] Late January to February 2027: check the three new guides in Search Console (see `docs/TOPIC_CLUSTERS.md`).
 - [ ] Model API is missing the 8 April 2026 afternoon shift. If it is added, update the coverage text on `/jee-main-percentile-vs-rank` and the marks guide.
 - [ ] After the JEE Main 2027 Session 1 result (February 2027): new candidate count, model retrain, `node scripts/fetch-marks-table.mjs`.

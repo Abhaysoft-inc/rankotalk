@@ -39,9 +39,8 @@ The full plan is in `docs/IMPLEMENTATION_PLAN.md` and the pre-launch gates are i
 
 ## JEE predictor data (important)
 
-- The predictor results currently come from placeholder data (`src/data/mock-cutoffs.json`). The user decided the site should not show a "demo" label, and will connect a real backend with real results.
-- The only place to swap the data is `loadCutoffs()` in `src/components/predictor/data.ts`. Rows must match `CutoffRow` in `types.ts`.
-- Never quote placeholder numbers in any content page, and never claim a data source or year for the predictor results until real data is in.
+- **Both predictors use real data since 2026-12-25.** Official JoSAA 2026 round 5 closing ranks, in `src/data/predictor-cutoffs.json` (JEE Main) and `src/data/predictor-iit-cutoffs.json` (JEE Advanced), written by `node scripts/build-josaa-tables.mjs predictor`. Home state rules are in `src/components/predictor/institutes.ts`. `predictorData.test.ts` checks the data and every figure quoted on the two predictor pages and the methodology page; if it fails after a data update, rewrite the text.
+- The only place either predictor loads data is `loadCutoffs()` in `src/components/predictor/data.ts`. Rows must match `CutoffRow` in `types.ts`.
 - The marks → percentile → rank predictor on `/jee-main-percentile-vs-rank` uses live data from the user's own model API (a Hugging Face Space). The client is `src/components/marks/api.ts`; see section 8a of `docs/DATA_SOURCES.md` for endpoints, cold starts and shift coverage.
 
 ## Design rules (strict)
@@ -85,7 +84,6 @@ The full plan is in `docs/IMPLEMENTATION_PLAN.md` and the pre-launch gates are i
 
 ## Open items (from the launch checklist)
 
-- Connect the real JEE predictor backend before promoting the site.
 - Fact-check the guides and the hub page against the current JoSAA bulletin.
 - Finish the domain move to rankotalk.in (checklist in `docs/LAUNCH_CHECKLIST.md`), and set up a mailbox for `contact@rankotalk.in` (free options: registrar forwarding, Cloudflare Email Routing, Zoho free plan).
 

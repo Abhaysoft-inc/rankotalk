@@ -6,17 +6,27 @@ import AuthorBox from '../components/AuthorBox.astro';
 import Predictor from '../components/predictor/Predictor.tsx';
 import { SITE, OFFICIAL } from '../config';
 import { faqLd, webAppLd } from '../lib/schema';
+import ranks from '../data/josaa-iit-closing-ranks-2026.json';
+import { unpack, type Saved } from '../components/josaa/closingRanks';
+import { iitCseRanks, iitOpenAt } from '../components/josaa/iit';
+
+// Tables below are built from the official JoSAA 2026 round 5 data. Figures in the text are checked in predictorData.test.ts.
+const seats = unpack(ranks as Saved, 5);
+const cse = iitCseRanks(seats);
+const openAt = [1000, 3000, 5000, 8000, 10000, 12000, 15000, 18000].map((rank) => ({ rank, ...iitOpenAt(seats, rank) }));
+const fmt = (n: number) => n.toLocaleString('en-IN');
+const ranksUrl = 'https://josaa.admissions.nic.in/applicant/SeatAllotmentResult/CurrentORCR.aspx';
 
 const title = `JEE Advanced IIT College Predictor ${SITE.examYear} | ${SITE.name}`;
 const description =
   'Free JEE Advanced (IIT) college predictor. Enter your JEE Advanced rank, category and gender to see Safe, Moderate and Reach options across the 23 IITs.';
 
-const updated = '2026-12-02';
+const updated = '2026-12-25';
 
 const faqs = [
   {
     q: 'What is the JEE Advanced college predictor?',
-    a: 'It is a free tool, also called an IIT college predictor, that compares your JEE Advanced rank with past closing ranks of IIT programs and sorts them into Safe, Moderate and Reach. It gives an estimate, not an allotment; JoSAA makes the real allotment.',
+    a: 'It is a free tool, also called an IIT college predictor, that compares your JEE Advanced rank with the closing ranks of IIT programs in the final round of JoSAA 2026, and sorts them into Safe, Moderate and Reach. It gives an estimate, not an allotment; JoSAA makes the real allotment.',
   },
   {
     q: 'Is there any Home State quota for IITs?',
@@ -24,11 +34,11 @@ const faqs = [
   },
   {
     q: 'Can I get an IIT with a rank of 10,000 in JEE Advanced?',
-    a: 'It depends on the program, your category and your gender pool. A rank gets you a seat only if it is within that program’s closing rank for your seat type in that year. Enter your rank in the predictor, then check the official JoSAA opening and closing ranks for the programs you shortlist.',
+    a: 'Yes, but usually not Computer Science. In the final round of JoSAA 2026, 114 of 316 General (OPEN, gender-neutral) programs across 21 of the 23 IITs closed at 10,000 or later. Examples are Mechanical Engineering at IIT Ropar (10,069) and Electrical Engineering at IIT Palakkad (10,926). For gender-neutral seats, no IIT closed CSE beyond 8,886.',
   },
   {
     q: 'What rank is needed for Computer Science (CSE) at top IITs?',
-    a: 'Computer Science is usually among the first programs to fill at every IIT, so its closing ranks are among the lowest. The exact closing rank for each IIT, category and round is published by JoSAA in its opening and closing rank archive on josaa.admissions.nic.in. Use that archive for exact figures.',
+    a: 'In the final round of JoSAA 2026, four-year CSE for General candidates (gender-neutral) closed at 67 at IIT Bombay, 128 at IIT Delhi, 151 at IIT Madras, 283 at IIT Kanpur and 509 at IIT Kharagpur. Across all 23 IITs, the last CSE seat closed at 8,886, at IIT Bhilai.',
   },
   {
     q: 'Which rank should I enter: Common Rank List (CRL) or Category Rank?',
@@ -40,7 +50,11 @@ const faqs = [
   },
   {
     q: 'How does the female-only supernumerary pool work in IITs?',
-    a: 'IITs create supernumerary female-only seats to raise the share of women to at least 20%. Female candidates compete for both gender-neutral and female-only seats. If you select Female under Gender, the predictor considers both pools.',
+    a: 'IITs create supernumerary female-only seats to raise the share of women to at least 20%. Female candidates compete for both gender-neutral and female-only seats. If you select Female under Gender, the predictor checks both pools and shows the easier closing rank for each program.',
+  },
+  {
+    q: 'How accurate is this IIT college predictor?',
+    a: 'We tested it on real results: final closing ranks of 2025 against 2026, for 2,705 IIT and IISc seat groups offered in both years. A rank at the very edge of Safe would still have got the seat in 91% of them, at the edge of Moderate in 62%, and at the edge of Reach in 17%. That is one pair of years, not a guarantee.',
   },
   {
     q: 'What Class 12 marks are required for IIT admission?',
@@ -59,6 +73,8 @@ const jsonLd = [
 
 const toc = [
   ['how-it-works', 'How the IIT college predictor works'],
+  ['cse-closing-ranks', 'CSE closing rank at every IIT (2026)'],
+  ['rank-wise', 'What was open at your rank'],
   ['all-india-quota', 'Why IITs have no Home State quota'],
   ['iit-generations', 'The three generations of IITs'],
   ['rank-expectations', 'How to read your rank'],
@@ -101,17 +117,65 @@ const toc = [
         is conducted centrally by the Joint Seat Allocation Authority (JoSAA) based strictly on your <strong>JEE Advanced rank</strong>.
       </p>
       <p>
-        This IIT college predictor compares your JEE Advanced rank with past closing ranks of IIT programs, as explained on
-        the <a href="/methodology">methodology page</a>. It sorts each program into:
+        This IIT college predictor compares your JEE Advanced rank with the official closing ranks of
+        <a href={ranksUrl} rel="noopener" target="_blank">JoSAA 2026, round 5</a>, the final round. It covers B.Tech, BS and dual
+        degree programs at the 23 IITs and IISc Bangalore. B.Arch is left out because it also needs the Architecture Aptitude
+        Test, and PwD seats are not covered. The <a href="/methodology">methodology page</a> has the details. Each program is
+        sorted into:
       </p>
       <ul>
-        <li><span class="tag tag-safe">Safe</span> — Your rank is comfortably better than the past closing rank.</li>
-        <li><span class="tag tag-moderate">Moderate</span> — Your rank is close to the cutoff; high chance in later rounds.</li>
-        <li><span class="tag tag-reach">Reach</span> — A stretch choice; consider placing these at the top of your JoSAA preference list.</li>
+        <li><span class="tag tag-safe">Safe</span> — Your rank is at least 15% better than the 2026 closing rank.</li>
+        <li><span class="tag tag-moderate">Moderate</span> — Your rank is inside the 2026 closing rank, but by less than 15%.</li>
+        <li><span class="tag tag-reach">Reach</span> — Your rank is worse than the 2026 closing rank, by up to 15%.</li>
       </ul>
+      <p>
+        <strong>How often do these hold up?</strong> We checked 2025 closing ranks against 2026. A rank at the very edge of Safe
+        would still have got the seat in 91% of cases, at the edge of Moderate in 62%, and at the edge of Reach in 17%. For ST
+        seats, the edge of Safe held in 80%, so ST candidates should add more Safe choices.
+      </p>
       <p>
         If you took JEE Main and want to explore NITs, IIITs, or GFTIs, use our dedicated
         <a href="/jee-main-college-predictor">JEE Main College Predictor</a> instead.
+      </p>
+
+      <h2 id="cse-closing-ranks">CSE closing rank at every IIT (JoSAA 2026)</h2>
+      <p>
+        <strong>For General candidates, gender-neutral CSE seats closed between rank {fmt(cse[0].neutral)} ({cse[0].iit}) and
+        rank {fmt(cse[cse.length - 1].neutral)} ({cse[cse.length - 1].iit}).</strong> These are official closing ranks from
+        the final round, for the four-year B.Tech in Computer Science and Engineering, OPEN category.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">IIT</th><th scope="col" class="num">Gender-neutral closing rank</th><th scope="col" class="num">Female-only closing rank</th></tr>
+          </thead>
+          <tbody>
+            {cse.map((r) => (
+              <tr><td>{r.iit}</td><td class="num">{fmt(r.neutral)}</td><td class="num">{r.female ? fmt(r.female) : '–'}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="rank-wise">What was open at your rank</h2>
+      <p>
+        <strong>At a CRL rank of 10,000, 114 of 316 General IIT programs were still open in the final round of 2026.
+        Beyond 18,977, none were.</strong> Female-only OPEN seats went further, up to 29,824 (Civil Engineering at IIT Jammu).
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col" class="num">CRL rank</th><th scope="col" class="num">Programs still open</th><th scope="col" class="num">IITs with at least one</th></tr>
+          </thead>
+          <tbody>
+            {openAt.map((r) => (
+              <tr><td class="num">{fmt(r.rank)}</td><td class="num">{r.programmes} of {r.total}</td><td class="num">{r.iits} of 23</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Counted by us from JoSAA's closing ranks: OPEN, gender-neutral seats in B.Tech, BS and dual degree programs at the 23 IITs.
       </p>
 
       <h2 id="all-india-quota">Why IITs have no Home State quota</h2>
@@ -200,6 +264,7 @@ const toc = [
       <AuthorBox
         {updated}
         sources={[
+          { label: 'JoSAA 2026 opening and closing ranks', href: ranksUrl },
           { label: 'the JEE Advanced official portal', href: OFFICIAL.jeeAdv },
           { label: 'the JoSAA counselling portal', href: OFFICIAL.josaa },
         ]}
