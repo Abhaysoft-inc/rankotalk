@@ -50,7 +50,8 @@ export default defineConfig({
   site,
   output: 'static',
   trailingSlash: 'never',
-  build: { format: 'file' },
+  // The stylesheet is about 5 KB compressed, so it goes inside each page instead of blocking the first render.
+  build: { format: 'file', inlineStylesheets: 'always' },
   integrations: [
     preact(),
     mdx(),

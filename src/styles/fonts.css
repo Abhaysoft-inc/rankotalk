@@ -1,0 +1,24 @@
+/*
+ * Inter, only the parts this site uses. The package's own CSS also has a "latin-ext" file (84 KB), which browsers
+ * downloaded on every page with a rupee sign, because that is the file the sign is in. The second face below is that
+ * file cut down to the rupee sign (1.2 KB). To rebuild it:
+ *   python -m fontTools.subset node_modules/@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2 \
+ *     --unicodes=U+20B9 --flavor=woff2 --output-file=src/assets/fonts/inter-rupee-wght-normal.woff2
+ * Other characters outside these ranges use the system font.
+ */
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('../assets/fonts/inter-rupee-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+20B9;
+}
