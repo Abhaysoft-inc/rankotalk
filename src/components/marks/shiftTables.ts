@@ -117,6 +117,27 @@ export function buildSummaryMarkdown(data: ShiftData): string {
   ].join('\n');
 }
 
+export const EXAM_DAY_MARKS = [220, 200, 180, 160, 150, 140, 130, 120, 110, 100, 90, 80];
+
+/** Lowest, middle (median) and highest percentile for the same marks across the shifts. */
+export function percentileSpread(data: ShiftData, marks: number) {
+  const p = data.shifts.map((s) => percentileAt(s.rows, marks)).sort((a, b) => a - b);
+  const mid = Math.floor(p.length / 2);
+  return { lowest: p[0], middle: p.length % 2 ? p[mid] : (p[mid - 1] + p[mid]) / 2, highest: p[p.length - 1] };
+}
+
+/** Markdown table for the 2027 section: what the same marks were worth in easy, middle and tough 2026 shifts. */
+export function buildExamDayMarkdown(data: ShiftData): string {
+  return [
+    '| Your marks | If your paper was easy | Middle | If your paper was tough |',
+    '| --- | --- | --- | --- |',
+    ...EXAM_DAY_MARKS.map((m) => {
+      const s = percentileSpread(data, m);
+      return `| ${m} | ${fmtPct(s.lowest)} | ${fmtPct(s.middle)} | ${fmtPct(s.highest)} |`;
+    }),
+  ].join('\n');
+}
+
 /** Markdown for the generated section of the marks vs percentile guide. */
 export function buildShiftMarkdown(data: ShiftData): string {
   const out: string[] = [];

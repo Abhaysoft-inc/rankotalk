@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'preact/hooks';
 import type { FunctionalComponent } from 'preact';
-import { FALLBACK_SHIFTS, fetchShifts, formatShift, groupShifts, parseMarks, predict, type Prediction } from './api';
+import { FALLBACK_SHIFTS, fetchShifts, formatShift, groupShifts, parseMarks } from './api';
+import { predictWithBackup, type BackedPrediction } from './saved';
 
 const fmtRank = (n: number) => n.toLocaleString('en-IN');
 const fmtPct = (n: number) => n.toFixed(3);
@@ -9,7 +10,7 @@ const MarksPredictor: FunctionalComponent = () => {
   const [marks, setMarks] = useState('');
   const [shift, setShift] = useState('');
   const [shifts, setShifts] = useState<string[]>(FALLBACK_SHIFTS);
-  const [result, setResult] = useState<Prediction | null>(null);
+  const [result, setResult] = useState<BackedPrediction | null>(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const [slow, setSlow] = useState(false);
@@ -38,9 +39,9 @@ const MarksPredictor: FunctionalComponent = () => {
     }
     setLoading(true);
     setSlow(false);
-    const slowTimer = setTimeout(() => setSlow(true), 4000);
+    const slowTimer = setTimeout(() => setSlow(true), 2500);
     try {
-      setResult(await predict(parsed.value, shift || null));
+      setResult(await predictWithBackup(parsed.value, shift || null));
     } catch (err) {
       setResult(null);
       const msg = err instanceof Error ? err.message : '';
@@ -87,7 +88,7 @@ const MarksPredictor: FunctionalComponent = () => {
                 </optgroup>
               ))}
             </select>
-            <p class="hint" id="shift-hint">Your shift is on your admit card. Percentiles differ from shift to shift.</p>
+            <p class="hint" id="shift-hint">Your shift is on your admit card. Percentiles differ from shift to shift. For JEE Main 2027, keep “Not sure”: a 2027 shift can only be modelled after NTA declares the result.</p>
           </div>
         </div>
         <div class="form-actions">
@@ -100,7 +101,7 @@ const MarksPredictor: FunctionalComponent = () => {
       <div aria-live="polite">
         {loading && slow && (
           <p class="hint" style={{ marginTop: '1rem' }}>
-            The prediction server is waking up. The first prediction can take up to a minute; later ones are quick.
+            The prediction server is slow right now. Please wait a moment.
           </p>
         )}
         {error && <p class="error" style={{ marginTop: '1rem' }}>{error}</p>}
@@ -122,6 +123,12 @@ const MarksPredictor: FunctionalComponent = () => {
                   Choose your shift for a single estimate.
                 </p>
               )
+            )}
+            {result.saved && (
+              <p class="hint">
+                The live server was slow, so this comes from a saved copy of the same model.
+                {result.marks < 20 && ' Below 20 marks it can differ from the live result by a few percentile points.'}
+              </p>
             )}
             <p>
               <a href={`/jee-main-college-predictor?rank=${result.rank}`}>See colleges for rank {fmtRank(result.rank)}</a>

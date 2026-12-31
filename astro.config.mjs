@@ -19,13 +19,13 @@ const LASTMOD = {
   '/privacy': '2026-12-21',
   '/guides/jee-main-admit-card': '2026-12-13',
   '/guides/jee-main-exam-day-guidelines': '2026-12-13',
-  '/': '2026-12-21',
+  '/': '2026-12-31',
   '/college-admissions-calculator': '2026-12-02',
   '/college-acceptance-rate-calculator': '2026-12-02',
   '/jee-main-percentile-vs-rank': '2026-12-24',
   '/jee-main-college-predictor': '2026-12-25',
   '/jee-advanced-college-predictor': '2026-12-25',
-  '/guides': '2026-12-24',
+  '/guides': '2026-12-31',
   '/guides/josaa-counselling-process': '2026-12-02',
   '/guides/josaa-choice-filling-strategy': '2026-12-24',
   '/guides/home-state-vs-other-state-quota': '2026-12-25',
@@ -43,7 +43,7 @@ const LASTMOD = {
   '/guides/jee-main-application-form-category-certificate': '2026-12-13',
   '/guides/jee-main-answer-key-challenge': '2026-12-13',
   '/guides/jee-advanced-cutoff': '2026-12-02',
-  '/guides/jee-main-marks-vs-percentile': '2026-12-25',
+  '/guides/jee-main-marks-vs-percentile': '2026-12-31',
 };
 
 export default defineConfig({

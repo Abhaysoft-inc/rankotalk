@@ -1,6 +1,8 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import data from '../../data/marks-percentile-shifts-2026.json';
 import {
+  buildExamDayMarkdown,
   buildShiftMarkdown,
   buildSummaryMarkdown,
   buildTopRankMarkdown,
@@ -8,6 +10,7 @@ import {
   marksForPercentile,
   marksSpread,
   percentileAt,
+  percentileSpread,
   rankForPercentile,
   shiftHeading,
   shiftName,
@@ -76,6 +79,13 @@ describe('saved model data', () => {
     const s = marksSpread(d, 99);
     expect(s).toEqual({ fewest: 156, middle: 172, most: 187 }); // the figures quoted in the guide's FAQ
     expect(buildSummaryMarkdown(d)).toContain('| 99 | 172 | 156 to 187 | 15,385 |');
+  });
+
+  it('keeps the 2027 section of the guide in step with the data', () => {
+    const guide = readFileSync('src/content/guides/jee-main-marks-vs-percentile.md', 'utf8').replace(/\r\n/g, '\n');
+    expect(guide).toContain(buildExamDayMarkdown(d));
+    const s = percentileSpread(d, 150);
+    expect([s.lowest, s.middle, s.highest].map((x) => x.toFixed(2))).toEqual(['96.80', '98.01', '98.82']); // quoted in the text and FAQ
   });
 
   it('builds markdown with one heading per shift', () => {

@@ -1,12 +1,16 @@
 ---
-title: "JEE Main Marks vs Percentile & Rank (2026 Shift Data)"
-description: "How many marks for 99, 98, 97.5, 95 and qualifying percentile in JEE Main: 2026 shift-wise model ranges, NTA toughest vs easiest shift data, and rank table."
+title: "JEE Main 2026 Shift Wise Marks vs Percentile & Rank"
+description: "JEE Main 2026 shift wise marks vs percentile and rank: a calculator plus tables for 18 January and April shifts, with marks for 99, 98, 95 and 90 percentile."
 published: "2026-12-02"
-updated: "2026-12-25"
-order: 18
+updated: "2026-12-31"
+order: 0
+lead: "Enter your marks and shift to estimate your percentile and rank. In JEE Main 2026, 99 percentile needed about 156 to 187 marks out of 300 depending on the shift, by our model's estimates."
+calculator: marks
 faq:
   - q: "How many marks are needed for 99 percentile in JEE Main?"
     a: "It depends on your shift. In Session 2 of JEE Main 2026, NTA reported that the 99th percentile needed 165 marks out of 300 in the toughest shift and 196 in the easiest. Our model of 18 shifts of 2026 puts it between 156 and 187 marks depending on the shift, with a middle value of about 172. These are estimates, not NTA figures."
+  - q: "What percentile will 150 marks get in JEE Main 2027?"
+    a: "Nobody can say exactly before the result, because percentile depends on how your shift performs. As a guide, 150 marks out of 300 was worth about 98.01 percentile in a middle shift of 2026, and 96.80 to 98.82 across 18 shifts. These are estimates from our 2026 model, not NTA figures."
   - q: "Which shift was the easiest in JEE Main 2026?"
     a: "NTA did not name shifts as easy or tough. In our model, the 5 April 2026 Shift 1 paper needed the most marks for 99 percentile (about 187), which suggests it was the easiest, and the 22 January and 23 January Shift 2 papers needed the fewest (about 156), which suggests they were the toughest. The 8 April 2026 afternoon shift is not covered by the model."
   - q: "JEE Main में 99 percentile के लिए कितने marks चाहिए?"
@@ -23,7 +27,7 @@ faq:
     a: "NTA sets the JEE Advanced qualifying cutoff in percentile (93.4123549 for UR, 82.4164528 for EWS and 80.9232583 for OBC-NCL in 2026). In our 2026 model, 110 marks sits at 93.98 percentile middle estimate (90.33 to 96.45 across shifts) and 70 marks sits at 84.02 percentile."
 ---
 
-**There is no single marks-to-percentile conversion in JEE Main because NTA calculates percentiles separately within each shift.** In Session 2 of 2026, NTA disclosed that the marks needed for the **99th percentile** ranged from **165 in the toughest shift to 196 in the easiest shift**—a 31-mark gap out of 300. To check your exact shift, use the interactive [JEE Main marks vs percentile and rank calculator](/jee-main-percentile-vs-rank).
+**There is no single marks-to-percentile conversion in JEE Main because NTA calculates percentiles separately within each shift.** In Session 2 of 2026, NTA disclosed that the marks needed for the **99th percentile** ranged from **165 in the toughest shift to 196 in the easiest shift**—a 31-mark gap out of 300. To check your own marks and shift, use the calculator above. Already have your NTA percentile? Convert it with the [JEE Main percentile vs rank calculator](/jee-main-percentile-vs-rank).
 
 The tables below combine NTA's official 2026 disclosures with **statistical model estimates** across 18 shifts of JEE Main 2026 (10 January shifts and 8 April shifts, using NTA's 15,38,468 unique candidates). They are guides, not official NTA figures.
 
@@ -46,7 +50,47 @@ The tables below combine NTA's official 2026 disclosures with **statistical mode
 
 <!-- generated:marks-summary:end -->
 
-**Jump to your shift:** [marks needed by shift](#marks-needed-for-99-98-97-95-and-90-percentile-shift-by-shift) · [tables for each shift](#marks-vs-percentile-and-rank-for-each-shift-2026) · [rank for 99 to 100 percentile](#rank-for-99-to-100-percentile-in-jee-main)
+**Jump to:** [JEE Main 2027](#jee-main-2027-what-percentile-will-your-marks-get) · [marks needed by shift](#marks-needed-for-99-98-97-95-and-90-percentile-shift-by-shift) · [tables for each shift](#marks-vs-percentile-and-rank-for-each-shift-2026) · [rank for 99 to 100 percentile](#rank-for-99-to-100-percentile-in-jee-main)
+
+## JEE Main 2027: what percentile will your marks get?
+
+**Nobody can give an exact figure for a 2027 shift until NTA declares the result**, because your percentile depends on how everyone else in your shift scored. Until then, the best guide is what the same marks were worth in 2026. For example, 150 marks was worth 96.80 to 98.82 percentile, depending on how hard the paper was.
+
+<!-- generated:exam-day-2027:start -->
+
+| Your marks | If your paper was easy | Middle | If your paper was tough |
+| --- | --- | --- | --- |
+| 220 | 99.70 | 99.82 | 99.89 |
+| 200 | 99.38 | 99.61 | 99.77 |
+| 180 | 98.78 | 99.24 | 99.55 |
+| 160 | 97.67 | 98.55 | 99.14 |
+| 150 | 96.80 | 98.01 | 98.82 |
+| 140 | 95.67 | 97.30 | 98.41 |
+| 130 | 94.26 | 96.42 | 97.89 |
+| 120 | 92.52 | 95.34 | 97.25 |
+| 110 | 90.33 | 93.98 | 96.44 |
+| 100 | 87.44 | 92.18 | 95.39 |
+| 90 | 83.64 | 89.82 | 93.99 |
+| 80 | 79.08 | 86.98 | 92.31 |
+
+<!-- generated:exam-day-2027:end -->
+
+These are **model estimates from 18 shifts of 2026**, not NTA figures and not a 2027 forecast. "Easy" and "tough" are the lowest and highest percentile those marks got in any of the 18 shifts. A 2027 paper can fall outside this range.
+
+**How to use it after your exam:**
+
+1. **Work out your marks:** 4 × correct answers − 1 × wrong answers. For an exact count, wait for your response sheet and the provisional key ([how to calculate your score from the answer key](/guides/jee-main-answer-key-challenge)).
+2. **Start with the middle column.** Move towards "tough" or "easy" only if there is good reason. One student's feeling about a paper is weak evidence.
+3. **For marks not in the table,** use the calculator at the top and keep the shift on "Not sure". It shows the same 2026 range, with ranks.
+
+### JEE Main 2027 Session 1 shifts (Paper 1, B.E./B.Tech.)
+
+| Date | Shift 1 (9:00 am to 12:00 noon) | Shift 2 (3:00 pm to 6:00 pm) |
+| --- | --- | --- |
+| 20, 21, 22, 23 and 24 January 2027 | Paper 1 | Paper 1 |
+| 28 January 2027 | Paper 1 | Paper 2 only (B.Arch. and B.Planning) |
+
+That makes **11 Paper 1 shifts**, each with its own percentile calculation. Session 1 gives you an NTA score (percentile), not a rank. NTA prepares the rank list after Session 2 (2 to 7 April 2027), using the better of your two total scores if you sit both. The bulletin does not give a result date. In 2026, Session 2 ended on 8 April and its result came on 20 April.
 
 ## Official NTA shift variation in JEE Main 2026
 
@@ -484,5 +528,6 @@ To test any exact marks or percentile value, use the [percentile vs rank calcula
 
 ## Sources
 
-- [NTA JEE Main press release (20 April 2026) and 2027 Information Bulletin](https://jeemain.nta.nic.in)
+- [NTA JEE Main press release (20 April 2026) and 2027 Information Bulletin](https://jeemain.nta.nic.in) (Clause 11.3 and the percentile score procedure in the appendix)
+- [NTA public notice, 30 December 2026: exam city intimation and Session 1 shifts](https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/12/202612301085612814.pdf)
 - [RankOtalk 2026 shift-wise marks predictor model](/jee-main-percentile-vs-rank#how-the-marks-predictor-works)

@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import { SITE } from '../config';
+import { QUICK_ANSWERS } from '../components/home/quickAnswers';
 import { orgLd, websiteLd } from '../lib/schema';
 
 const title = `${SITE.name}: JEE Main College Predictor & Counselling`;
@@ -66,6 +67,17 @@ const jsonLd = [
           <p>Work out the funds a Canada study permit needs: IRCC living expenses for your family size, plus tuition and travel.</p>
         </article>
       </div>
+    </section>
+
+    <section class="section article prose" aria-labelledby="quick-answers">
+      <h2 id="quick-answers" style="margin-top:0">Quick answers</h2>
+      {QUICK_ANSWERS.map((x) => (
+        <>
+          <h3>{x.q}</h3>
+          <p>{x.a}</p>
+          <p style="margin-top:.5rem"><a href={x.href}>{x.link}</a></p>
+        </>
+      ))}
     </section>
 
     <section class="section" aria-labelledby="guides">

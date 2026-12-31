@@ -275,6 +275,7 @@ There is **no single official dataset**, and **NMC publishes no approved list**.
 
 **Behaviour to know:**
 - The Space sleeps when idle. The first call can take about a minute, so the client uses a 120 s timeout and retries once. The island calls `GET /shifts` when it becomes visible, which also wakes the Space.
+- **Backup:** if the API fails or takes more than 5 seconds, the predictor answers from `src/data/marks-percentile-shifts-2026.json` (`src/components/marks/saved.ts`) and says so. Checked against the live API on 2026-12-31 (90 predictions at in-between marks): within 0.03 percentile at 70 marks and above, within 0.5 from 13 to 69, and up to 3.1 points off at 8 marks. A shift that is only in the API has no backup until the saved file is rebuilt.
 - It covers 18 shifts. The 8 April 2026 afternoon shift (Session 2, Day 5) is missing, so the page tells those candidates to leave the shift blank. If the shift is added to the API, it appears in the dropdown automatically, but update the "Coverage" text on the page.
 - It ranks with 15,38,468 candidates, the same NTA figure as above.
 - If the API's request or response shape changes, update `src/components/marks/api.ts` and its tests (`api.test.ts`).
